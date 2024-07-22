@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
+
+        <title>{{ config('app.name', 'Laravel') }}</title>
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+        <!-- Scripts -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    </head>
+    <body>
+        <div class="xl:grid grid-cols-2 min-h-screen w-full bg-no-repeat bg-cover" style="background-image:url('img/bg.svg')">
+            <div class="first-grid relative overflow-hidden">
+                <div class="flex flex-col items-center signupText px-16 gap-4 mt-4">
+                    <img src="{{ asset('img/ETANOM.png') }}" alt="" class="h-10 mt-8">
+                    <h1 class="font-montserrat custom:text-6xl md:text-5xl text-3xl text-white text-center font-black">Connect to a local, and plant a tree</h1>
+                    <h1 class="font-montserrat md:text-lg text-sm  font-semibold text-center text-[#716600]">Direct and hassle-free way to plant a tree with a local planter.</h1>
+                    <img src="{{ asset('img/trypic.png') }}" alt="" class="hidden xl:block w-auto h-full object-cover absolute -bottom-64">
+                </div>
+            </div>
+            @yield('second-grid')
+        </div>
+    </body>
+</html>

@@ -1,0 +1,28 @@
+<svg width="1920" height="933" viewBox="0 0 1920 933" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path opacity="0.3" fill-rule="evenodd" clip-rule="evenodd" d="M-1386.34 1092.27C-1365.98 866.979 -1000.44 673.031 -757.01 538.44C-553.991 426.192 -5.74819 445.236 247 456.096C485.818 466.357 729.203 528.342 920.4 635.514C1160.83 770.283 1332.39 1034.9 1378.19 1256.13C1427.4 1493.9 1282.88 1769.54 1004.66 1891.66C746.728 2004.87 564.464 2302.67 -92.8325 1891.69C-368.125 1883.09 -547.446 1971.32 -784.01 1865.94C-1053.06 1746.09 -1407.35 1324.86 -1386.34 1092.27Z" fill="url(#paint0_angular_2001_387)"/>
+<path opacity="0.3" fill-rule="evenodd" clip-rule="evenodd" d="M-166.373 601.471C-179.889 386.596 -264.512 142.519 -38.1601 4.87378C175.561 -125.09 657.118 -96.6564 932.165 -66.5505C1162.5 -41.3385 1804.14 -95.2003 1992.47 4.87378C2242.09 137.521 2165.74 376.683 2189.3 601.471C2212.89 826.62 2410.89 757.335 2162.42 891.749C2397.97 1090.72 1184.05 1276.33 932.165 1281.55C671.383 1286.95 259.523 1243.12 60.5221 1119.93C-154.902 986.562 -153.414 807.49 -166.373 601.471Z" fill="url(#paint1_angular_2001_387)"/>
+<path opacity="0.3" d="M2112.42 185.117C2122.13 555.85 2053.71 1167.88 1356.54 1186.14C659.37 1204.39 -21.7817 1234.2 -31.4897 863.469C-430.953 64.2822 -102.602 -204.304 594.568 -222.56C1291.74 -240.816 2102.71 -185.616 2112.42 185.117Z" fill="url(#paint2_angular_2001_387)"/>
+<defs>
+<radialGradient id="paint0_angular_2001_387" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(126.484 1233.7) rotate(90.1613) scale(678.094 1233.3)">
+<stop stop-color="#705444"/>
+<stop offset="0.215" stop-color="#F2B500"/>
+<stop offset="0.48" stop-color="#7CCF51"/>
+<stop offset="0.745" stop-color="#F2B500"/>
+<stop offset="1" stop-color="#705444"/>
+</radialGradient>
+<radialGradient id="paint1_angular_2001_387" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1239.5 353) rotate(103.795) scale(956.682 1648.96)">
+<stop stop-color="#BDE14A"/>
+<stop offset="0.215" stop-color="#7CCF51"/>
+<stop offset="0.48" stop-color="#2BBA5C"/>
+<stop offset="0.745" stop-color="#00A367"/>
+<stop offset="1" stop-color="#BDE14A"/>
+</radialGradient>
+<radialGradient id="paint2_angular_2001_387" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(416 510) rotate(-179.457) scale(822.175 569.848)">
+<stop stop-color="#007374"/>
+<stop offset="0.25" stop-color="#00A367"/>
+<stop offset="0.5" stop-color="#7CCF51"/>
+<stop offset="0.745743" stop-color="#BDE14A"/>
+<stop offset="1" stop-color="#047857"/>
+</radialGradient>
+</defs>
+</svg>
