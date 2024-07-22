@@ -120,7 +120,7 @@
                     <button class=" bg-gray-300 rounded-3xl py-3 px-6">
                         <h1 class="text-black font-poppins font-semibold text-sm">Cancel</h1>
                     </button>
-                    <button class=" bg-[#047857] rounded-3xl py-3 px-6">
+                    <button class=" bg-plantGreen rounded-3xl py-3 px-6">
                         <h1 class="text-white font-poppins font-semibold text-sm">Save Changes</h1>
                     </button>
                 </div>
@@ -151,7 +151,7 @@
                     <button class=" bg-gray-300 rounded-3xl py-3 px-6">
                         <h1 class="text-black font-poppins font-semibold text-sm">Cancel</h1>
                     </button>
-                    <button class=" bg-[#047857] rounded-3xl py-3 px-6">
+                    <button class=" bg-plantGreen rounded-3xl py-3 px-6">
                         <h1 class="text-white font-poppins font-semibold text-sm">Save Changes</h1>
                     </button>
                 </div>
@@ -167,37 +167,37 @@
                                 <input id="current-password" type="password" placeholder="" class="w-[370px] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-900">
                                 <div class="absolute inset-y-0 right-0 flex items-center pr-3">
                                     <button type="button" onclick="togglePasswordVisibility('current-password', 'current-eyeIcon')" class="text-gray-500 focus:outline-none">
-                                        <img id="current-eyeIcon" src="{{ asset('img/eye.svg') }}" alt="">
+                                        <img id="current-eyeIcon" src="{{ asset('img/eye-open.svg') }}" alt="">
                                     </button>
                                 </div>
                             </div>
                             <button class="self-start font-normal text-xs text-[#4DA444] mb-4">Forget Password?</button>
 
                             <h1 class="font-normal text-sm text-[#8D8D8D]">New Password</h1>
-                            <div class="relative bg-[#E0E0E0] rounded-lg mb-4">                        
+                            <form class="relative bg-[#E0E0E0] rounded-lg mb-4">                        
                                 <input id="new-password" type="password" placeholder="" class="w-[370px] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-900">
                                 <div class="absolute inset-y-0 right-0 flex items-center pr-3">
                                     <button type="button" onclick="togglePasswordVisibility('new-password', 'new-eyeIcon')" class="text-gray-500 focus:outline-none">
-                                        <img id="new-eyeIcon" src="{{ asset('img/eye.svg') }}" alt="">
+                                        <img id="new-eyeIcon" src="{{ asset('img/eye-open.svg') }}" alt="">
                                     </button>
                                 </div>
-                            </div>
+                            </form>
                            
 
                             <h1 class="font-normal text-sm text-[#8D8D8D]">Confirm Password</h1>
-                            <div class="relative bg-[#E0E0E0] rounded-lg">                        
+                            <form class="relative bg-[#E0E0E0] rounded-lg">                        
                                 <input id="confirm-password" type="password" placeholder="" class="w-[370px] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-900">
                                 <div class="absolute inset-y-0 right-0 flex items-center pr-3">
                                     <button type="button" onclick="togglePasswordVisibility('confirm-password', 'confirm-eyeIcon')" class="text-gray-500 focus:outline-none">
-                                        <img id="confirm-eyeIcon" src="{{ asset('img/eye.svg') }}" alt="">
+                                        <img id="confirm-eyeIcon" src="{{ asset('img/eye-open.svg') }}" alt="">
                                     </button>
                                 </div>
-                            </div>
+                            </form>
                         </div>
                         
                     </div>
                     <div class="flex gap-4 mt-6 mb-10">
-                        <button class=" bg-[#047857] rounded-3xl py-3 px-6">
+                        <button class=" bg-plantGreen rounded-3xl py-3 px-6">
                             <h1 class="text-white font-poppins font-semibold text-sm">Change Password</h1>
                         </button>
                     </div>
@@ -268,10 +268,10 @@
         var eyeIcon = document.getElementById(eyeIconId);
         if (passwordInput.type === 'password') {
             passwordInput.type = 'text';
-            eyeIcon.src = '{{ asset('img/eye.svg') }}'; // Assuming you have an eye-off icon
+            eyeIcon.src = '{{ asset('img/eye-off.svg') }}'; // Assuming you have an eye-off icon
         } else {
             passwordInput.type = 'password';
-            eyeIcon.src = '{{ asset('img/eye.svg') }}';
+            eyeIcon.src = '{{ asset('img/eye-open.svg') }}';
         }
     }
 

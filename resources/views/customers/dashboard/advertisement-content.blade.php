@@ -1,5 +1,5 @@
 <div class="carousel-wrapper relative w-full h-full flex">
-        <div class="advertisment-content absolute inset-0 opacity-0 transition-opacity duration-500 ease-in-out bg-[#047857] rounded-xl flex-col pl-16 pt-6 drop-shadow-lg flex-shrink-0">
+        <div class="advertisment-content absolute inset-0 opacity-0 transition-opacity duration-500 ease-in-out bg-plantGreen rounded-xl flex-col pl-16 pt-6 drop-shadow-lg flex-shrink-0">
             <div class="text-white text-3xl 2xl:text-4xl font-poppins font-bold">PLANT A TREE STARTS AT <span class="font-poppins font-bold text-3xl 2xl:text-4xl text-[#FFC107]">PHP 100</span></div>
             <div class="text-white text-base font-poppins font-medium">Pay a local member of rural communities to plant a tree of your choice for you.</div>
             <button class="bg-[#FFC107] text-white font-poppins text-lg font-semibold rounded-lg text-center w-[164px] flex items-center justify-center h-8 mt-3 ml-16">PLANT NOW</button>
@@ -48,7 +48,7 @@
         <div class="advertisment-content absolute inset-0 opacity-0 transition-opacity duration-500 ease-in-out bg-[#705444] rounded-xl flex-col pl-16 pt-6 drop-shadow-lg flex-shrink-0">
             <div class="text-white text-3xl 2xl:text-4xl font-poppins font-bold">SUPPORT A FARMER STARTS AT <span class="font-poppins font-bold text-3xl 2xl:text-4xl text-[#FFC107]">PHP 500</span></div>
             <div class="text-white text-base font-poppins font-medium">Plant a fruit-bearing tree so a farmer can harvest its fruits and have additional income.</div>
-            <button class="bg-[#047857] text-white font-poppins text-lg font-semibold rounded-lg text-center w-[164px] flex items-center justify-center h-8 mt-3 ml-16">Support Now</button>
+            <button class="bg-plantGreen text-white font-poppins text-lg font-semibold rounded-lg text-center w-[164px] flex items-center justify-center h-8 mt-3 ml-16">Support Now</button>
             <div class="absolute top-0 right-[160px]">
                 <img src="{{ asset('img/ad-pic3.svg') }}" alt="" class = "opacity-0 custom:opacity-100">
                 <div class="flex gap-2 relative bottom-36 left-64">

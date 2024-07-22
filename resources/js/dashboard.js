@@ -2,8 +2,8 @@
     document.addEventListener('DOMContentLoaded', function () {
         const tabs = document.querySelectorAll('[data-tab-target]');
         const tabContents = document.querySelectorAll('.tab-content');
-        const activeClasses = ['bg-[#92D79E]', 'text-white'];
-        const inactiveClass = 'text-[#92D79E]';
+        const activeClasses = ['bg-tab', 'text-white'];
+        const inactiveClass = 'text-tab';
 
         // Initialize the first tab as active
         tabs[0].classList.add(...activeClasses);
@@ -49,10 +49,10 @@
             slides[currentIndex].classList.remove('opacity-0');
 
             dots.forEach(dot => {
-                dot.classList.remove('w-[24px]');
+                dot.classList.remove('w-6');
                 dot.classList.add('w-[8px]');
             });
-            dots[currentIndex].classList.add('w-[24px]');
+            dots[currentIndex].classList.add('w-6');
             dots[currentIndex].classList.remove('w-[8px]');
         }
 
@@ -123,10 +123,10 @@
         dots.forEach((dot, i) => {
             if (i === index) {
                 dot.classList.add('bg-black');
-                dot.classList.remove('bg-[#7E869E]/25');
+                dot.classList.remove('bg-dot/25');
             } else {
                 dot.classList.remove('bg-black');
-                dot.classList.add('bg-[#7E869E]/25');
+                dot.classList.add('bg-dot/25');
             }
         });
     }

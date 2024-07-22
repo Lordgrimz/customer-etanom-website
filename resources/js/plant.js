@@ -2,12 +2,12 @@ document.addEventListener('DOMContentLoaded', function() {
     // Tab functionality
     const tabs = document.querySelectorAll('.tab');
     const tabContents = document.querySelectorAll('.tab-content');
-    const activeClasses = ['text-[#047857]'];
+    const activeClasses = ['text-plantGreen'];
     const inactiveClass = 'text-[#000000]/65';
 
     // Initialize the first tab as active
     tabs[0].classList.add(...activeClasses);
-    tabs[0].querySelector('.tab-indicator').classList.add('border-[#047857]', 'opacity-100');
+    tabs[0].querySelector('.tab-indicator').classList.add('border-plantGreen', 'opacity-100');
     document.querySelector('#all').classList.remove('hidden');
 
     tabs.forEach(tab => {
@@ -20,12 +20,12 @@ document.addEventListener('DOMContentLoaded', function() {
             tabs.forEach(tab => {
                 tab.classList.remove(...activeClasses);
                 tab.classList.add(inactiveClass);
-                tab.querySelector('.tab-indicator').classList.remove('border-[#047857]', 'opacity-100');
+                tab.querySelector('.tab-indicator').classList.remove('border-plantGreen', 'opacity-100');
             });
 
             tab.classList.add(...activeClasses);
             tab.classList.remove(inactiveClass);
-            tab.querySelector('.tab-indicator').classList.add('border-[#047857]', 'opacity-100');
+            tab.querySelector('.tab-indicator').classList.add('border-plantGreen', 'opacity-100');
         });
     });
 

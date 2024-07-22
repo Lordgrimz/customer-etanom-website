@@ -19,7 +19,7 @@
     <div class="tab-section bg-gray rounded-lg p-5 h-full min-h-screen w-full flex flex-col">
     <div class="tabs flex flex-nowrap gap-[1.80%] mx-3 mt-8 overflow-x-auto scrollbar-thin scrollbar-thumb-[#76B583] scrollbar-track-[#f1f1f1]">
     <button
-        class="group hover:text-white w-[18.5%] min-w-[220px] hover:bg-[#92D79E] planted font-xs font-poppins font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
+        class="group hover:text-white w-[18.5%] min-w-[220px] shadow hover:bg-tab planted font-xs font-poppins font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
         data-tab-target="#trees-planted">
         <img src="{{ asset('img/Seed-Img.svg') }}" class=" group-hover:animate-bounce" alt="">
         <div class = "">
@@ -28,7 +28,7 @@
         </div>
     </button>
     <button
-        class="group hover:text-white w-[18.5%] min-w-[220px] hover:bg-[#92D79E] planted font-xs font-poppins text-[#92D79E] font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
+        class="group hover:text-white w-[18.5%] min-w-[220px] shadow hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
         data-tab-target="#trees-planting">
         <img src="{{ asset('img/Planting-Img.svg') }}" class=" group-hover:animate-bounce" alt="">
         <div class = "">
@@ -37,7 +37,7 @@
         </div>
     </button>
     <button
-        class="group hover:text-white w-[18.5%] min-w-[220px] hover:bg-[#92D79E] planted font-xs font-poppins text-[#92D79E] font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
+        class="group hover:text-white w-[18.5%] min-w-[220px] shadow hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
         data-tab-target="#trees-growing">
         <img src="{{ asset('img/Plant-Img.svg') }}" class=" group-hover:animate-bounce" alt="">
         <div class = "">
@@ -46,7 +46,7 @@
         </div>
     </button>
     <button
-        class="group hover:text-white w-[18.5%] min-w-[220px] hover:bg-[#92D79E] planted font-xs font-poppins text-[#92D79E] font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
+        class="group hover:text-white w-[18.5%] min-w-[220px] shadow hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
         data-tab-target="#tree-growers">
         <img src="{{ asset('img/Planter-Img.svg') }}" class=" group-hover:animate-bounce" alt="">
         <div class = "">
@@ -55,7 +55,7 @@
         </div>
     </button>
     <button
-        class="group relative hover:text-white w-[18.5%] min-w-[220px] hover:bg-[#92D79E] planted font-xs font-poppins text-[#92D79E] font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
+        class="group hover:text-white w-[18.5%] min-w-[220px] shadow hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
         data-tab-target="#your-orders">
         <img src="{{ asset('img/Order-Img.svg') }}" class=" group-hover:animate-bounce" alt="">
         <div class = "">
@@ -739,7 +739,7 @@
                             alt=""></button>
                 </div>
                 <div class="flex flex-col">
-                    <div class="flex w-full bg-[#047857] rounded-md py-2 mt-10 px-6">
+                    <div class="flex w-full bg-plantGreen rounded-md py-2 mt-10 px-6">
                         <h1 class="font-poppins font-semibold text-base text-white w-1/4 pl-4">Tree(s)</h1>
                         <div class="grid grid-cols-5 w-full justify-items-start ml-32">
                             <h1 class="font-poppins font-semibold text-base text-white">Type</h1>
@@ -908,7 +908,7 @@
             <div class="view-images flex font-poppins justify-between items-center   ">
                 <h1 class="font-semibold text-xl text-[#4DA444]">View Images</h1>
                 <button id="btn-close-subscribe"
-                    class="text-base text-black rounded-full px-2 border-2 font-mono bg-[#7E869E]/25">x</button>
+                    class="text-base text-black rounded-full px-2 border-2 font-mono bg-dot/25">x</button>
             </div>
             <hr class="border-t border-[#000000]/15 w-full mt-4 mb-12">
             <div class="modal-body flex w-full h-full mb-6">
@@ -928,9 +928,9 @@
                             </svg>
                         </button>
                         <ul class="flex gap-2 items-center">
-                            <li class="modal-dot h-[10px] w-[10px] rounded-full bg-[#7E869E]/25" data-index="0"></li>
-                            <li class="modal-dot h-[10px] w-[10px] rounded-full bg-[#7E869E]/25" data-index="1"></li>
-                            <li class="modal-dot h-[10px] w-[10px] rounded-full bg-[#7E869E]/25" data-index="2"></li>
+                            <li class="modal-dot h-[10px] w-[10px] rounded-full bg-dot/25" data-index="0"></li>
+                            <li class="modal-dot h-[10px] w-[10px] rounded-full bg-dot/25" data-index="1"></li>
+                            <li class="modal-dot h-[10px] w-[10px] rounded-full bg-dot/25" data-index="2"></li>
                         </ul>
                         <button class="modal-next">
                             <svg width="20" height="20" viewBox="0 0 40 40" fill="none"

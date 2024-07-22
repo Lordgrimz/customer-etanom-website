@@ -7,6 +7,7 @@ export default {
         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
         './storage/framework/views/*.php',
         './resources/views/**/*.blade.php',
+        './resources/js/**/*.js',
     ],
 
     theme: {
@@ -18,6 +19,12 @@ export default {
             },
             screens: {
                 'custom': '1400px',
+                'custom2':'650px',
+            },
+            colors: {
+                tab: '#92D79E',
+                dot: '#7E869E',
+                plantGreen: '#047857',
             },
         },
     },
