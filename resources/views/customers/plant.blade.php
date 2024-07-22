@@ -14,21 +14,21 @@
     <div class="tabs grid grid-cols-3 gap-4 custom:w-[37%] lg:w-[60%] w-full font-poppins font-bold text-lg text-[#000000]/65 mt-6">
     <button class="flex flex-col items-center group tab" data-tab-target="#all">
         <div>
-            <h1 class="pt-2 pb-1 group-hover:text-[#047857]">All</h1>
+            <h1 class="pt-2 pb-1 group-hover:text-plantGreen">All</h1>
         </div>
-        <div class="tab-indicator opacity-0 group-hover:opacity-100 group-hover:border-[#047857] mx-0.5 border-b-[6px] rounded-t-lg" style="width: calc(100% - 24px);"></div>
+        <div class="tab-indicator opacity-0 group-hover:opacity-100 group-hover:border-plantGreen mx-0.5 border-b-[6px] rounded-t-lg" style="width: calc(100% - 24px);"></div>
     </button>
     <button class="flex flex-col items-center group tab" data-tab-target="#hardwood">
         <div>
-            <h1 class="pt-2 pb-1 group-hover:text-[#047857]">Hardwood</h1>
+            <h1 class="pt-2 pb-1 group-hover:text-plantGreen">Hardwood</h1>
         </div>
-        <div class="tab-indicator opacity-0 group-hover:opacity-100 group-hover:border-[#047857] mx-0.5 border-b-[6px] rounded-t-lg" style="width: calc(100% - 8px);"></div>
+        <div class="tab-indicator opacity-0 group-hover:opacity-100 group-hover:border-plantGreen mx-0.5 border-b-[6px] rounded-t-lg" style="width: calc(100% - 8px);"></div>
     </button>
     <button class="flex flex-col items-center group tab" data-tab-target="#fruit-bearing">
         <div>
-            <h1 class="pt-2 pb-1 group-hover:text-[#047857]">Fruit-Bearing</h1>
+            <h1 class="pt-2 pb-1 group-hover:text-plantGreen">Fruit-Bearing</h1>
         </div>
-        <div class="tab-indicator opacity-0 group-hover:opacity-100 group-hover:border-[#047857] mx-0.5 border-b-[6px] rounded-t-lg" style="width: calc(100% - 8px);"></div>
+        <div class="tab-indicator opacity-0 group-hover:opacity-100 group-hover:border-plantGreen mx-0.5 border-b-[6px] rounded-t-lg" style="width: calc(100% - 8px);"></div>
     </button>
     </div>
         <hr class="border-t border-[#7E8684]/50 border-[3px] rounded-3xl mx-3">

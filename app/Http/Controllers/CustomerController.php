@@ -6,9 +6,16 @@ use Illuminate\Http\Request;
 
 class CustomerController extends Controller
 {
-    public function welcomepage (){
-
-    return view('customers.welcomepage');
+    public function phone() {
+        // Example data to pass to the view
+        $data = ['pageTitle' => 'Welcome Page'];
+        return view('customers.phone', $data);
+    }
+    
+    public function email() {
+        // Example data to pass to the view
+        $data = ['pageTitle' => 'Email Page'];
+        return view('customers.email', $data);
     }
 
     public function signup (){
@@ -39,6 +46,8 @@ class CustomerController extends Controller
 
         return view('customers.message.main');
     }
+
+   
 }
 
 

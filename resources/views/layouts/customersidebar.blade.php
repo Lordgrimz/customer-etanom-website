@@ -81,7 +81,7 @@
                 <div class = "w-full h-fit flex flex-col">
                     <hr class="border-t-[2px] border-white w-full mt-4 mb-2">
                     <div class="sidebar-item flex p-0 m-0 rounded-l-lg group w-full hover:bg-white" data-link="welcome">
-                        <a href="/welcome" class="sidebar-link w-[95%] flex items-center gap-3 text-white group-hover  font-poppins font-base font-semibold group-hover:text-[#444444] p-2.5 rounded-l-lg">
+                        <a href="/login/phone" class="sidebar-link w-[95%] flex items-center gap-3 text-white group-hover  font-poppins font-base font-semibold group-hover:text-[#444444] p-2.5 rounded-l-lg">
                             <img src="{{ asset('img/home.svg') }}" alt="" class="logout-icon group-hover:hidden">
                             <img src="{{ asset('img/home-active.svg') }}" alt="logout" class="logout-icon-brown hidden group-hover:block">
                             Logout
