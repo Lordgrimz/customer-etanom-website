@@ -90,8 +90,8 @@
                     <h1 class="text-[15px] text-[#2F2F2F] font-normal space mr-1">Resend </h1>
                     <h1 class="text-[15px] text-[#9C9C9C] font-normal">OTP in 1:00</h1>
                 </div>
-                <button id = "btn-close-otp" class="btn-continue w-full p-2 rounded-lg bg-[#4DA444] text-white font-poppins font-semibold text-center
-                hover:bg-[#3d8336] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35722f] ">Continue</button>
+                <a href="/dashboard" id = "btn-close-otp" class="btn-continue w-full p-2 rounded-lg bg-[#4DA444] text-white font-poppins font-semibold text-center
+                hover:bg-[#3d8336] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35722f] ">Continue</a>
             </div>
         </div>
     </div>

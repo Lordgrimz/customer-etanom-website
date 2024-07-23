@@ -107,7 +107,7 @@
 
 
 
- ///////////// SUBSCRIBE-MODAL SCRIPT ///////////
+ ///////////// SLIDING IMAGE IN SUBSCRIBE SCRIPT ///////////
     document.addEventListener('DOMContentLoaded', function() {
     const slides = document.querySelectorAll('.slide-img');
     const dots = document.querySelectorAll('.modal-dot');
@@ -153,10 +153,10 @@
 
     showSlide(currentIndex);
 });
- ///////////// SUBSCRIBE-MODAL SCRIPT ///////////
+ ///////////// SLIDING IMAGE IN SUBSCRIBE SCRIPT ///////////
 
 
- ///////////// PLANT NOW MODAL SCRIPT ///////////
+ ///////////// SUBSCRIBE SCRIPT ///////////
 
 document.addEventListener('DOMContentLoaded', function() {
 
@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const modal = document.querySelector('.modal');
 
     // Open modal
-    document.querySelectorAll('.btn-open-subscribe').forEach(button => {
+    document.querySelectorAll('.btn-open-subscribed').forEach(button => {
         button.addEventListener('click', function() {
             modalWrapper.classList.remove('hidden');
             setTimeout(() => {
@@ -184,4 +184,4 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 300); // Match the duration of the transition
     });
 });
- ///////////// PLANT NOW MODAL SCRIPT ///////////
+ ///////////// SUBSCRIBE SCRIPT ///////////

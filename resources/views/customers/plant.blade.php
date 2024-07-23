@@ -39,8 +39,10 @@
                     <input id="plant-search" type="text" class="border-none w-full bg-transparent h-full focus:ring-0 font-poppins" placeholder="Search for a tree">
                     <button class = "filter"><img src="{{ asset('img/filter.svg') }}" class="float-end mr-4" alt=""></button>
                 </div>
-                <div class="flex flex-wrap gap-[27.2px] mt-5">
-                    <div class="card flex flex-col w-[220px] h-[270px] mt-4 border-white rounded-b-lg shadow-2xl font-poppins">
+                <div class="flex flex-wrap gap-x-[2.25%] gap-y-[11.2px] mt-5 w-full">
+
+                    @for ($i = 0; $i < 8; $i++)
+                    <div class="card flex flex-col w-[48.75%] sm:w-[31.75%] md:w-[23.30%] lg:w-[23.30%] xl:w-[18.2%]  h-fit pb-1 mt-4 border-white rounded-b-lg shadow-2xl font-poppins">
                         <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-b-3xl rounded-t-md w-full" alt="">
                         <div class="card-content flex flex-col h-full w-full py-2 px-5">
                             <h1 class="text-lg font-semibold">Tree Name</h1>
@@ -51,91 +53,15 @@
                                 <img src="{{ asset('img/Peso-Icon.svg') }}" class="group-hover:animate-bounce mr-2" alt="">
                                 <h1 class="price text-sm font-normal mb-1">Tree Price</h1>
                             </div> 
-                            <button class = "btn-open-plant border-2 bg-[#7CCF51] rounded-2xl w-[128px] mt-[2px] py-[4px]">
+                            <button class = "btn-open-plant border-2 bg-[#7CCF51] rounded-2xl w-[70%] mt-[2px] py-[4px]">
                                 <h1 class="text-white font-poppins font-semibold text-sm">PLANT NOW</h1>
                             </button>
                         </div>
                     </div>
-                    <div class="card flex flex-col w-[220px] h-[270 px] mt-4 border-white rounded-b-lg shadow-2xl font-poppins">
-                        <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-b-3xl rounded-t-md w-full" alt="">
-                        <div class="card-content flex flex-col h-full w-full py-2 px-5">
-                            <h1 class="text-lg font-semibold">Tree Name</h1>
-                            <h1 class="text-sm font-normal text-[#434343]/75">Tree Type</h1>
-
-                            <div class="flex mt-3">
-              
-                                <img src="{{ asset('img/Peso-Icon.svg') }}" class="group-hover:animate-bounce mr-2" alt="">
-                                <h1 class="price text-sm font-normal mb-1">Tree Price</h1>
-                            </div> 
-                            <button class = "btn-open-plant border-2 bg-[#7CCF51] rounded-2xl w-[128px] mt-[2px] py-[4px]">
-                                <h1 class="text-white font-poppins font-semibold text-sm">PLANT NOW</h1>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="card flex flex-col w-[220px] h-[270 px] mt-4 border-white rounded-b-lg shadow-2xl font-poppins">
-                        <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-b-3xl rounded-t-md w-full" alt="">
-                        <div class="card-content flex flex-col h-full w-full py-2 px-5">
-                            <h1 class="text-lg font-semibold">Tree Name</h1>
-                            <h1 class="text-sm font-normal text-[#434343]/75">Tree Type</h1>
-
-                            <div class="flex mt-3">
-              
-                                <img src="{{ asset('img/Peso-Icon.svg') }}" class="group-hover:animate-bounce mr-2" alt="">
-                                <h1 class="price text-sm font-normal mb-1">Tree Price</h1>
-                            </div> 
-                            <button class = "btn-open-plant border-2 bg-[#7CCF51] rounded-2xl w-[128px] mt-[2px] py-[4px]">
-                                <h1 class="text-white font-poppins font-semibold text-sm">PLANT NOW</h1>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="card flex flex-col w-[220px] h-[270 px] mt-4 border-white rounded-b-lg shadow-2xl font-poppins">
-                        <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-b-3xl rounded-t-md w-full" alt="">
-                        <div class="card-content flex flex-col h-full w-full py-2 px-5">
-                            <h1 class="text-lg font-semibold">Tree Name</h1>
-                            <h1 class="text-sm font-normal text-[#434343]/75">Tree Type</h1>
-
-                            <div class="flex mt-3">
-              
-                                <img src="{{ asset('img/Peso-Icon.svg') }}" class="group-hover:animate-bounce mr-2" alt="">
-                                <h1 class="price text-sm font-normal mb-1">Tree Price</h1>
-                            </div> 
-                            <button class = "btn-open-plant border-2 bg-[#7CCF51] rounded-2xl w-[128px] mt-[2px] py-[4px]">
-                                <h1 class="text-white font-poppins font-semibold text-sm">PLANT NOW</h1>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="card flex flex-col w-[220px] h-[270 px] mt-4 border-white rounded-b-lg shadow-2xl font-poppins">
-                        <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-b-3xl rounded-t-md w-full" alt="">
-                        <div class="card-content flex flex-col h-full w-full py-2 px-5">
-                            <h1 class="text-lg font-semibold">Tree Name</h1>
-                            <h1 class="text-sm font-normal text-[#434343]/75">Tree Type</h1>
-
-                            <div class="flex mt-3">
-              
-                                <img src="{{ asset('img/Peso-Icon.svg') }}" class="group-hover:animate-bounce mr-2" alt="">
-                                <h1 class="price text-sm font-normal mb-1">Tree Price</h1>
-                            </div> 
-                            <button class = "btn-open-plant border-2 bg-[#7CCF51] rounded-2xl w-[128px] mt-[2px] py-[4px]">
-                                <h1 class="text-white font-poppins font-semibold text-sm">PLANT NOW</h1>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="card flex flex-col w-[220px] h-[270 px] mt-4 border-white rounded-b-lg shadow-2xl font-poppins">
-                        <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-b-3xl rounded-t-md w-full" alt="">
-                        <div class="card-content flex flex-col h-full w-full py-2 px-5">
-                            <h1 class="text-lg font-semibold">Tree Name</h1>
-                            <h1 class="text-sm font-normal text-[#434343]/75">Tree Type</h1>
-
-                            <div class="flex mt-3">
-              
-                                <img src="{{ asset('img/Peso-Icon.svg') }}" class="group-hover:animate-bounce mr-2" alt="">
-                                <h1 class="price text-sm font-normal mb-1">Tree Price</h1>
-                            </div> 
-                            <button class = "btn-open-plant border-2 bg-[#7CCF51] rounded-2xl w-[128px] mt-[2px] py-[4px]">
-                                <h1 class="text-white font-poppins font-semibold text-sm">PLANT NOW</h1>
-                            </button>
-                        </div>
-                    </div>
+                    @endfor
+                    
+                    
+                </div>
                     
                 </div>
             </div>

@@ -38,8 +38,8 @@
                         </div>
                     </div>
 
-                    <button class="btn-open-otp mt-6 btn-continue w-full p-2 rounded-lg bg-[#4DA444] text-white font-poppins font-semibold text-center
-                    hover:bg-[#3d8336] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35722f]">Continue</button>
+                    <a href="/dashboard" class="btn-open-otp mt-6 btn-continue w-full p-2 rounded-lg bg-[#4DA444] text-white font-poppins font-semibold text-center
+                    hover:bg-[#3d8336] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35722f]">Continue</a>
                     <div class="flex items-center w-full my-6">
                         <div class="flex-grow border-t border-gray-400/55"></div>
                         <span class="mx-4 text-black font-poppins font-normal">OR</span>
@@ -65,11 +65,12 @@
                         <path d="M11.4332 3.19311H13.9868V0.135417C13.5462 0.09375 12.0311 0 10.2666 0C2.18758 0 4.38566 6.29006 4.06399 7.21154H0V10.6298H4.06282V19.2308H9.04403V10.6306H12.9425L13.5614 7.21234H9.04287C9.26198 4.94952 8.15595 3.19311 11.4332 3.19311Z" fill="#3B5999"/>
                         </svg>
                     Login with Facebook</button>
-                    <a href="welcome/email" class="btn-facebook gap-4 flex justify-center items-center mt-4 continue w-full p-2 rounded-lg bg-white text-[#2F2F2F] font-poppins font-normal text-center shadow-md hover:bg-[#cccccc]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5e5e5]/55">
+                    <a href="/login/phone" class="btn-facebook gap-4 flex justify-center items-center mt-4 continue w-full p-2 rounded-lg bg-white text-[#2F2F2F] font-poppins font-normal text-center shadow-md hover:bg-[#cccccc]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5e5e5]/55">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M22 6C22 4.9 21.1 4 20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6ZM20 6L12 11L4 6H20ZM20 18H4V8L12 13L20 8V18Z" fill="#555555"/>
+                            <path d="M16.5559 12.906L16.1009 13.359C16.1009 13.359 15.0179 14.435 12.0629 11.497C9.10788 8.55898 10.1909 7.48298 10.1909 7.48298L10.4769 7.19698C11.1839 6.49498 11.2509 5.36698 10.6339 4.54298L9.37388 2.85998C8.60988 1.83998 7.13488 1.70498 6.25988 2.57498L4.68988 4.13498C4.25688 4.56698 3.96688 5.12498 4.00188 5.74498C4.09188 7.33198 4.80988 10.745 8.81388 14.727C13.0609 18.949 17.0459 19.117 18.6749 18.965C19.1909 18.917 19.6389 18.655 19.9999 18.295L21.4199 16.883C22.3799 15.93 22.1099 14.295 20.8819 13.628L18.9719 12.589C18.1659 12.152 17.1859 12.28 16.5559 12.906Z" fill="#555555"/>
                         </svg>
-                        Login with Email
+
+                        Login with Phone Number
                     </a>
 
                     <div class="flex justify-center items-center mt-4 gap-1">

@@ -32,14 +32,16 @@ Route::group(['prefix' => "pages"], function () {
 Route::get('/ibotika', [IbotikaController::class,'index']);
 
 Route::get('/signup', [CustomerController::class, 'signup']);
-Route::get('/', [CustomerController::class, 'dashboard']);
+
 Route::get('/dashboard', [CustomerController::class, 'dashboard']);
 Route::get('/plant', [CustomerController::class, 'plant']);
 Route::get('/profile', [CustomerController::class, 'profile']);
 Route::get('/settings', [CustomerController::class, 'settings']);
 Route::get('/message', [CustomerController::class, 'message']);
+Route::get('/', [CustomerController::class, 'phone']);
 
 Route::prefix('login')->group(function () {
+
     Route::get('/phone', [CustomerController::class, 'phone']);
     Route::get('/email', [CustomerController::class, 'email']);
 });
