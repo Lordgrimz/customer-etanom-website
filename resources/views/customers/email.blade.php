@@ -18,28 +18,42 @@
                         
                     </div>
                     <div class="form flex-col w-full">
-                        <form class="">
-                            <input type="text" placeholder="Email Address" class="w-full rounded-lg font-poppins font-normal mt-8 border-0 px-4">
-                        </form>
-                        <form class="m-0 p-0 rounded-lg bg-white flex items-center justify-center">
-                            <input id="current-password" type="password" placeholder="Enter Password" class="w-full border-none rounded-lg pl-4 bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-900">
-                            <div class="pr-4 flex items-center justify-center">
-                                <button type="button" onclick="togglePasswordVisibility('current-password', 'current-eyeIcon')" class="text-gray-500 focus:outline-none">
-                                    <img id="current-eyeIcon" src="{{ asset('img/eye-open.svg') }}" alt="">
-                                </button>
+                        <form method="POST" action="{{ route('login') }}" class="w-full">
+                            @csrf
+                            <input type="email" name="email" placeholder="Email Address" class="w-full rounded-lg font-poppins font-normal mt-8 border-0 px-4" required>
+                            @if (session('error'))
+                                <div class="alert alert-danger">
+                                    {{ session('error') }}
+                                </div>
+                            @endif
+
+                            @if (session('success'))
+                                <div class="alert alert-success">
+                                    {{ session('success') }}
+                                </div>
+                            @endif
+                            <div class="m-0 p-0 rounded-lg bg-white flex items-center justify-center mt-4">
+                                <input id="password" type="password" name="password" placeholder="Enter Password" class="w-full border-none rounded-lg pl-4 bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-900" required>
+                                <div class="pr-4 flex items-center justify-center">
+                                    <button type="button" onclick="togglePasswordVisibility('password', 'eyeIcon')" class="text-gray-500 focus:outline-none">
+                                        <img id="eyeIcon" src="{{ asset('img/eye-open.svg') }}" alt="">
+                                    </button>
+                                </div>
                             </div>
+
+                            <div class="flex justify-between items-center w-full mt-1">
+                                <label class="flex items-center font-poppins font-normal text-sm">
+                                    <input type="checkbox" name="remember" class="mr-2 rounded border-gray-300 text-[#4DA444] focus:outline-white">
+                                    Remember me
+                                </label>
+                                <a href="{{ route('password.request') }}" class="btn-forgetpassword font-poppins text-sm text-[#4DA444] font-normal hover:text-[#35722f]">Forget password?</a>
+                            </div>
+                            <button type = "submit" class="btn-open-otp mt-6 btn-continue w-full p-2 rounded-lg bg-[#4DA444] text-white font-poppins font-semibold text-center
+                            hover:bg-[#3d8336] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35722f]">Continue</button>
                         </form>
-                        <div class="flex justify-between items-center w-full mt-1">
-                            <label class="flex items-center font-poppins font-normal text-sm">
-                                <input type="checkbox" class="mr-2 rounded border-gray-300 text-[#4DA444] focus:outline-white">
-                                Remember me
-                            </label>
-                            <a href="/forget"><button class="btn-forgetpassword font-poppins text-sm text-[#4DA444] font-normal hover:text-[#35722f]">Forget password?</button></a>
-                        </div>
                     </div>
 
-                    <a href="/dashboard" class="btn-open-otp mt-6 btn-continue w-full p-2 rounded-lg bg-[#4DA444] text-white font-poppins font-semibold text-center
-                    hover:bg-[#3d8336] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35722f]">Continue</a>
+                   
                     <div class="flex items-center w-full my-6">
                         <div class="flex-grow border-t border-gray-400/55"></div>
                         <span class="mx-4 text-black font-poppins font-normal">OR</span>
@@ -95,10 +109,10 @@
             var eyeIcon = document.getElementById(eyeIconId);
             if (passwordInput.type === 'password') {
                 passwordInput.type = 'text';
-                eyeIcon.src = '{{ asset('img/eye-off.svg') }}'; // Assuming you have an eye-off icon
+                eyeIcon.src = "{{ asset('img/eye-off.svg') }}"; // Assuming you have an eye-off icon
             } else {
                 passwordInput.type = 'password';
-                eyeIcon.src = '{{ asset('img/eye-open.svg') }}';
+                eyeIcon.src = "{{ asset('img/eye-open.svg') }}";
             }
         }
 </script>
