@@ -11,7 +11,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [CustomerController::class, 'dashboard'])->name('customer.dashboard');
     Route::get('/plant', [CustomerController::class, 'plant'])->name('customer.plant');
     Route::get('/profile', [CustomerController::class, 'profile'])->name('customer.profile');
+
     Route::get('/settings', [CustomerController::class, 'settings'])->name('customer.settings');
+    Route::post('/settings/update-profile', [CustomerController::class, 'updateProfile'])->name('customer.updateProfile');
+
     Route::get('/message', [CustomerController::class, 'message'])->name('customer.message');
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
