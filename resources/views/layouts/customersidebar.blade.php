@@ -78,16 +78,19 @@
                     </div>
                 </div>
 
-                <div class = "w-full h-fit flex flex-col">
+                <div class="w-full h-fit flex flex-col">
                     <hr class="border-t-[2px] border-white w-full mt-4 mb-2">
-                    <div class="sidebar-item flex p-0 m-0 rounded-l-lg group w-full hover:bg-white" data-link="welcome">
-                        <a href="/login/phone" class="sidebar-link w-[95%] flex items-center gap-3 text-white group-hover  font-poppins font-base font-semibold group-hover:text-[#444444] p-2.5 rounded-l-lg">
+                    <form method="POST" action="{{ route('logout') }}" class="sidebar-item flex p-0 m-0 rounded-l-lg group w-full hover:bg-white" data-link="welcome">
+                        @csrf
+                        @method('POST')
+                        <button type="submit" class="sidebar-link w-[95%] flex items-center gap-3 text-white group-hover font-poppins font-base font-semibold group-hover:text-[#444444] p-2.5 rounded-l-lg">
                             <img src="{{ asset('img/home.svg') }}" alt="" class="logout-icon group-hover:hidden">
                             <img src="{{ asset('img/home-active.svg') }}" alt="logout" class="logout-icon-brown hidden group-hover:block">
                             Logout
-                        </a>
-                    </div>
+                        </button>
+                    </form>
                 </div>
+
             </div>
                 
                
@@ -107,7 +110,7 @@
 </html>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function () {
     const links = document.querySelectorAll('.sidebar-link');
     const items = document.querySelectorAll('.sidebar-item');
 
@@ -117,6 +120,12 @@
 
     links.forEach(link => {
         link.addEventListener('click', function (event) {
+            // Check if the clicked link is the logout button
+            if (this.closest('form')) {
+                // Allow the form to submit normally
+                return;
+            }
+            
             event.preventDefault();
             // Remove active class from all links and items, reset SVG color
             // links.forEach(link => {
@@ -153,7 +162,7 @@
         } else {
             link.classList.add('text-white'); // Ensure non-active links are white
             link.querySelector('img').style = svgFilterInactive; // Reset SVG color to white
-        }
+    }
     });
 });
 

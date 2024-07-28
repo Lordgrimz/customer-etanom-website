@@ -73,7 +73,7 @@
                         class="border-none w-full bg-transparent h-full focus:ring-0 font-poppins"
                         placeholder="Search for a tree">
                     <button class="filter"><img src="{{ asset('img/filter.svg') }}" class="float-end mr-4"
-                            alt=""></button>
+                            alt=""></button>    
                 </div>
                 <div class="flex flex-wrap gap-[1.80%] mt-6 w-full">
                 @for ($i = 0; $i < 5; $i++)
@@ -280,158 +280,33 @@
                     <button class="filter"><img src="{{ asset('img/filter.svg') }}" class="float-end mr-4"
                             alt=""></button>
                 </div>
-                <div class="flex flex-wrap gap-x-[3%] gap-y-3 mt-6 w-full">
-                    <div
-                        class="card flex flex-col items-center w-[22.75%] pb-4 h-[fit] mt-4 border-gray border rounded-lg font-poppins ">
-
-                        <img src="{{ asset('img/tree-grower.svg') }}" class="w" alt="">
+                <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:gap-x-8 sm:gap-y-4 mt-6 w-full">
+                    @for ($i = 0; $i < 7; $i++)
+                    <div class="card flex flex-col items-center pb-4 mt-4 border-gray border rounded-lg font-poppins">
+                        <img src="{{ asset('img/tree-grower.svg') }}" class="rounded-t-lg" alt="">
                         <div class="card-content flex flex-col items-center h-full w-full px-5 gap-0.5">
                             <h1 class="text-lg font-semibold">Planter Full Name</h1>
                             <div class="flex my-2">
-                                <img src="{{ asset('img/Pin-Icon.svg') }}"
-                                    class="group-hover:animate-bounce mr-2 self-start pt-1 pl-1" alt="">
+                                <img src="{{ asset('img/Pin-Icon.svg') }}" class="group-hover:animate-bounce mr-2 self-start pt-1 pl-1" alt="">
                                 <h1 class="location text-sm font-normal">Naawan, Misamis Oriental, Philippines</h1>
                             </div>
                             <div class="flex">
-                                <img src="{{ asset('img/mdi_person-outline.svg') }}"
-                                    class="group-hover:animate-bounce mr-2" alt="">
-                                <h1 class="planter-name tree-type location text-sm font-normal">Mapulong Tree Grower's
-                                    Association</h1>
+                                <img src="{{ asset('img/mdi_person-outline.svg') }}" class="group-hover:animate-bounce mr-2" alt="">
+                                <h1 class="planter-name tree-type location text-sm font-normal">Mapulong Tree Grower's Association</h1>
                             </div>
                             <hr class="border-t border-[#000000]/15 w-full mt-4">
-                            <button
-                                class="text-center border-[1px] border-black bg-[#E1E1E1]/55 rounded-xl w-full mt-[8px] py-[4px]">
+                            <button class="text-center border-[1px] border-black bg-[#E1E1E1]/55 rounded-xl w-full mt-[8px] py-[4px]">
                                 <h1 class="text-black/75 font-poppins font-medium text-sm">Send Message</h1>
                             </button>
-                            <button
-                                class="text-center border-[1px] border-black bg-white rounded-xl w-full mt-[8px] py-[4px]">
+                            <button class="text-center border-[1px] border-black bg-white rounded-xl w-full mt-[8px] py-[4px]">
                                 <h1 class="text-black/75 font-poppins font-medium text-sm">Call Now</h1>
                             </button>
-
                         </div>
-
                     </div>
-                    <div
-                        class="card flex flex-col items-center w-[22.75%] pb-4 h-[fit] mt-4 border-gray border rounded-lg font-poppins ">
-
-                        <img src="{{ asset('img/tree-grower.svg') }}" class="w" alt="">
-                        <div class="card-content flex flex-col items-center h-full w-full px-5 gap-0.5">
-                            <h1 class="text-lg font-semibold">Planter Full Name</h1>
-                            <div class="flex my-2">
-                                <img src="{{ asset('img/Pin-Icon.svg') }}"
-                                    class="group-hover:animate-bounce mr-2 self-start pt-1 pl-1" alt="">
-                                <h1 class="location text-sm font-normal">Naawan, Misamis Oriental, Philippines</h1>
-                            </div>
-                            <div class="flex">
-                                <img src="{{ asset('img/mdi_person-outline.svg') }}"
-                                    class="group-hover:animate-bounce mr-2" alt="">
-                                <h1 class="planter-name tree-type location text-sm font-normal">Mapulong Tree Grower's
-                                    Association</h1>
-                            </div>
-                            <hr class="border-t border-[#000000]/15 w-full mt-4">
-                            <button
-                                class="text-center border-[1px] border-black bg-[#E1E1E1]/55 rounded-xl w-full mt-[8px] py-[4px]">
-                                <h1 class="text-black/75 font-poppins font-medium text-sm">Send Message</h1>
-                            </button>
-                            <button
-                                class="text-center border-[1px] border-black bg-white rounded-xl w-full mt-[8px] py-[4px]">
-                                <h1 class="text-black/75 font-poppins font-medium text-sm">Call Now</h1>
-                            </button>
-
-                        </div>
-
-                    </div>
-                    <div
-                        class="card flex flex-col items-center w-[22.75%] pb-4 h-[fit] mt-4 border-gray border rounded-lg font-poppins ">
-                        <img src="{{ asset('img/tree-grower.svg') }}" class="w" alt="">
-
-                        <div class="card-content flex flex-col items-center h-full w-full px-5 gap-0.5">
-                            <h1 class="text-lg font-semibold">Planter Full Name</h1>
-                            <div class="flex my-2">
-                                <img src="{{ asset('img/Pin-Icon.svg') }}"
-                                    class="group-hover:animate-bounce mr-2 self-start pt-1 pl-1" alt="">
-                                <h1 class="location text-sm font-normal">Naawan, Misamis Oriental, Philippines</h1>
-                            </div>
-                            <div class="flex">
-                                <img src="{{ asset('img/mdi_person-outline.svg') }}"
-                                    class="group-hover:animate-bounce mr-2" alt="">
-                                <h1 class="planter-name tree-type location text-sm font-normal">Mapulong Tree Grower's
-                                    Association</h1>
-                            </div>
-                            <hr class="border-t border-[#000000]/15 w-full mt-4">
-                            <button
-                                class="text-center border-[1px] border-black bg-[#E1E1E1]/55 rounded-xl w-full mt-[8px] py-[4px]">
-                                <h1 class="text-black/75 font-poppins font-medium text-sm">Send Message</h1>
-                            </button>
-                            <button
-                                class="text-center border-[1px] border-black bg-white rounded-xl w-full mt-[8px] py-[4px]">
-                                <h1 class="text-black/75 font-poppins font-medium text-sm">Call Now</h1>
-                            </button>
-
-                        </div>
-
-                    </div>
-                    <div
-                        class="card flex flex-col items-center w-[22.75%] pb-4 h-[fit] mt-4 border-gray border rounded-lg font-poppins ">
-                        <img src="{{ asset('img/tree-grower.svg') }}" class="" alt="">
-
-                        <div class="card-content flex flex-col items-center h-full w-full px-5 gap-0.5">
-                            <h1 class="text-lg font-semibold">Planter Full Name</h1>
-                            <div class="flex my-2">
-                                <img src="{{ asset('img/Pin-Icon.svg') }}"
-                                    class="group-hover:animate-bounce mr-2 self-start pt-1 pl-1" alt="">
-                                <h1 class="location text-sm font-normal">Naawan, Misamis Oriental, Philippines</h1>
-                            </div>
-                            <div class="flex">
-                                <img src="{{ asset('img/mdi_person-outline.svg') }}"
-                                    class="group-hover:animate-bounce mr-2" alt="">
-                                <h1 class="planter-name tree-type location text-sm font-normal">Mapulong Tree Grower's
-                                    Association</h1>
-                            </div>
-                            <hr class="border-t border-[#000000]/15 w-full mt-4">
-                            <button
-                                class="text-center border-[1px] border-black bg-[#E1E1E1]/55 rounded-xl w-full mt-[8px] py-[4px]">
-                                <h1 class="text-black/75 font-poppins font-medium text-sm">Send Message</h1>
-                            </button>
-                            <button
-                                class="text-center border-[1px] border-black bg-white rounded-xl w-full mt-[8px] py-[4px]">
-                                <h1 class="text-black/75 font-poppins font-medium text-sm">Call Now</h1>
-                            </button>
-
-                        </div>
-
-                    </div>
-                    <div
-                        class="card flex flex-col items-center w-[22.75%] pb-4 h-[fit] mt-4 border-gray border rounded-lg font-poppins ">
-
-                        <img src="{{ asset('img/tree-grower.svg') }}" class="w" alt="">
-                        <div class="card-content flex flex-col items-center h-full w-full px-5 gap-0.5">
-                            <h1 class="text-lg font-semibold">Planter Full Name</h1>
-                            <div class="flex my-2">
-                                <img src="{{ asset('img/Pin-Icon.svg') }}"
-                                    class="group-hover:animate-bounce mr-2 self-start pt-1 pl-1" alt="">
-                                <h1 class="location text-sm font-normal">Naawan, Misamis Oriental, Philippines</h1>
-                            </div>
-                            <div class="flex">
-                                <img src="{{ asset('img/mdi_person-outline.svg') }}"
-                                    class="group-hover:animate-bounce mr-2" alt="">
-                                <h1 class="planter-name tree-type location text-sm font-normal">Mapulong Tree Grower's
-                                    Association</h1>
-                            </div>
-                            <hr class="border-t border-[#000000]/15 w-full mt-4">
-                            <button
-                                class="text-center border-[1px] border-black bg-[#E1E1E1]/55 rounded-xl w-full mt-[8px] py-[4px]">
-                                <h1 class="text-black/75 font-poppins font-medium text-sm">Send Message</h1>
-                            </button>
-                            <button
-                                class="text-center border-[1px] border-black bg-white rounded-xl w-full mt-[8px] py-[4px]">
-                                <h1 class="text-black/75 font-poppins font-medium text-sm">Call Now</h1>
-                            </button>
-
-                        </div>
-
-                    </div>
+                    @endfor
                 </div>
+
+
 
             </div>
             <div id="your-orders" class="tab-content text-2xl hidden mx-3">
