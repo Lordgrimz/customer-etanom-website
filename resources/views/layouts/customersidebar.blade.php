@@ -5,7 +5,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>@yield('title', config('app.name', 'Laravel'))</title>
+        <link rel="shortcut icon" href="{{ asset('img/etanom-icon.png') }}" type="image/png">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -26,7 +27,6 @@
 
         <div class="header z-10 bg-white w-full h-12 fixed flex items-center top-0 drop-shadow-xl">
             <img src="{{ asset('img/ETANOM.png') }}" alt="" class = "w-auto h-8 ml-8">
-            
         </div>
         
         
@@ -105,7 +105,20 @@
                     @yield('content')
                 </div>
             </div>
-        
+
+            <div class="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-10 w-fit font-poppins">
+                @if (session('error'))
+                    <div class="alert alert-danger">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
+                @if (session('success'))
+                    <div class="alert alert-success text-xs bg-[#7CCF51] px-4 py-2 border w-fit rounded-2xl text-white animate-fadeOut">
+                        {{ session('success') }}
+                    </div>
+                @endif
+            </div>
    </body>
 </html>
 

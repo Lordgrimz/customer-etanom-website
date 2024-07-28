@@ -26,6 +26,15 @@ export default {
                 dot: '#7E869E',
                 plantGreen: '#047857',
             },
+            keyframes: {
+                fadeOut: {
+                  '0%': { opacity: 1 },
+                  '100%': { opacity: 0 },
+                },
+              },
+            animation: {
+            fadeOut: 'fadeOut 1s forwards 4s', // 1s duration, forwards fill mode, 4s delay
+            },
         },
     },
 
