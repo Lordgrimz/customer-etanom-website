@@ -1,5 +1,5 @@
 @extends('layouts.customersidebar')
-
+@section('title', 'Dashboard')
 @section('scripts')
 @vite(['resources/js/dashboard.js'])
 @endsection

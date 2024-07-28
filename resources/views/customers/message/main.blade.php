@@ -1,3 +1,4 @@
+@section('title', 'Message')
 @extends('layouts.customersidebar')
 
 @section('content')

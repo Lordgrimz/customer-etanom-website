@@ -1,3 +1,4 @@
+@section('title', 'Profile')
 @extends('layouts.customersidebar')
 
 @section('content')
@@ -9,7 +10,7 @@
         <img src="{{ asset('img/profile-pic.svg') }}" alt="">
         <div class="flex flex-col w-full justify-end ml-8">
             <div class="flex items-center justify-between mb-6">
-                <h1 class="profile-name font-poppins text-black text-2xl font-semibold">Roel Bayola Gaylord</h1>
+                <h1 class="profile-name font-poppins text-black text-2xl font-semibold">{{$customer->first_name}} {{$customer->last_name}}</h1>
                 <button class=" bg-white rounded-2xl w-[128px] mt-[2px] py-[4px]"><a href="/settings">
                 <h1 class="text-black font-poppins font-medium text-sm">EDIT PROFILE</h1>
                 </a>
@@ -17,11 +18,11 @@
             </div>
             <div class="flex items-center gap-12 mb-1">
                 <h1 class="font-poppins text-sm text-[#8D8D8D] font-medium">Email address</h1>
-                <h1 class="profile-email font-poppins font-medium text-[#222222] text-sm items-center">roelbayola@gmail.com</h1>
+                <h1 class="profile-email font-poppins font-medium text-[#222222] text-sm items-center">{{$customer->email}}</h1>
             </div>
             <div class="flex items-center gap-10 mb-2">
                 <h1 class="font-poppins text-sm text-[#8D8D8D] font-medium">Phone Number</h1>
-                <h1 class="profile-number font-poppins font-medium text-[#222222] text-sm items-center">(+63) 981 123 4567</h1>
+                <h1 class="profile-number font-poppins font-medium text-[#222222] text-sm items-center">{{$customer->phone_number}}</h1>
             </div>
         </div>
     </div>

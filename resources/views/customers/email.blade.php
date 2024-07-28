@@ -21,17 +21,12 @@
                         <form method="POST" action="{{ route('login') }}" class="w-full">
                             @csrf
                             <input type="email" name="email" placeholder="Email Address" class="w-full rounded-lg font-poppins font-normal mt-8 border-0 px-4" required>
-                            @if (session('error'))
-                                <div class="alert alert-danger">
-                                    {{ session('error') }}
+                            @if ($errors->has('email'))
+                                <div class="alert alert-danger text-red-500">
+                                    {{ $errors->first('email') }}
                                 </div>
                             @endif
 
-                            @if (session('success'))
-                                <div class="alert alert-success">
-                                    {{ session('success') }}
-                                </div>
-                            @endif
                             <div class="m-0 p-0 rounded-lg bg-white flex items-center justify-center mt-4">
                                 <input id="password" type="password" name="password" placeholder="Enter Password" class="w-full border-none rounded-lg pl-4 bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-900" required>
                                 <div class="pr-4 flex items-center justify-center">
@@ -41,6 +36,12 @@
                                 </div>
                             </div>
 
+                            @if ($errors->has('password'))
+                                <div class="alert alert-danger text-red-500">
+                                    {{ $errors->first('password') }}
+                                </div>
+                            @endif
+                            
                             <div class="flex justify-between items-center w-full mt-1">
                                 <label class="flex items-center font-poppins font-normal text-sm">
                                     <input type="checkbox" name="remember" class="mr-2 rounded border-gray-300 text-[#4DA444] focus:outline-white">

@@ -1,3 +1,4 @@
+@section('title', 'Plant')
 @extends('layouts.customersidebar')
 
 @section('scripts')
