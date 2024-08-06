@@ -17,53 +17,69 @@
 
 <div class="dashboard-content bg-white w-full flex-1 2xl:px-[65px]">
     <div class="tab-section bg-gray rounded-lg p-5 h-full min-h-screen w-full flex flex-col">
-    <div class="tabs flex flex-nowrap gap-[1.80%] mx-3 mt-8 overflow-x-auto scrollbar-thin scrollbar-thumb-[#76B583] scrollbar-track-[#f1f1f1]">
-    <button
-        class="group hover:text-white w-[18.5%] min-w-[220px] shadow hover:bg-tab planted font-xs font-poppins font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
-        data-tab-target="#trees-planted">
-        <img src="{{ asset('img/Seed-Img.svg') }}" class=" group-hover:animate-bounce" alt="">
-        <div class = "">
-            <h1 class="flex flex-start text-left">Trees Planted</h1>
-            <h1 class="text-3xl font-bold flex flex-start">7</h1>
-        </div>
+        <div id="tab-div" class="relative mx-3 mt-8">
+        <button id="scroll-left" class="absolute left-0 top-1/2 transform -translate-y-1/2 z-10 bg-white p-2 rounded-full shadow-md hidden">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="20" fill="#D9D9D9" fill-opacity="0.5"/>
+            <path d="M22 15L17 20L22 25" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
     </button>
-    <button
-        class="group hover:text-white w-[18.5%] min-w-[220px] shadow hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
-        data-tab-target="#trees-planting">
-        <img src="{{ asset('img/Planting-Img.svg') }}" class=" group-hover:animate-bounce" alt="">
-        <div class = "">
-            <h1 class="flex flex-start text-left">Trees Planting</h1>
-            <h1 class="text-3xl font-bold flex flex-start">6</h1>
-        </div>
+    <div id="tabs-container" class="tabs flex flex-nowrap gap-4 overflow-x-auto scrollbar-hidden relative">
+   
+    
+        <button
+            class="group hover:text-white min-w-[232px] xl:w-full shadow hover:bg-tab planted font-xs font-poppins font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
+            data-tab-target="#trees-planted">
+            <img src="{{ asset('img/Seed-Img.svg') }}" class=" group-hover:animate-bounce" alt="">
+            <div class = "">
+                <h1 class="flex flex-start text-left">Trees Planted</h1>
+                <h1 class="text-3xl font-bold flex flex-start">7</h1>
+            </div>
+        </button>
+        <button
+            class="group hover:text-white min-w-[232px] xl:w-full shadow hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
+            data-tab-target="#trees-planting">
+            <img src="{{ asset('img/Planting-Img.svg') }}" class=" group-hover:animate-bounce" alt="">
+            <div class = "">
+                <h1 class="flex flex-start text-left">Trees Planting</h1>
+                <h1 class="text-3xl font-bold flex flex-start">6</h1>
+            </div>
+        </button>
+        <button
+            class="group hover:text-white min-w-[232px] xl:w-full shadow hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
+            data-tab-target="#trees-growing">
+            <img src="{{ asset('img/Plant-Img.svg') }}" class=" group-hover:animate-bounce" alt="">
+            <div class = "">
+                <h1 class="flex flex-start text-left">Trees Growing</h1>
+                <h1 class="text-3xl font-bold flex flex-start">5</h1>
+            </div>
+        </button>
+        <button
+            class="group hover:text-white min-w-[232px] xl:w-full shadow hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
+            data-tab-target="#tree-growers">
+            <img src="{{ asset('img/Planter-Img.svg') }}" class=" group-hover:animate-bounce" alt="">
+            <div class = "">
+                <h1 class="flex flex-start text-left">Tree-Growers</h1>
+                <h1 class="text-3xl font-bold flex flex-start">4</h1>
+            </div>
+        </button>
+        <button
+            class="group hover:text-white min-w-[232px] xl:w-full shadow hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
+            data-tab-target="#your-orders">
+            <img src="{{ asset('img/Order-Img.svg') }}" class=" group-hover:animate-bounce" alt="">
+            <div class = "">
+                <h1 class="flex flex-start text-left">Your Orders</h1>
+                <h1 class="text-3xl font-bold flex flex-start">3</h1>
+            </div>
+        </button>
+    </div>
+    <button id="scroll-right" class="absolute right-0 top-1/2 transform -translate-y-1/2 z-10 bg-white p-2 rounded-full shadow-md hidden">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="20" transform="matrix(-1 0 0 1 40 0)" fill="#D9D9D9" fill-opacity="0.5"/>
+            <path d="M18 15L23 20L18 25" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
     </button>
-    <button
-        class="group hover:text-white w-[18.5%] min-w-[220px] shadow hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
-        data-tab-target="#trees-growing">
-        <img src="{{ asset('img/Plant-Img.svg') }}" class=" group-hover:animate-bounce" alt="">
-        <div class = "">
-            <h1 class="flex flex-start text-left">Trees Growing</h1>
-            <h1 class="text-3xl font-bold flex flex-start">5</h1>
-        </div>
-    </button>
-    <button
-        class="group hover:text-white w-[18.5%] min-w-[220px] shadow hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
-        data-tab-target="#tree-growers">
-        <img src="{{ asset('img/Planter-Img.svg') }}" class=" group-hover:animate-bounce" alt="">
-        <div class = "">
-            <h1 class="flex flex-start text-left">Tree-Growers</h1>
-            <h1 class="text-3xl font-bold flex flex-start">4</h1>
-        </div>
-    </button>
-    <button
-        class="group hover:text-white w-[18.5%] min-w-[220px] shadow hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-xl"
-        data-tab-target="#your-orders">
-        <img src="{{ asset('img/Order-Img.svg') }}" class=" group-hover:animate-bounce" alt="">
-        <div class = "">
-            <h1 class="flex flex-start text-left">Your Orders</h1>
-            <h1 class="text-3xl font-bold flex flex-start">3</h1>
-        </div>
-    </button>
-</div>
+    </div>
 
         <div class="mt-12">
             <div id="trees-planted" class="tab-content hidden h-auto mx-3">
@@ -75,10 +91,10 @@
                     <button class="filter"><img src="{{ asset('img/filter.svg') }}" class="float-end mr-4"
                             alt=""></button>    
                 </div>
-                <div class="flex flex-wrap gap-[1.80%] mt-6 w-full">
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 mt-10 w-full">
                 @for ($i = 0; $i < 5; $i++)
                     <div
-                        class="card flex flex-col w-[49.1%] sm:w-[32.1%] md:w-[23.65%] lg:w-[23.65%] xl:w-[18.55%] h-fit mt-4 pb-1 border-white rounded-b-lg shadow-2xl font-poppins">
+                        class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-2xl font-poppins">
                         <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-t-lg w-full" alt="">
                         <div class="card-content flex flex-col h-full w-full py-2 px-5 gap-0.5">
                             <h1 class="text-lg font-semibold">Tree Name</h1>
@@ -107,7 +123,7 @@
 
                     @for ($i = 0; $i < 8; $i++)
                     <div
-                        class="card flex flex-col w-[49.1%] sm:w-[32.1%] md:w-[23.65%] lg:w-[23.65%] xl:w-[18.55%] h-fit mt-4 pb-1 border-white rounded-b-lg shadow-2xl font-poppins">
+                        class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-2xl font-poppins">
                         <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-t-lg w-full" alt="">
                         <div class="card-content flex flex-col h-full w-full py-2 px-5 gap-0.5">
                             <h1 class="text-lg font-semibold">Tree Name</h1>
@@ -152,12 +168,12 @@
                             alt=""></button>
 
                 </div>
-                <div class="flex flex-wrap gap-[1.8%] xl:gap-[1.80%] mt-6">
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 mt-10">
 
 
                     @for ($i = 0; $i<6; $i++)
                         <div
-                            class="card flex flex-col w-[49.1%] sm:w-[32.1%] md:w-[23.65%] lg:w-[23.65%] xl:w-[18.55%] h-fit mt-4 pb-1 border-white rounded-b-lg shadow-2xl font-poppins">
+                            class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-2xl font-poppins">
                             <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-t-lg w-full" alt="">
                             <div class="card-content flex flex-col h-full w-full py-2 px-5 gap-0.5">
                                 <h1 class="text-lg font-semibold">Tree Name</h1>
@@ -193,7 +209,7 @@
                    
                     @for ($i = 0; $i<8; $i++)
                         <div
-                            class="card flex flex-col w-[49.1%] sm:w-[32.1%] md:w-[23.65%] lg:w-[23.65%] xl:w-[18.55%] h-fit mt-4 pb-1 border-white rounded-b-lg shadow-2xl font-poppins">
+                            class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-2xl font-poppins">
                             <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-t-lg w-full" alt="">
                             <div class="card-content flex flex-col h-full w-full py-2 px-5 gap-0.5">
                                 <h1 class="text-lg font-semibold">Tree Name</h1>
@@ -237,11 +253,11 @@
                     <button class="filter"><img src="{{ asset('img/filter.svg') }}" class="float-end mr-4"
                             alt=""></button>
                 </div>
-                <div class="flex flex-wrap gap-[1.8%] mt-6">
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 mt-10">
 
                     @for($i = 0; $i<6; $i++)
                     <div
-                        class="card flex flex-col w-[49.1%] sm:w-[32.1%] md:w-[23.65%] lg:w-[23.65%] xl:w-[18.55%] h-fit mt-4 pb-1 border-white rounded-b-lg shadow-2xl font-poppins">
+                        class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-2xl font-poppins">
                         <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-t-lg w-full" alt="">
                         <div class="card-content flex flex-col h-full w-full py-2 px-5 gap-0.5">
                             <h1 class="text-lg font-semibold">Tree Name</h1>

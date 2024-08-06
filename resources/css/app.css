@@ -1,3 +1,27 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+
+.tabs {
+    scrollbar-width: none; /* Hide scrollbar in Firefox */
+}
+
+.tabs::-webkit-scrollbar {
+    display: none; /* Hide scrollbar in WebKit-based browsers */
+}
+
+/* .relative {
+    overflow: hidden; /* Hide any overflowing content 
+} */
+
+#scroll-left, #scroll-right {
+    display: none; /* Hide arrows by default */
+}
+
+/* Show arrows only when necessary */
+#tab-div:hover #scroll-left, 
+#tab-div:hover #scroll-right {
+    display: block;
+}
+

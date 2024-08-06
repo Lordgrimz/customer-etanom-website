@@ -185,3 +185,41 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
  ///////////// SUBSCRIBE SCRIPT ///////////
+
+ document.addEventListener('DOMContentLoaded', function () {
+    const container = document.getElementById('tabs-container');
+    const scrollLeftBtn = document.getElementById('scroll-left');
+    const scrollRightBtn = document.getElementById('scroll-right');
+
+    function updateArrowsVisibility() {
+        const maxScrollLeft = container.scrollWidth - container.clientWidth;
+        if (container.scrollLeft <= 0) {
+            scrollLeftBtn.style.display = 'none';
+        } else {
+            scrollLeftBtn.style.display = 'block';
+        }
+        
+        if (container.scrollLeft >= maxScrollLeft - 1) { // Adjusted to account for any rounding issues
+            scrollRightBtn.style.display = 'none';
+        } else {
+            scrollRightBtn.style.display = 'block';
+        }
+    }
+
+    scrollLeftBtn.addEventListener('click', function () {
+        container.scrollBy({ left: -250, behavior: 'smooth' });
+    });
+
+    scrollRightBtn.addEventListener('click', function () {
+        container.scrollBy({ left: 250, behavior: 'smooth' });
+    });
+
+    container.addEventListener('scroll', updateArrowsVisibility);
+
+    container.addEventListener('scrollend', updateArrowsVisibility); // For smooth scrolling accuracy
+
+    window.addEventListener('resize', updateArrowsVisibility); // Update on window resize
+
+    // Initial check
+    updateArrowsVisibility();
+});
