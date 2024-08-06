@@ -33,7 +33,7 @@ class AuthenticatedSessionController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('customer.dashboard'));
+            return redirect()->intended(route('customer.dashboard'))->with('logged-in', 'Successfully Logged in!');
         }
 
         return back()->withErrors([

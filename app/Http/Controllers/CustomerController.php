@@ -42,11 +42,12 @@ class CustomerController extends Controller
             'valid_id_path' => $path,
         ]);
 
+        $name = $customer->first_name . ' ' . $customer->last_name;
         event(new Registered($customer));
 
         auth()->login($customer);
 
-        return redirect()->route('customer.dashboard');
+        return redirect()->route('customer.dashboard')->with('logged-in', 'Welcome to Etanom! '. $name);
     }
 
 

@@ -18,7 +18,7 @@ class CustomerSignupRequest extends FormRequest
             'last_name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:customers',
             'address' => 'nullable|string|max:255',
-            'phone_number' => 'required|string|max:15',
+            'phone_number' => 'required|numeric|',
             'password' => 'required|string|min:8|confirmed',
             'valid_id' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
         ];
