@@ -13,4 +13,11 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+    // server: {
+    //     host: '0.0.0.0',
+    //     port: 3000, // or any port you are using
+    //     hmr: {
+    //       host: '192.168.1.10', // replace with your local IP address
+    //     },
+    //   },
 });
