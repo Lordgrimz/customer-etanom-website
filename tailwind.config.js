@@ -20,6 +20,7 @@ export default {
             screens: {
                 'custom': '1400px',
                 'custom2':'650px',
+                'mobile':'484px',
             },
             colors: {
                 tab: '#92D79E',

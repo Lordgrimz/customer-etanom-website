@@ -40,10 +40,9 @@
                     <input id="plant-search" type="text" class="border-none w-full bg-transparent h-full focus:ring-0 font-poppins" placeholder="Search for a tree">
                     <button class = "filter"><img src="{{ asset('img/filter.svg') }}" class="float-end mr-4" alt=""></button>
                 </div>
-                <div class="flex flex-wrap gap-x-[2.25%] gap-y-[11.2px] mt-5 w-full">
-
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 mt-9 w-full">
                     @for ($i = 0; $i < 8; $i++)
-                    <div class="card flex flex-col w-[48.75%] sm:w-[31.75%] md:w-[23.30%] lg:w-[23.30%] xl:w-[18.2%]  h-fit pb-1 mt-4 border-white rounded-b-lg shadow-2xl font-poppins">
+                    <div class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-2xl font-poppins">
                         <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-b-3xl rounded-t-md w-full" alt="">
                         <div class="card-content flex flex-col h-full w-full py-2 px-5">
                             <h1 class="text-lg font-semibold">Tree Name</h1>

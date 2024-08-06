@@ -17,9 +17,17 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body>
-        <div class="xl:grid grid-cols-2 min-h-screen w-full bg-no-repeat bg-cover" style="background-image:url('{{ asset('img/bg.svg') }}')">
+        <div class="max-sm:bg-white xl:grid grid-cols-2 min-h-screen w-full bg-no-repeat bg-cover" style="background-image:url('{{ asset('img/bg.svg') }}')">
+        <style>
+            @media (max-width: 639px) {
+                .max-sm\:bg-white {
+                    background-image: none !important;
+                    background-color: white !important;
+                }
+            }
+        </style>
             <div class="first-grid relative overflow-hidden">
-                <div class="flex flex-col items-center signupText px-16 gap-4 mt-4">
+                <div class="flex-col items-center signupText px-16 gap-4 mt-4 hidden sm:flex">
                     <img src="{{ asset('img/ETANOM.png') }}" alt="" class="h-10 mt-8">
                     <h1 class="font-montserrat custom:text-6xl md:text-5xl text-3xl text-white text-center font-black">Connect to a local, and plant a tree</h1>
                     <h1 class="font-montserrat md:text-lg text-sm  font-semibold text-center text-[#716600]">Direct and hassle-free way to plant a tree with a local planter.</h1>
@@ -30,3 +38,5 @@
         </div>
     </body>
 </html>
+
+

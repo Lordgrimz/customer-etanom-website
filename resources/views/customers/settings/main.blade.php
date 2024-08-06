@@ -117,9 +117,9 @@
                             </div>
                         </div>
                         <div class="flex gap-4 mt-12">
-                            <button type="button" class="bg-gray-300 rounded-3xl py-3 px-6">
+                            <a href = "/profile" class="bg-gray-300 rounded-3xl py-3 px-6">
                                 <h1 class="text-black font-poppins font-semibold text-sm">Cancel</h1>
-                            </button>
+                            </a>
                             <button type="submit" class="bg-plantGreen rounded-3xl py-3 px-6">
                                 <h1 class="text-white font-poppins font-semibold text-sm">Save Changes</h1>
                             </button>
