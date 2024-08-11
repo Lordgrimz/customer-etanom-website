@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="min-h-screen max-h-fit w-full bg-[#F7F8FA] flex flex-col items-center p-8">
-    <div class = "profile w-full h-full flex flex-col shadow-xl">
+    <div class = "profile w-full h-full flex flex-col shadow-custom-shadow">
     <div class="px-10 profile-section flex flex-col w-full h-2/5 bg-white border-b-[1.5px] border-[#000000]/25 rounded-t-lg relative overflow-hidden">
     <div class="absolute top-0 left-0 w-full h-1/3 bg-gradient-to-b from-[#CEE1D1] to-[#8ADD81] z-0"></div>
     <div class="relative flex w-full my-12">
@@ -80,7 +80,7 @@
      
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-2 mt-5 w-full">
             @for ($i = 0; $i <8; $i++)
-                <div class="certificate shadow-xl items-center justify-center flex flex-col h-fit w-full bg-white rounded-md border-2 px-[14px] py-2 pb-2">
+                <div class="certificate shadow-custom-shadow items-center justify-center flex flex-col h-fit w-full bg-white rounded-md border-2 px-[14px] py-2 pb-2">
                     <div class="certificate-picture w-full h-full flex justify-center">
                     <img src="{{ asset('img/certificate.svg') }}" class="w-full object-contain" alt="">
                     </div>

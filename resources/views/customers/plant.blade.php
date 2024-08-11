@@ -12,24 +12,24 @@
         <h1 class="font-poppins text-[#4DA444] text-2xl font-mediium" >What tree do you wanna plant?</h1>        
     </div>
     <div class="tab-section bg-gray rounded-lg p-5 w-full flex-grow overflow-y-auto">
-    <div class="tabs grid grid-cols-3 gap-4 custom:w-[37%] lg:w-[60%] w-full font-poppins font-bold text-lg text-[#000000]/65 mt-6">
-    <button class="flex flex-col items-center group tab" data-tab-target="#all">
+    <div class="tabs flex gap-4 font-poppins font-bold text-lg text-[#000000]/65 mt-6 w-full items-center justify-start px-3">
+    <button class="flex flex-col items-center group tab w-[130px]" data-tab-target="#all">
         <div>
             <h1 class="pt-2 pb-1 group-hover:text-plantGreen">All</h1>
         </div>
-        <div class="tab-indicator opacity-0 group-hover:opacity-100 group-hover:border-plantGreen mx-0.5 border-b-[6px] rounded-t-lg" style="width: calc(100% - 24px);"></div>
+        <div class="tab-indicator opacity-0 group-hover:opacity-100 group-hover:border-plantGreen mx-0.5 border-b-[6px] rounded-t-lg" style="width: calc(100%);"></div>
     </button>
-    <button class="flex flex-col items-center group tab" data-tab-target="#hardwood">
+    <button class="flex flex-col items-center group tab w-[130px]" data-tab-target="#hardwood">
         <div>
             <h1 class="pt-2 pb-1 group-hover:text-plantGreen">Hardwood</h1>
         </div>
-        <div class="tab-indicator opacity-0 group-hover:opacity-100 group-hover:border-plantGreen mx-0.5 border-b-[6px] rounded-t-lg" style="width: calc(100% - 8px);"></div>
+        <div class="tab-indicator opacity-0 group-hover:opacity-100 group-hover:border-plantGreen mx-0.5 border-b-[6px] rounded-t-lg" style="width: calc(100%);"></div>
     </button>
-    <button class="flex flex-col items-center group tab" data-tab-target="#fruit-bearing">
+    <button class="flex flex-col items-center justify-center group tab w-[130px]" data-tab-target="#fruit-bearing">
         <div>
             <h1 class="pt-2 pb-1 group-hover:text-plantGreen">Fruit-Bearing</h1>
         </div>
-        <div class="tab-indicator opacity-0 group-hover:opacity-100 group-hover:border-plantGreen mx-0.5 border-b-[6px] rounded-t-lg" style="width: calc(100% - 8px);"></div>
+        <div class="tab-indicator opacity-0 group-hover:opacity-100 group-hover:border-plantGreen mx-0.5 border-b-[6px] rounded-t-lg" style="width: calc(100%);"></div>
     </button>
     </div>
         <hr class="border-t border-[#7E8684]/50 border-[3px] rounded-3xl mx-3">
@@ -42,7 +42,7 @@
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 mt-9 w-full">
                     @for ($i = 0; $i < 8; $i++)
-                    <div class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-2xl font-poppins">
+                    <div class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-custom-shadow font-poppins">
                         <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-b-3xl rounded-t-md w-full" alt="">
                         <div class="card-content flex flex-col h-full w-full py-2 px-5">
                             <h1 class="text-lg font-semibold">Tree Name</h1>

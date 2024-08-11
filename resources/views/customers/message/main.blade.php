@@ -162,7 +162,7 @@
                         <h1 class="font-poppins text-[13px] font-light text-black/50 self-end">7:46pm</h1>
                     </div>
                 </div>
-            </div>  
+            </div>
 
             <div class="customer-message flex flex-row-reverse m-2">
                 <div class="flex flex-row-reverse items-end font-poppins gap-2">
@@ -174,7 +174,7 @@
                                 be updating about the tree from time to time sir.</h1>
                             <h1 class="message-text text-base font-light py-2 px-4 bg-[#D3E1EC] rounded-3xl w-fit ">I’ll
                                 be updating about the ballsack sir.</h1>
-                                
+
 
                         </div>
                         <h1 class="font-poppins text-[13px] font-light text-black/50 self-end">7:48pm</h1>

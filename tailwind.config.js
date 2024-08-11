@@ -34,7 +34,10 @@ export default {
                 },
               },
             animation: {
-            fadeOut: 'fadeOut 1s forwards 4s', // 1s duration, forwards fill mode, 4s delay
+                fadeOut: 'fadeOut 1s forwards 4s', // 1s duration, forwards fill mode, 4s delay
+            },
+            boxShadow: {
+                'custom-shadow': '0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08)',
             },
         },
     },
