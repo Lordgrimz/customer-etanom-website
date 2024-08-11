@@ -1,6 +1,6 @@
     ///////////// TAB SCRIPTS ///////////
     document.addEventListener('DOMContentLoaded', function () {
-        const tabs = document.querySelectorAll('[data-tab-target]');
+        const tabs = document.querySelectorAll('.dashboard-tab');
         const tabContents = document.querySelectorAll('.tab-content');
         const activeClasses = ['bg-tab', 'text-white'];
         const inactiveClass = 'text-tab';
@@ -222,4 +222,36 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Initial check
     updateArrowsVisibility();
+});
+
+
+document.addEventListener('DOMContentLoaded',function(){
+    const tabs = document.querySelectorAll('.order-tab');
+    const tabContents = document.querySelectorAll('.order-tab-content');
+    const activeClasses = ['text-[#4DA444]'];
+    const inactiveClass = 'text-[#000000]/80';
+
+    // Initialize the first tab as active
+    tabs[0].classList.add(...activeClasses);
+    tabs[0].querySelector('.order-tab-indicator').classList.add('border-[#4DA444]', 'opacity-100');
+    document.querySelector('#pending').classList.remove('hidden');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const targetContent = document.querySelector(tab.dataset.tabTarget);
+
+            tabContents.forEach(content => content.classList.add('hidden'));
+            targetContent.classList.remove('hidden');
+
+            tabs.forEach(tab => {
+                tab.classList.remove(...activeClasses);
+                tab.classList.add(inactiveClass);
+                tab.querySelector('.order-tab-indicator').classList.remove('border-[#4DA444]', 'opacity-100');
+            });
+
+            tab.classList.add(...activeClasses);
+            tab.classList.remove(inactiveClass);
+            tab.querySelector('.order-tab-indicator').classList.add('border-[#4DA444]', 'opacity-100');
+        });
+    });
 });
