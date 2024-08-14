@@ -528,21 +528,27 @@
     <div
         class="modal-bg flex flex-col items-center justify-center min-h-screen bg-gray-500/75 max-h-full transition-opacity duration-300 ease-in-out opacity-0">
         <div
-            class="modal flex flex-col lg:w-[80%] xl:w-[66%] h-fit bg-white p-10 rounded-md relative transform scale-95 transition-transform duration-300 ease-in-out">
-            <div class="view-images flex font-poppins justify-between items-center   ">
-                <h1 class="font-semibold text-xl text-[#4DA444]">View Images</h1>
-                <button id="btn-close-subscribe"
-                    class="text-base text-black rounded-full px-2 border-2 font-mono bg-dot/25">x</button>
+            class="modal flex flex-col w-full lg:w-[80%] xl:w-[70%] h-full sm:h-fit bg-white sm:px-10 py-5 rounded-md relative transform scale-95 transition-transform duration-300 ease-in-out overflow-y-auto">
+            <div class="view-images flex font-poppins sm:justify-between items-center justify-start">
+                <h1 class="hidden sm:block font-normal sm:font-semibold text-base sm:text-xl text-black sm:text-[#4DA444]">View Images</h1>
+                <button class = "btn-close-subscribe sm:hidden flex justify-start">
+                <svg width="35" height="35" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.513 25.9999C19.2951 26.0006 19.0799 25.9582 18.883 25.8759C18.6862 25.7935 18.5128 25.6734 18.3755 25.5242L11.3318 17.8107C11.1173 17.5806 11 17.2921 11 16.9943C11 16.6966 11.1173 16.408 11.3318 16.178L18.6234 8.46442C18.871 8.20188 19.2267 8.03678 19.6123 8.00544C19.9979 7.9741 20.3819 8.07908 20.6797 8.2973C20.9775 8.51551 21.1648 8.82908 21.2003 9.16903C21.2359 9.50897 21.1168 9.84744 20.8693 10.11L14.3505 17.0008L20.6505 23.8915C20.8288 24.0802 20.9421 24.31 20.9769 24.5537C21.0118 24.7974 20.9667 25.0448 20.847 25.2666C20.7273 25.4884 20.5381 25.6753 20.3017 25.8053C20.0653 25.9352 19.7916 26.0028 19.513 25.9999Z" fill="#555555"/>
+                </svg>
+                </button>
+                
+                <h1 class="self-center sm:hidden font-normal sm:font-semibold text-base sm:text-xl text-black sm:text-[#4DA444] mx-auto">View Tree</h1>
+                <button class="btn-close-subscribe hidden sm:block text-base text-black rounded-full px-2 border-2 font-mono bg-dot/25">x</button>
             </div>
-            <hr class="border-t border-[#000000]/15 w-full mt-4 mb-12">
-            <div class="modal-body flex w-full h-full mb-6">
-                <div class="modal-slider-wrapper h-full w-[60%] lg:w-[70%] flex flex-col overflow-hidden relative">
+            <hr class="max-sm:opacity-0 border-t border-[#000000]/15 w-full mt-4 sm:mb-12">
+            <div class="modal-body flex w-full h-full mb-6 max-sm:flex-col">
+                <div class="modal-slider-wrapper sm:h-full h-fit w-full md:w-[60%] lg:w-[70%] flex flex-col overflow-hidden relative max-sm:px-16">
                     <div class="modal-slide-wrapper flex transition-transform gap-4 duration-500 w-[300%]">
-                        <img src="{{asset('img/modal-img.svg')}}" class="slide-img   w-[33.33%] " alt="">
-                        <img src="{{asset('img/modal-img-1.svg')}}" class="slide-img w-[33.33%]" alt="">
-                        <img src="{{asset('img/modal-img-2.svg')}}" class="slide-img w-[33.33%] " alt="">
+                        <img src="{{asset('img/modal-img.svg')}}" class="slide-img   w-[29.5%] sm:w-[30%] max-sm:rounded-2xl " alt="">
+                        <img src="{{asset('img/modal-img-1.svg')}}" class="slide-img w-[29.5%] sm:w-[30%] max-sm:rounded-2xl" alt="">
+                        <img src="{{asset('img/modal-img-2.svg')}}" class="slide-img w-[29.5%] sm:w-[30%] max-sm:rounded-2xl " alt="">
                     </div>
-                    <div class="modal-pagination flex justify-center gap-2 mt-4">
+                    <div class="modal-pagination h-fit flex justify-center gap-2 mt-4">
                         <button class="modal-prev">
                             <svg width="20" height="20" viewBox="0 0 40 40" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -567,18 +573,42 @@
                         </button>
                     </div>
                 </div>
-                <div class="modal-message w-[40%] lg:w-[30%]">
+                <div class="modal-message w-full md:w-[40%] lg:w-[30%]">
                     <div class="message-content flex flex-col font-poppins">
 
-                        <div class="message-header flex flex-col m-4">
+                        <div class="message-header flex flex-col m-4 max-sm:hidden px-8">
                             <div class="flex justify-between">
                                 <h1 class="message-plant font-semibold text-black text-xs">Lanzones</h1>
                                 <h1 class="message-stauts font-normal text-[#4DA444] text-xs">PLANTED</h1>
                             </div>
                             <h1 class="message-date font-normal text-black text-[10px]">June 18 at 3:45 PM</h1>
                         </div>
-                        <hr class="border-t border-[#000000]/15 w-full mb-2">
-                        <div class="message-body m-4 flex flex-col gap-5">
+                        <div class="message-header flex flex-col m-4 sm:hidden px-8">
+                            <h1 class="mobile-tree-type font-bold text-[#454545] text-xl ">Agoho</h1>
+                            <div class="grid grid-cols-[0.3fr,1fr] modal-tree-type">
+                                <h1 class="font-bold text-[#4DA444] text-xs">Type:</h1>
+                                <h1 class="font-normal text-[#393939] text-xs">Hardwood</h1>
+                            </div>
+                            <div class="grid grid-cols-[0.3fr,1fr] modal-tree-type">
+                                <h1 class="font-bold text-[#4DA444] text-xs">Tree-grower:</h1>
+                                <h1 class="font-normal text-[#393939] text-xs">Alrick Ivan Alrick Ivan Gicole</h1>
+                            </div>
+                            <div class="grid grid-cols-[0.3fr,1fr] modal-tree-type">
+                                <h1 class="font-bold text-[#4DA444] text-xs">Location:</h1>
+                                <h1 class="font-normal text-[#393939] text-xs">Iligan City, Lanao del Norte,Hardwood</h1>
+                            </div>
+                            <div class="grid grid-cols-[0.3fr,1fr] modal-tree-type">
+                                <h1 class="font-bold text-[#4DA444] text-xs">Date Planted:</h1>
+                                <h1 class="font-normal text-[#393939] text-xs">08 August, 2023</h1>
+                            </div>
+                            <div class="grid grid-cols-[0.3fr,1fr] modal-tree-type">
+                                <h1 class="font-bold text-[#4DA444] text-xs">Price:</h1>
+                                <h1 class="font-normal text-[#393939] text-xs">Php 100. 00</h1>
+                            </div>
+                        </div>
+                        <hr class="border-t border-[#000000]/25 sm:border-[#000000]/15 w-full mb-2">
+                        <div class="message-body mx-4 sm:m-4 flex flex-col gap-5 px-8">
+                            <h1 class = "sm:hidden font-poppins text-lg text-[#454545] font-semibold">Comments</h1>
                             <div class="message-chat flex gap-4">
                                 <img src="{{asset('img/personal-profile.svg')}}" class="w-[40px] h-[40px]" alt="">
                                 <div class="message-box flex flex-col">
@@ -602,6 +632,7 @@
                                     <h1 class="message-sent font-light text-[#000000]/50 text-[10px] mt-1">June 25</h1>
                                 </div>
                             </div>
+                            <hr class="border-t border-[#000000]/15 w-full">
                             <div class="message-send flex gap-4 items-center">
                                 <img src="{{asset('img/tree-grower.svg')}}" class="w-[40px] h-[40px]" alt="">
                                 <div

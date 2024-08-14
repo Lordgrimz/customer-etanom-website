@@ -117,7 +117,7 @@
     let currentIndex = 0;
 
     function showSlide(index) {
-        const translateX = -index * (100 / slides.length);
+        const translateX = -index * (87.5 / slides.length);
         slideWrapper.style.transform = `translateX(${translateX}%)`;
 
         dots.forEach((dot, i) => {
@@ -176,12 +176,14 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Close modal
-    document.getElementById('btn-close-subscribe').addEventListener('click', function() {
-        modalBg.classList.add('opacity-0');
-        modal.classList.add('scale-95');
-        setTimeout(() => {
-            modalWrapper.classList.add('hidden');
-        }, 300); // Match the duration of the transition
+    document.querySelectorAll('.btn-close-subscribe').forEach(button => {
+        button.addEventListener('click', function() {
+            modalBg.classList.add('opacity-0');
+            modal.classList.add('scale-95');
+            setTimeout(() => {
+                modalWrapper.classList.add('hidden');
+            }, 300); // Match the duration of the transition
+        });
     });
 });
  ///////////// SUBSCRIBE SCRIPT ///////////
