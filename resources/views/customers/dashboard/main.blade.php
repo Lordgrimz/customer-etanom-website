@@ -542,7 +542,7 @@
             </div>
             <hr class="max-sm:opacity-0 border-t border-[#000000]/15 w-full mt-4 sm:mb-12">
             <div class="modal-body flex w-full h-full mb-6 max-sm:flex-col">
-                <div class="modal-slider-wrapper sm:h-full h-fit w-full md:w-[60%] lg:w-[70%] flex flex-col overflow-hidden relative max-sm:px-16">
+                <div class="modal-slider-wrapper sm:h-full h-fit w-full md:w-[60%] lg:w-[70%] flex flex-col overflow-x-auto scrollbar-hidden overflow-hidden relative max-sm:px-16">
                     <div class="modal-slide-wrapper flex transition-transform gap-4 duration-500 w-[300%]">
                         <img src="{{asset('img/modal-img.svg')}}" class="slide-img   w-[29.5%] sm:w-[30%] max-sm:rounded-2xl " alt="">
                         <img src="{{asset('img/modal-img-1.svg')}}" class="slide-img w-[29.5%] sm:w-[30%] max-sm:rounded-2xl" alt="">
@@ -585,23 +585,23 @@
                         </div>
                         <div class="message-header flex flex-col m-4 sm:hidden px-8">
                             <h1 class="mobile-tree-type font-bold text-[#454545] text-xl ">Agoho</h1>
-                            <div class="grid grid-cols-[0.3fr,1fr] modal-tree-type">
+                            <div class="grid grid-cols-[0.4fr,1fr] modal-tree-type">
                                 <h1 class="font-bold text-[#4DA444] text-xs">Type:</h1>
                                 <h1 class="font-normal text-[#393939] text-xs">Hardwood</h1>
                             </div>
-                            <div class="grid grid-cols-[0.3fr,1fr] modal-tree-type">
+                            <div class="grid grid-cols-[0.4fr,1fr] modal-tree-type">
                                 <h1 class="font-bold text-[#4DA444] text-xs">Tree-grower:</h1>
                                 <h1 class="font-normal text-[#393939] text-xs">Alrick Ivan Alrick Ivan Gicole</h1>
                             </div>
-                            <div class="grid grid-cols-[0.3fr,1fr] modal-tree-type">
+                            <div class="grid grid-cols-[0.4fr,1fr] modal-tree-type">
                                 <h1 class="font-bold text-[#4DA444] text-xs">Location:</h1>
                                 <h1 class="font-normal text-[#393939] text-xs">Iligan City, Lanao del Norte,Hardwood</h1>
                             </div>
-                            <div class="grid grid-cols-[0.3fr,1fr] modal-tree-type">
+                            <div class="grid grid-cols-[0.4fr,1fr] modal-tree-type">
                                 <h1 class="font-bold text-[#4DA444] text-xs">Date Planted:</h1>
                                 <h1 class="font-normal text-[#393939] text-xs">08 August, 2023</h1>
                             </div>
-                            <div class="grid grid-cols-[0.3fr,1fr] modal-tree-type">
+                            <div class="grid grid-cols-[0.4fr,1fr] modal-tree-type">
                                 <h1 class="font-bold text-[#4DA444] text-xs">Price:</h1>
                                 <h1 class="font-normal text-[#393939] text-xs">Php 100. 00</h1>
                             </div>
@@ -616,7 +616,7 @@
                                         class="message-text flex flex-col font-poppins bg-[#000000]/20 rounded-2xl p-2">
                                         <h1 class="message-name font-medium text-xs">Roel Bayola</h1>
                                         <h1 class="message-delivered font-normal text-[10px]">Thank you so much for
-                                            planting your seed inside me.</h1>
+                                            planting the tree.</h1>
                                     </div>
                                     <h1 class="message-sent font-light text-[#000000]/50 text-[10px] mt-1">June 25</h1>
                                 </div>
@@ -626,7 +626,7 @@
                                 <div class="message-box flex flex-col">
                                     <div
                                         class="message-text flex flex-col font-poppins bg-[#000000]/20 rounded-2xl p-2">
-                                        <h1 class="message-name font-medium text-xs">Drake Diddy</h1>
+                                        <h1 class="message-name font-medium text-xs">Stephen Cu</h1>
                                         <h1 class="message-delivered font-normal text-[10px]">My pleasure.</h1>
                                     </div>
                                     <h1 class="message-sent font-light text-[#000000]/50 text-[10px] mt-1">June 25</h1>
