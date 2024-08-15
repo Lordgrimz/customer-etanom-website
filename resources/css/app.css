@@ -25,3 +25,6 @@
     display: block;
 }
 
+.modal-slider-wrapper::-webkit-scrollbar {
+    display: none; /* Hide scrollbar in WebKit-based browsers */
+}

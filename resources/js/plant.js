@@ -30,27 +30,86 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Modal functionality
+    
+});
+
+document.addEventListener('DOMContentLoaded', function() {
     const modalWrapper = document.querySelector('.plant-modal-wrapper');
     const modalBg = document.querySelector('.plant-modal-bg');
     const modal = document.querySelector('.plant-modal');
+    const closeBtn = document.getElementById('mobile-modal-close');
+    let isDragging = false;
+    let startY;
+    let currentY;
 
-    // Open modal
+    // Existing open modal functionality
     document.querySelectorAll('.btn-open-plant').forEach(button => {
         button.addEventListener('click', function() {
             modalWrapper.classList.remove('hidden');
             setTimeout(() => {
                 modalBg.classList.remove('opacity-0');
-                modal.classList.remove('scale-95');
-            }, 10); // Slight delay to allow the addition of classes
+                modal.classList.remove('scale-100');
+            }, 10); 
         });
     });
 
-    // Close modal
+    // Existing close modal functionality
     document.getElementById('btn-close-plant').addEventListener('click', function() {
         modalBg.classList.add('opacity-0');
-        modal.classList.add('scale-95');
+        modal.classList.add('scale-100');
         setTimeout(() => {
             modalWrapper.classList.add('hidden');
-        }, 300); // Match the duration of the transition
+        }, 300);
     });
+
+    // Drag to close functionality
+    function onDragStart(e) {
+        isDragging = true;
+        startY = e.touches ? e.touches[0].clientY : e.clientY;
+        modal.style.transition = 'none';
+    }
+
+    function onDragMove(e) {
+        if (!isDragging) return;
+
+        currentY = e.touches ? e.touches[0].clientY : e.clientY;
+        const translateY = currentY - startY;
+
+        if (translateY > 0) {
+            modal.style.transform = `translateY(${translateY}px)`;
+        }
+    }
+
+    function onDragEnd() {
+        if (!isDragging) return;
+
+        isDragging = false;
+        modal.style.transition = 'transform 0.3s ease-in-out';
+
+        if (currentY - startY > 150) {
+            closeModal();
+        } else {
+            modal.style.transform = `translateY(0)`;
+        }
+    }
+
+    // Close modal using the existing functionality
+    function closeModal() {
+        modalBg.classList.add('opacity-0');
+        modal.style.transform = 'translateY(100%)';
+        setTimeout(() => {
+            modalWrapper.classList.add('hidden');
+            modal.style.transform = 'scale(1) translateY(0)';
+        }, 300);
+    }
+
+    // Event listeners for drag actions
+    closeBtn.addEventListener('mousedown', onDragStart);
+    closeBtn.addEventListener('touchstart', onDragStart);
+
+    window.addEventListener('mousemove', onDragMove);
+    window.addEventListener('touchmove', onDragMove);
+
+    window.addEventListener('mouseup', onDragEnd);
+    window.addEventListener('touchend', onDragEnd);
 });
