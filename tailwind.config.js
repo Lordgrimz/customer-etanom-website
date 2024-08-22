@@ -32,9 +32,19 @@ export default {
                   '0%': { opacity: 1 },
                   '100%': { opacity: 0 },
                 },
+                slideDown: {
+                    '0%': { height: '0', opacity: '0' },
+                    '100%': { height: 'var(--dropdown-height)', opacity: '1' },
+                  },
+                  slideUp: {
+                    '0%': { height: 'var(--dropdown-height)', opacity: '1' },
+                    '100%': { height: '0', opacity: '0' },
+                  },
               },
             animation: {
                 fadeOut: 'fadeOut 1s forwards 4s', // 1s duration, forwards fill mode, 4s delay
+                slideDown: 'slideDown 0.4s ease-out forwards',
+                slideUp: 'slideUp 0.4s ease-out forwards',
             },
             boxShadow: {
                 'custom-shadow': '0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08)',
