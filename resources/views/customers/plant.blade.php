@@ -11,8 +11,8 @@
         <h1 class="font-poppins text-[#4DA444] text-6xl font-black mb-2" >PLANT A TREE</h1>        
         <h1 class="font-poppins text-[#4DA444] text-2xl font-mediium" >What tree do you wanna plant?</h1>        
     </div>
-    <div class="tab-section bg-gray rounded-lg sm:p-5 w-full flex-grow overflow-y-auto">
-    <div class="tabs flex gap-3 sm:gap-4 font-poppins font-bold text-xs sm:text-lg text-[#000000]/65 sm:mt-6 w-full items-center justify-start sm:px-3 max-sm:px-4">
+    <div class="tab-section bg-gray rounded-lg sm:p-5 w-full flex-grow overflow-y-auto ">
+    <div class="tabs flex gap-3 sm:gap-4 font-poppins font-bold text-xs sm:text-lg text-[#000000]/65 sm:mt-6 w-full items-center justify-start sm:px-3 max-sm:px-4 max-sm:pt-3">
     <button class="flex flex-col items-center group tab w-[37px] sm:w-[130px]" data-tab-target="#all">
         <div>
             <h1 class="pt-2 pb-1 group-hover:text-plantGreen max-sm:text-xs font-medium">All</h1>
@@ -56,7 +56,7 @@
                                 <img src="{{ asset('img/Peso-Icon.svg') }}" class="max-sm:w-3 max-sm:h-3 group-hover:animate-bounce mr-1 sm:mr-2" alt="">
                                 <h1 class="price text-[10px] sm:text-sm font-medium text-[#EF6713]">100.00</h1>
                             </div> 
-                            <button class = "text-xs btn-open-plant bg-[#7CCF51] rounded-2xl w-[70%] mt-[2px] py-[4px]">
+                            <button class = "text-xs btn-open-plant bg-[#7CCF51] rounded-2xl w-[70%] mt-[2px] py-[4px] hover:animate-pulse">
                                 <h1 class="text-white font-poppins font-semibold text-[10px] sm:text-sm">PLANT NOW</h1>
                             </button>
                         </div>

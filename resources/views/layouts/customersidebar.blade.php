@@ -130,7 +130,7 @@
   
             </div>
 
-            <div class="container lg:ml-52 w-auto max-w-full -z-1 h-fit relative border-black top-[12px] sm:top-[48px] flex flex-col">
+            <div class="container lg:ml-52 w-auto max-w-full -z-1 h-fit relative border-black top-0 sm:top-[48px] flex flex-col">
                 <div class="flex flex-col flex-1 overflow-hidden">
                 <button class="sidebar-toggle lg:hidden w-fit h-fit self-start fixed bg-[#7CCF51] rounded-md p-1 z-10 -left-1 max-sm:hidden">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 17l5-5-5-5M19.8 12H9M13 22a10 10 0 1 1 0-20"/></svg>
