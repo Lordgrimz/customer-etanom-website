@@ -18,7 +18,7 @@
 <div class="dashboard-content w-full flex-1 2xl:px-[16px] bg-white pb-12">
     <div class="tab-section bg-gray rounded-lg h-full min-h-screen w-full flex flex-col bg-white">
         <div id="tab-div" class="relative mx-3 sm:mt-8">
-            <button id="scroll-left" class="absolute left-0 top-1/2 transform -translate-y-1/2 z-10 bg-white p-1 sm:p-2 max-sm:h-6 max-sm:w-6 sm:h-12 sm:w-12 rounded-full shadow-md hidden">
+            <button id="scroll-left" class="absolute left-0 top-[55%] transform -translate-y-1/2 z-10 bg-white p-1 sm:p-2 max-sm:h-6 max-sm:w-6 sm:h-12 sm:w-12 rounded-full shadow-md hidden">
                 <svg class="h-full w-full" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect class="h-full w-full" rx="20" fill="#D9D9D9" fill-opacity="0.5" />
                     <path d="M22 15L17 20L22 25" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -26,7 +26,7 @@
             </button>
 
 
-            <div id="tabs-container" class="tabs flex flex-nowrap gap-3 sm:gap-4 overflow-x-auto scrollbar-hidden relative sm:mx-5 sm:mt-4">
+            <div id="tabs-container" class="tabs flex flex-nowrap gap-3 sm:gap-4 overflow-x-auto scrollbar-hidden relative sm:mx-5 sm:mt-4 max-sm:pt-3">
 
 
                 <button
@@ -59,7 +59,7 @@
                 <button
                     class="dashboard-tab group shadow-custom-shadow hover:text-white min-w-[110px] sm:min-w-[228px] xl:w-full hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-lg"
                     data-tab-target="#tree-growers">
-                    <img src="{{ asset('img/Planter-Img.svg') }}" class="max-sm:h-6 group-hover:animate-bounce" alt="">
+                    <img src="{{ asset('img/Planter-Img.png') }}" class="max-sm:h-6 group-hover:animate-bounce" alt="">
                     <div class="">
                         <h1 class="flex flex-start text-left max-sm:text-[9px]">Tree-Growers</h1>
                         <h1 class="text-3xl font-bold flex flex-start max-sm:text-xs">4</h1>
@@ -75,7 +75,7 @@
                     </div>
                 </button>
             </div>
-            <button id="scroll-right" class="absolute right-0 top-1/2 transform -translate-y-1/2 z-10 bg-white p-1 sm:p-2 max-sm:h-6 max-sm:w-6 sm:h-12 sm:w-12 rounded-full shadow-md hidden">
+            <button id="scroll-right" class="absolute right-0 top-[55%] transform -translate-y-1/2 z-10 bg-white p-1 sm:p-2 max-sm:h-6 max-sm:w-6 sm:h-12 sm:w-12 rounded-full shadow-md hidden">
                 <svg class="w-full h-full" width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect width="40" height="40" rx="20" transform="matrix(-1 0 0 1 40 0)" fill="#D9D9D9" fill-opacity="0.5" />
                     <path d="M18 15L23 20L18 25" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -96,24 +96,24 @@
                 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 mt-3 sm:mt-8 w-full">
                     @for ($i = 0; $i < 5; $i++)
                         <div
-                        class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-custom-shadow font-poppins">
+                        class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-custom-shadow font-poppins bg-white">
                         <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-t-lg w-full" alt="">
                         <div class="card-content flex flex-col h-full w-full py-2 px-5 gap-0.5 font-poppins">
                             <h1 class="text-xs sm:text-lg font-semibold">Tree Name</h1>
                             <div class="flex">
-                                <img src="{{ asset('img/Peso-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]" alt="">
+                                <img src="{{ asset('img/Peso-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                                 <h1 class="price text-[10px] sm:text-sm font-normal">Tree Price</h1>
                             </div>
                             <div class="flex items-center">
-                                <img src="{{ asset('img/Pin-Icon.svg') }}" class="group-hover:animate-bounce mr-2.5 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px] self-start pt-[3px]" alt="">
+                                <img src="{{ asset('img/Pin-Icon.svg') }}" class="group-hover:animate-bounce mr-2.5 max-sm:h-[14px] max-sm:w-[14px] pt-[3px] self-start" alt="">
                                 <h1 class="location text-[10px] sm:text-sm font-normal font-poppins">Naawan, Misamis Oriental, Philippines</h1>
                             </div>
                             <div class="flex">
-                                <img src="{{ asset('img/Tree-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]" alt="">
+                                <img src="{{ asset('img/Tree-Icon.svg') }}" class="group-hover:animate-bounce mr-1 max-sm:h-[14px] max-sm:w-[14px] pt-[3px]" alt="">
                                 <h1 class="tree-type location text-[10px] sm:text-sm font-normal">Tree Type</h1>
                             </div>
                             <div class="flex">
-                                <img src="{{ asset('img/mdi_person-outline.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]" alt="">
+                                <img src="{{ asset('img/mdi_person-outline.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                                 <h1 class="planter-name tree-type location text-[10px] sm:text-sm font-normal">Planter Name</h1>
                             </div>
                             <button class="flex items-center justify-center border-[2px] bg-[#76B583] rounded-2xl w-full mt-[8px] py-[4px] btn-open-subscribed self-center max-sm:w-[80%]">
@@ -125,29 +125,29 @@
 
                 @for ($i = 0; $i < 8; $i++)
                     <div
-                    class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-custom-shadow font-poppins">
+                    class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-custom-shadow font-poppins bg-white">
                     <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-t-lg w-full" alt="">
                     <div class="card-content flex flex-col h-full w-full py-2 px-5 gap-0.5">
                         <h1 class="text-xs sm:text-lg font-semibold">Tree Name</h1>
                         <div class="flex">
-                            <img src="{{ asset('img/Peso-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]"
+                            <img src="{{ asset('img/Peso-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]"
                                 alt="">
                             <h1 class="price text-[10px] sm:text-sm font-normal">Tree Price</h1>
                         </div>
                         <div class="flex">
                             <img src="{{ asset('img/Pin-Icon.svg') }}"
-                                class="group-hover:animate-bounce mr-2.5 self-start pt-1 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]" alt="">
+                                class="group-hover:animate-bounce mr-2.5 self-start pt-1 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                             <h1 class="location text-[10px] sm:text-sm font-normal">Naawan, Misamis Oriental, Philippines</h1>
                         </div>
                         <div class="flex">
-                            <img src="{{ asset('img/Tree-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]"
+                            <img src="{{ asset('img/Tree-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]"
                                 alt="">
 
                             <h1 class="tree-type location text-[10px] sm:text-sm font-normal">Tree Type</h1>
                         </div>
                         <div class="flex">
                             <img src="{{ asset('img/mdi_person-outline.svg') }}"
-                                class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]" alt="">
+                                class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                             <h1 class="planter-name tree-type location text-[10px] sm:text-sm font-normal">Planter Name</h1>
                         </div>
 
@@ -172,29 +172,29 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 mt-3 sm:mt-8 w-full">
             @for ($i = 0; $i < 8; $i++)
                 <div
-                class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-custom-shadow font-poppins">
+                class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-custom-shadow font-poppins bg-white">
                 <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-t-lg w-full" alt="">
                 <div class="card-content flex flex-col h-full w-full py-2 px-5 gap-0.5">
                     <h1 class="text-xs sm:text-lg font-semibold">Tree Name</h1>
                     <div class="flex">
-                        <img src="{{ asset('img/Peso-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]"
+                        <img src="{{ asset('img/Peso-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]"
                             alt="">
                         <h1 class="price text-[10px] sm:text-sm font-normal">Tree Price</h1>
                     </div>
                     <div class="flex">
                         <img src="{{ asset('img/Pin-Icon.svg') }}"
-                            class="group-hover:animate-bounce mr-2.5 self-start pt-1 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]" alt="">
+                            class="group-hover:animate-bounce mr-2.5 self-start pt-1 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                         <h1 class="location text-[10px] sm:text-sm font-normal">Naawan, Misamis Oriental, Philippines</h1>
                     </div>
                     <div class="flex">
-                        <img src="{{ asset('img/Tree-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]"
+                        <img src="{{ asset('img/Tree-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]"
                             alt="">
 
                         <h1 class="tree-type location text-[10px] sm:text-sm font-normal">Tree Type</h1>
                     </div>
                     <div class="flex">
                         <img src="{{ asset('img/mdi_person-outline.svg') }}"
-                            class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]" alt="">
+                            class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                         <h1 class="planter-name tree-type location text-[10px] sm:text-sm font-normal">Planter Name</h1>
                     </div>
 
@@ -207,29 +207,29 @@
         @endfor
         @for ($i = 0; $i < 8; $i++)
             <div
-            class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-custom-shadow font-poppins">
+            class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-custom-shadow font-poppins bg-white">
             <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-t-lg w-full" alt="">
             <div class="card-content flex flex-col h-full w-full py-2 px-5 gap-0.5">
                 <h1 class="text-xs sm:text-lg font-semibold">Tree Name</h1>
                 <div class="flex">
-                    <img src="{{ asset('img/Peso-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]"
+                    <img src="{{ asset('img/Peso-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]"
                         alt="">
                     <h1 class="price text-[10px] sm:text-sm font-normal">Tree Price</h1>
                 </div>
                 <div class="flex">
                     <img src="{{ asset('img/Pin-Icon.svg') }}"
-                        class="group-hover:animate-bounce mr-2.5 self-start pt-1 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]" alt="">
+                        class="group-hover:animate-bounce mr-2.5 self-start pt-1 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                     <h1 class="location text-[10px] sm:text-sm font-normal">Naawan, Misamis Oriental, Philippines</h1>
                 </div>
                 <div class="flex">
-                    <img src="{{ asset('img/Tree-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]"
+                    <img src="{{ asset('img/Tree-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]"
                         alt="">
 
                     <h1 class="tree-type location text-[10px] sm:text-sm font-normal">Tree Type</h1>
                 </div>
                 <div class="flex">
                     <img src="{{ asset('img/mdi_person-outline.svg') }}"
-                        class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]" alt="">
+                        class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                     <h1 class="planter-name tree-type location text-[10px] sm:text-sm font-normal">Planter Name</h1>
                 </div>
 
@@ -255,24 +255,24 @@
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 mt-3 sm:mt-8 w-full">
         @for ($i = 0; $i < 5; $i++)
             <div
-            class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-custom-shadow font-poppins">
+            class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-custom-shadow font-poppins bg-white">
             <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-t-lg w-full" alt="">
             <div class="card-content flex flex-col h-full w-full py-2 px-5 gap-0.5 font-poppins">
                 <h1 class="text-xs sm:text-lg font-semibold">Tree Name</h1>
                 <div class="flex">
-                    <img src="{{ asset('img/Peso-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]" alt="">
+                    <img src="{{ asset('img/Peso-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                     <h1 class="price text-[10px] sm:text-sm font-normal">Tree Price</h1>
                 </div>
                 <div class="flex items-center">
-                    <img src="{{ asset('img/Pin-Icon.svg') }}" class="group-hover:animate-bounce mr-2.5 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px] self-start pt-[3px]" alt="">
+                    <img src="{{ asset('img/Pin-Icon.svg') }}" class="group-hover:animate-bounce mr-2.5 max-sm:h-[14px] max-sm:w-[14px] self-start pt-[3px]" alt="">
                     <h1 class="location text-[10px] sm:text-sm font-normal font-poppins">Naawan, Misamis Oriental, Philippines</h1>
                 </div>
                 <div class="flex">
-                    <img src="{{ asset('img/Tree-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]" alt="">
+                    <img src="{{ asset('img/Tree-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                     <h1 class="tree-type location text-[10px] sm:text-sm font-normal">Tree Type</h1>
                 </div>
                 <div class="flex">
-                    <img src="{{ asset('img/mdi_person-outline.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] w-[23px] h-[23px]" alt="">
+                    <img src="{{ asset('img/mdi_person-outline.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                     <h1 class="planter-name tree-type location text-[10px] sm:text-sm font-normal">Planter Name</h1>
                 </div>
                 <button class="flex items-center justify-center border-[2px] bg-[#76B583] rounded-2xl w-full mt-[8px] py-[4px] btn-open-subscribed self-center max-sm:w-[80%]">
