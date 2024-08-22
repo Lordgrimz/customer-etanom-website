@@ -188,7 +188,7 @@
     const modalWrapper = document.querySelector('.profile-modal-wrapper');
     const modalBg = document.querySelector('.profile-modal-bg');
     const modal = document.querySelector('.profile-modal');
-    const closeBtn = document.getElementById('mobile-modal-clgose');
+    const closeBtn = document.getElementById('mobile-modal-close');
     let isDragging = false;
     let startY;
     let currentY;
