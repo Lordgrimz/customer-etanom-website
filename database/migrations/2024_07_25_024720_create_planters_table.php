@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('last_name');
             $table->string('phoneNum');
             $table->string('address');
+            $table->string('association')->nullable();
             $table->timestamps();
         });
     }

@@ -11,23 +11,29 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Schema::create('orders', function (Blueprint $table) {
+        //     $table->id();
+        //     $table->foreignId('customer_id')->constrained('customers');
+        //     $table->float('total_amount');
+        //     $table->string('status');
+        //     $table->integer('total_orders');
+        //     $table->date('order_date');
+        //     $table->string('address');
+        //     $table->string('certificate_url')->nullable();
+        //     $table->timestamps();
+        // });
+        
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->foreignId('customer_id')->constrained('customers');
-            $table->float('total_amount');
+            $table->foreignId('tree_id')->constrained('trees'); // Reference to tree
+            $table->foreignId('planter_id')->constrained('planters'); // Planter providing the tree
+            $table->integer('quantity'); // Quantity of this tree species
+            $table->float('total_amount'); // Based on price * quantity
             $table->string('status');
-            $table->string('total_orders');
-            $table->date('order-date');
+            $table->date('order_date');
             $table->string('address');
             $table->string('certificate_url')->nullable();
-            $table->timestamps();
-        });
-
-        Schema::create('order_trees', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('order_id')->constrained('orders');
-            $table->foreignId('tree_id')->constrained('trees');
-            $table->integer('quantity');
             $table->timestamps();
         });
     }
@@ -38,6 +44,5 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('orders');
-        Schema::dropIfExists('order_trees');
     }
 };

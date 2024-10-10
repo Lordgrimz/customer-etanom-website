@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id(); // treeID
             $table->string('tree_name');
             $table->float('price');
-            $table->string('pic_url'); // URL for pictures
+            $table->string('pic_url')->nullable(); // URL for pictures
             $table->integer('quantity');
             $table->string('tree_species'); // Assuming each tree has one species
-            $table->foreignId('planter_id')->constrained('planters'); // Planter ID
+            // $table->foreignId('planter_id')->constrained('planters'); // Planter ID
             $table->timestamps();
         });
         
