@@ -44,24 +44,34 @@
                             alt=""></button>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 mt-4 sm:mt-9 w-full">
-                    @for ($i = 0; $i < 8; $i++)
+                    @forelse($trees as $tree)
                     <div class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-custom-shadow font-poppins bg-white">
-                        <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-b-3xl rounded-t-md w-full" alt="">
+                        <img src="{{ asset($tree->pic_url ?: 'img/Tree-Img.svg') }}" class="rounded-b-3xl rounded-t-md w-full" alt="">
                         <div class="card-content flex flex-col h-full w-full py-2 px-5">
-                            <h1 class="text-sm sm:text-lg font-bold sm:font-semibold">Mango Mango </h1>
-                            <h1 class="text-[10px] sm:text-sm font-normal text-[#434343]/75">Fruit-Bearing</h1>
+                            <h1 class="text-sm sm:text-lg font-bold sm:font-semibold">{{$tree->tree_name}} </h1>
+                            <h1 class="text-[10px] sm:text-sm font-normal text-[#434343]/75">{{$tree->tree_species}}</h1>
 
                             <div class="flex mt-3 items-center">
               
                                 <img src="{{ asset('img/Peso-Icon.svg') }}" class="max-sm:w-3 max-sm:h-3 group-hover:animate-bounce mr-1 sm:mr-2" alt="">
-                                <h1 class="price text-[10px] sm:text-sm font-medium text-[#EF6713]">100.00</h1>
+                                <h1 class="price text-[10px] sm:text-sm font-medium text-[#EF6713]">{{$tree->price}}</h1>
                             </div> 
-                            <button class = "text-xs btn-open-plant bg-[#7CCF51] rounded-2xl w-[70%] mt-[2px] py-[4px] hover:animate-pulse">
+                            <button class = "text-xs btn-open-plant bg-[#7CCF51] rounded-2xl w-[70%] mt-[2px] py-[4px] hover:animate-pulse"
+                            data-tree-id = "{{ $tree->id }}"
+                            data-tree-name="{{ $tree->tree_name }}"
+                            data-tree-species="{{ $tree->tree_species }}"
+                            data-tree-price="{{ $tree->price }}"
+                            data-tree-image-url="{{ asset($tree->pic_url ?: 'img/Tree-Img.svg') }}">
                                 <h1 class="text-white font-poppins font-semibold text-[10px] sm:text-sm">PLANT NOW</h1>
                             </button>
                         </div>
                     </div>
-                    @endfor
+
+                    @empty
+                    <div class="flex justify-center items-center w-full h-full">
+                        <h1 class="text-lg font-semibold">No trees found.</h1>
+                    </div>
+                    @endforelse
                     
                     
                 </div>
@@ -158,36 +168,36 @@
                 </div>
             </div>
             <div class="max-sm:hidden plant-information flex flex-col w-[45%] h-full font-poppins ml-6 gap-2 mt-3">
-                <h1 class="font-medium text-lg text-blacks">Lanzones</h1>
+                <h1 id = "modal-tree" class="font-medium text-lg text-blacks"></h1>
                 <div class="flex">
                     <img src="{{ asset('img/Tree-Icon.svg') }}" class="mr-1" alt="">
-                    <h1 class="price text-sm font-normal text-[#434343]/75">Fruit-Bearing</h1>
+                    <h1 id = "modal-tree-species" class="price text-sm font-normal text-[#434343]/75">Fruit-Bearing</h1>
                 </div>
                 <div class="flex">
                     <img src="{{ asset('img/Peso-Icon.svg') }}" class="mr-2" alt="">
-                    <h1 class="price text-sm font-normal text-[#434343]/75">100 Php</h1>
+                    <h1 id = "modal-tree-price" class="price text-sm font-normal text-[#434343]/75">100 Php</h1>
                 </div>
             </div>
         </div>
-        <div class="flex items-center font-poppins justify-around w-full mb-4">
-            <button><img src="{{asset('img/plant-minus.svg')}}" alt="" class = "minus-plant ml-16"></button>
-            <h1 class = "plant-quantity font-semibold text-3xl sm:text-[38px] text-[#EF6713]">3</h1>
-            <button><img src="{{asset('img/plant-plus.svg')}}" alt="" class = "plus-plant mr-16"></button>
+        <div class="flex items-center font-poppins justify-center w-full mb-4">
+            <button><img src="{{asset('img/plant-minus.svg')}}" alt="" class = "minus-plant"></button>
+            <h1 class = "plant-quantity font-semibold text-3xl sm:text-[38px] text-[#EF6713] mx-12">1</h1>
+            <button><img src="{{asset('img/plant-plus.svg')}}" alt="" class = "plus-plant"></button>
         </div>
         <div class="flex font-poppins items-center justify-between w-full">
-            <h1 class="font-semibold text-xl sm:text-[25px] text-[#4DA444]">Php 100</h1>
+            <h1 id = "modal-tree-price-display" class="font-semibold text-xl sm:text-[25px] text-[#4DA444]">Php 100</h1>
             <div class = "flex">
                 <h1 class="font-medium text-[#939393] text-xl sm:text-[25px] self-start mr-1">×</h1>
-                <h1 class="font-medium text-[#939393] text-xl sm:text-[25px] ">3</h1>
+                <h1 class="plant-quantity-display font-medium text-[#939393] text-xl sm:text-[25px] ">1</h1>
             </div>
         </div>
         <hr class="border-t border-[#989898] my-1 w-full">
         <div class="flex font-poppins items-center justify-between w-full">
             <h1 class="font-bold text-sm sm:text-[18px] text-[#717171]">Total:</h1>
-            <h1 class="font-bold text-[#717171] text-sm sm:text-[18px]">Php 300.00</h1>
+            <h1 id = "total-tree-price" class="font-bold text-[#717171] text-sm sm:text-[18px]"></h1>
       
         </div>
-        <button class="btn-plant-purchase text-white font-poppins font-semibold text-base sm:text-xl mt-8 mb-2 bg-[#4DA444] w-[48%] py-1.5 sm:py-2 rounded-3xl sm:rounded-lg self-center">Purchase</button>
+        <a href = "/plant/purchase/{{ $tree->id }}" class="btn-plant-purchase text-white font-poppins font-semibold text-base sm:text-xl mt-8 mb-2 bg-[#4DA444] w-[48%] py-1.5 sm:py-2 rounded-3xl sm:rounded-lg self-center text-center">Purchase</a>
     </div>
     </div>
 </div>
