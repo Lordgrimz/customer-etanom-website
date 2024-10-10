@@ -116,7 +116,7 @@
                             <div class="flex border border-[#A4A4A4] rounded-lg w-[49%]">
                                 <input id="plant-search" type="text"
                                     class="w-[100%] border-none rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-none placeholder-gray-900"
-                                    placeholder="69/69/69">
+                                    placeholder="October 26, 1996">
                                 <button class="filter"><img src="{{ asset('img/filter.svg') }}" class="float-end mr-4"
                                         alt=""></button>
                             </div>

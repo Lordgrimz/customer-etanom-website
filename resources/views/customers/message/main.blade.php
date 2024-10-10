@@ -30,8 +30,8 @@
             <img src="{{asset('img/tree-grower.svg')}}" alt="" class="w-[50px] h-[50px] rounded-full">
             <div class="flex font-poppins w-full justify-between">
                 <div class="font-poppins flex flex-col justify-between ">
-                    <h1 class="person-name font-medium text-base">Roel Bayola</h1>
-                    <h1 class="message-preview font-medium text-base text-black/50">Put your seed in me</h1>
+                    <h1 class="person-name font-medium text-base">Pedro Reyes</h1>
+                    <h1 class="message-preview font-medium text-base text-black/50">Thank you!</h1>
                 </div>
                 <h1 class="message-time text-base font-medium text-black/50">7:45 PM</h1>
 
@@ -42,8 +42,8 @@
             <img src="{{asset('img/tree-grower.svg')}}" alt="" class="w-[50px] h-[50px] rounded-full">
             <div class="flex font-poppins w-full justify-between">
                 <div class="font-poppins flex flex-col justify-between ">
-                    <h1 class="person-name font-medium text-base">Roel Bayola</h1>
-                    <h1 class="message-preview font-medium text-base text-black/50">Put your seed in me</h1>
+                    <h1 class="person-name font-medium text-base">Carlos Lopez</h1>
+                    <h1 class="message-preview font-medium text-base text-black/50">Thank you!</h1>
                 </div>
                 <h1 class="message-time text-base font-medium text-black/50">7:45 PM</h1>
 
@@ -54,8 +54,8 @@
             <img src="{{asset('img/tree-grower.svg')}}" alt="" class="w-[50px] h-[50px] rounded-full">
             <div class="flex font-poppins w-full justify-between">
                 <div class="font-poppins flex flex-col justify-between ">
-                    <h1 class="person-name font-medium text-base">Roel Bayola</h1>
-                    <h1 class="message-preview font-medium text-base text-black/50">Put your seed in me</h1>
+                    <h1 class="person-name font-medium text-base">Juan Dela Cruz</h1>
+                    <h1 class="message-preview font-medium text-base text-black/50">Thank you!</h1>
                 </div>
                 <h1 class="message-time text-base font-medium text-black/50">7:45 PM</h1>
 
@@ -66,8 +66,8 @@
             <img src="{{asset('img/tree-grower.svg')}}" alt="" class="w-[50px] h-[50px] rounded-full">
             <div class="flex font-poppins w-full justify-between">
                 <div class="font-poppins flex flex-col justify-between ">
-                    <h1 class="person-name font-medium text-base">Roel Bayola</h1>
-                    <h1 class="message-preview font-medium text-base text-black/50">Put your seed in me</h1>
+                    <h1 class="person-name font-medium text-base">Luz Gonzales</h1>
+                    <h1 class="message-preview font-medium text-base text-black/50">Thank you!</h1>
                 </div>
                 <h1 class="message-time text-base font-medium text-black/50">7:45 PM</h1>
 
@@ -78,8 +78,8 @@
             <img src="{{asset('img/tree-grower.svg')}}" alt="" class="w-[50px] h-[50px] rounded-full">
             <div class="flex font-poppins w-full justify-between">
                 <div class="font-poppins flex flex-col justify-between ">
-                    <h1 class="person-name font-medium text-base">Roel Bayola</h1>
-                    <h1 class="message-preview font-medium text-base text-black/50">Put your seed in me</h1>
+                    <h1 class="person-name font-medium text-base">Dreamer Lamberte</h1>
+                    <h1 class="message-preview font-medium text-base text-black/50">Thank you!</h1>
                 </div>
                 <h1 class="message-time text-base font-medium text-black/50">7:45 PM</h1>
 
@@ -95,7 +95,7 @@
 
             <div class="flex font-poppins w-full justify-between">
                 <div class="font-poppins flex flex-col justify-between ">
-                    <h1 class="person-name font-medium text-base">Roel Bayola</h1>
+                    <h1 class="person-name font-medium text-base">Dreamer Lamberte</h1>
                     <h1 class="person-status font-medium text-base text-[#60B733]">Online</h1>
                 </div>
                 <div class="flex gap-4">
@@ -128,8 +128,7 @@
                         <div class="flex flex-col-reverse font-poppins gap-1">
                             <h1 class="message-text text-base font-light py-2 px-4 bg-[#D3E1EC] rounded-3xl w-fit">I’ll
                                 be updating about the tree from time to time sir.</h1>
-                            <h1 class="message-text text-base font-light py-2 px-4 bg-[#D3E1EC] rounded-3xl w-fit ">I’ll
-                                be</h1>
+                            <h1 class="message-text text-base font-light py-2 px-4 bg-[#D3E1EC] rounded-3xl w-fit ">Good afternoon!</h1>
                         </div>
                         <h1 class="font-poppins text-[13px] font-light text-black/50">7:40pm</h1>
                     </div>
@@ -143,8 +142,7 @@
 
                     <div class="flex flex-col">
                         <div class="flex flex-col-reverse font-poppins gap-1 items-end">
-                            <h1 class="message-text text-base font-light py-2 px-4 bg-[#D3E1EC] rounded-3xl w-fit">I'm
-                                hopeless romantic all my life</h1>
+                            <h1 class="message-text text-base font-light py-2 px-4 bg-[#D3E1EC] rounded-3xl w-fit">Hello</h1>
                         </div>
                         <h1 class="font-poppins text-[13px] font-light text-black/50 self-end">7:46pm</h1>
                     </div>
@@ -156,8 +154,7 @@
 
                     <div class="flex flex-col">
                         <div class="flex flex-col-reverse font-poppins gap-1 items-end">
-                            <h1 class="message-text text-base font-light py-2 px-4 bg-[#D3E1EC] rounded-3xl w-fit">I'm
-                                hopeless romantic all my life</h1>
+                            <h1 class="message-text text-base font-light py-2 px-4 bg-[#D3E1EC] rounded-3xl w-fit">Good afternoon!</h1>
                         </div>
                         <h1 class="font-poppins text-[13px] font-light text-black/50 self-end">7:46pm</h1>
                     </div>
@@ -170,10 +167,7 @@
 
                     <div class="flex flex-col">
                         <div class="flex flex-col-reverse font-poppins gap-1 items-end">
-                            <h1 class="message-text text-base font-light py-2 px-4 bg-[#D3E1EC] rounded-3xl w-fit ">I’ll
-                                be updating about the tree from time to time sir.</h1>
-                            <h1 class="message-text text-base font-light py-2 px-4 bg-[#D3E1EC] rounded-3xl w-fit ">I’ll
-                                be updating about the ballsack sir.</h1>
+                            <h1 class="message-text text-base font-light py-2 px-4 bg-[#D3E1EC] rounded-3xl w-fit ">Thank you very much!</h1>
 
 
                         </div>
@@ -188,10 +182,9 @@
 
                     <div class="flex flex-col">
                         <div class="flex flex-col-reverse font-poppins gap-1">
-                            <h1 class="message-text text-base font-light py-2 px-4 bg-[#D3E1EC] rounded-3xl w-fit">I
-                                play pokemon go everyday</h1>
-                            <h1 class="message-text text-base font-light py-2 px-4 bg-[#D3E1EC] rounded-3xl w-fit ">I
-                                play pokemon go blot</h1>
+                      
+                            <h1 class="message-text text-base font-light py-2 px-4 bg-[#D3E1EC] rounded-3xl w-fit ">
+                                No problem, Sir!</h1>
                         </div>
                         <h1 class="font-poppins text-[13px] font-light text-black/50">7:50pm</h1>
                     </div>

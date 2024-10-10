@@ -102,7 +102,7 @@
 
             </div>
 
-            <button class = "rounded-xl text-white bg-[#4DA444] hover:bg-[#4DA444]/90 text-lg font-semibold py-2 px-8 my-16 w-fit self-center">Proceed to Planting</button>
+            <a href = "/dashboard" class = "rounded-xl text-white bg-[#4DA444] hover:bg-[#4DA444]/90 text-lg font-semibold py-2 px-8 my-16 w-fit self-center">Proceed to Planting</a>
         </div>
     </div>
 

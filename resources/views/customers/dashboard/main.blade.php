@@ -105,15 +105,15 @@
                                 <h1 class="price text-[10px] sm:text-sm font-normal">Tree Price</h1>
                             </div>
                             <div class="flex items-center">
-                                <img src="{{ asset('img/Pin-Icon.svg') }}" class="group-hover:animate-bounce mr-2.5 max-sm:h-[14px] max-sm:w-[14px] pt-[3px] self-start" alt="">
+                                <img src="{{ asset('img/Pin-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] pt-[3px] self-start" alt="">
                                 <h1 class="location text-[10px] sm:text-sm font-normal font-poppins">Naawan, Misamis Oriental, Philippines</h1>
                             </div>
                             <div class="flex">
-                                <img src="{{ asset('img/Tree-Icon.svg') }}" class="group-hover:animate-bounce mr-1 max-sm:h-[14px] max-sm:w-[14px] pt-[3px]" alt="">
+                                <img src="{{ asset('img/Tree-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] pt-[3px]" alt="">
                                 <h1 class="tree-type location text-[10px] sm:text-sm font-normal">Tree Type</h1>
                             </div>
                             <div class="flex">
-                                <img src="{{ asset('img/mdi_person-outline.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]" alt="">
+                                <img src="{{ asset('img/mdi_person-outline.svg') }}" class="group-hover:animate-bounce mr-2.5 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                                 <h1 class="planter-name tree-type location text-[10px] sm:text-sm font-normal">Planter Name</h1>
                             </div>
                             <button class="flex items-center justify-center border-[2px] bg-[#76B583] rounded-2xl w-full mt-[8px] py-[4px] btn-open-subscribed self-center max-sm:w-[80%]">
@@ -136,7 +136,7 @@
                         </div>
                         <div class="flex">
                             <img src="{{ asset('img/Pin-Icon.svg') }}"
-                                class="group-hover:animate-bounce mr-2.5 self-start pt-1 max-sm:h-[14px] max-sm:w-[14px]" alt="">
+                                class="group-hover:animate-bounce mr-2 self-start pt-1 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                             <h1 class="location text-[10px] sm:text-sm font-normal">Naawan, Misamis Oriental, Philippines</h1>
                         </div>
                         <div class="flex">
@@ -147,7 +147,7 @@
                         </div>
                         <div class="flex">
                             <img src="{{ asset('img/mdi_person-outline.svg') }}"
-                                class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]" alt="">
+                                class="group-hover:animate-bounce mr-2.5 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                             <h1 class="planter-name tree-type location text-[10px] sm:text-sm font-normal">Planter Name</h1>
                         </div>
 
@@ -183,7 +183,7 @@
                     </div>
                     <div class="flex">
                         <img src="{{ asset('img/Pin-Icon.svg') }}"
-                            class="group-hover:animate-bounce mr-2.5 self-start pt-1 max-sm:h-[14px] max-sm:w-[14px]" alt="">
+                            class="group-hover:animate-bounce mr-2 self-start pt-1 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                         <h1 class="location text-[10px] sm:text-sm font-normal">Naawan, Misamis Oriental, Philippines</h1>
                     </div>
                     <div class="flex">
@@ -194,7 +194,7 @@
                     </div>
                     <div class="flex">
                         <img src="{{ asset('img/mdi_person-outline.svg') }}"
-                            class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]" alt="">
+                            class="group-hover:animate-bounce mr-2.5 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                         <h1 class="planter-name tree-type location text-[10px] sm:text-sm font-normal">Planter Name</h1>
                     </div>
 
@@ -218,7 +218,7 @@
                 </div>
                 <div class="flex">
                     <img src="{{ asset('img/Pin-Icon.svg') }}"
-                        class="group-hover:animate-bounce mr-2.5 self-start pt-1 max-sm:h-[14px] max-sm:w-[14px]" alt="">
+                        class="group-hover:animate-bounce mr-2 self-start pt-1 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                     <h1 class="location text-[10px] sm:text-sm font-normal">Naawan, Misamis Oriental, Philippines</h1>
                 </div>
                 <div class="flex">
@@ -229,7 +229,7 @@
                 </div>
                 <div class="flex">
                     <img src="{{ asset('img/mdi_person-outline.svg') }}"
-                        class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]" alt="">
+                        class="group-hover:animate-bounce mr-2.5 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                     <h1 class="planter-name tree-type location text-[10px] sm:text-sm font-normal">Planter Name</h1>
                 </div>
 
@@ -264,7 +264,7 @@
                     <h1 class="price text-[10px] sm:text-sm font-normal">Tree Price</h1>
                 </div>
                 <div class="flex items-center">
-                    <img src="{{ asset('img/Pin-Icon.svg') }}" class="group-hover:animate-bounce mr-2.5 max-sm:h-[14px] max-sm:w-[14px] self-start pt-[3px]" alt="">
+                    <img src="{{ asset('img/Pin-Icon.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px] self-start pt-[3px]" alt="">
                     <h1 class="location text-[10px] sm:text-sm font-normal font-poppins">Naawan, Misamis Oriental, Philippines</h1>
                 </div>
                 <div class="flex">
@@ -272,7 +272,7 @@
                     <h1 class="tree-type location text-[10px] sm:text-sm font-normal">Tree Type</h1>
                 </div>
                 <div class="flex">
-                    <img src="{{ asset('img/mdi_person-outline.svg') }}" class="group-hover:animate-bounce mr-2 max-sm:h-[14px] max-sm:w-[14px]" alt="">
+                    <img src="{{ asset('img/mdi_person-outline.svg') }}" class="group-hover:animate-bounce mr-2.5 max-sm:h-[14px] max-sm:w-[14px]" alt="">
                     <h1 class="planter-name tree-type location text-[10px] sm:text-sm font-normal">Planter Name</h1>
                 </div>
                 <button class="flex items-center justify-center border-[2px] bg-[#76B583] rounded-2xl w-full mt-[8px] py-[4px] btn-open-subscribed self-center max-sm:w-[80%]">
@@ -618,7 +618,7 @@
                                 <div class="message-box flex flex-col">
                                     <div
                                         class="message-text flex flex-col font-poppins bg-[#000000]/20 rounded-2xl p-2">
-                                        <h1 class="message-name font-medium text-xs">Roel Bayola</h1>
+                                        <h1 class="message-name font-medium text-xs">Dreamer Lamberte</h1>
                                         <h1 class="message-delivered font-normal text-[10px]">Thank you so much for
                                             planting the tree.</h1>
                                     </div>
@@ -630,8 +630,8 @@
                                 <div class="message-box flex flex-col">
                                     <div
                                         class="message-text flex flex-col font-poppins bg-[#000000]/20 rounded-2xl p-2">
-                                        <h1 class="message-name font-medium text-xs">Stephen Cu</h1>
-                                        <h1 class="message-delivered font-normal text-[10px]">My pleasure.</h1>
+                                        <h1 class="message-name font-medium text-xs">Pedro Reyes</h1>
+                                        <h1 class="message-delivered font-normal text-[10px]">No problem.</h1>
                                     </div>
                                     <h1 class="message-sent font-light text-[#000000]/50 text-[10px] mt-1">June 25</h1>
                                 </div>
