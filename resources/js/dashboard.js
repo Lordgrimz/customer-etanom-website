@@ -257,3 +257,19 @@ document.addEventListener('DOMContentLoaded',function(){
         });
     });
 });
+
+
+const buttons = document.querySelectorAll('button');
+    
+    // Apply click event listener to each button
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Add the animate-click class to trigger the animation
+            button.classList.add('animate-click');
+            
+            // Remove the class after the animation duration (0.2s)
+            setTimeout(() => {
+                button.classList.remove('animate-click');
+            }, 200); // Match the animation duration in your Tailwind config
+        });
+    });

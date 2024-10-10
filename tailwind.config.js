@@ -40,11 +40,17 @@ export default {
                     '0%': { height: 'var(--dropdown-height)', opacity: '1' },
                     '100%': { height: '0', opacity: '0' },
                   },
+                  click: {
+                    '0%, 100%': { transform: 'scale(1)' },
+                    '50%': { transform: 'scale(0.95)' },
+                  },
               },
             animation: {
                 fadeOut: 'fadeOut 1s forwards 4s', // 1s duration, forwards fill mode, 4s delay
                 slideDown: 'slideDown 0.4s ease-out forwards',
                 slideUp: 'slideUp 0.4s ease-out forwards',
+                click: 'click 0.2s ease-in-out',
+                
             },
             boxShadow: {
                 'custom-shadow': '0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08)',
