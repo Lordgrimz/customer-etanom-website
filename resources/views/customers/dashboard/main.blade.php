@@ -62,7 +62,7 @@
                     <img src="{{ asset('img/Planter-Img.png') }}" class="max-sm:h-6 group-hover:animate-bounce" alt="">
                     <div class="">
                         <h1 class="flex flex-start text-left max-sm:text-[9px]">Tree-Growers</h1>
-                        <h1 class="text-3xl font-bold flex flex-start max-sm:text-xs">4</h1>
+                        <h1 class="text-3xl font-bold flex flex-start max-sm:text-xs">{{ $planterCount }}</h1>
                     </div>
                 </button>
                 <button
@@ -294,61 +294,65 @@
                 alt=""></button>
     </div>
     <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:gap-x-4 sm:mt-6 w-full">
-        @for ($i = 0; $i < 7; $i++)
+        @forelse($planters as $planter)
             <div class="max-sm:p-4 card flex sm:flex-col flex-row justify-center items-center sm:pb-4 mt-3 sm:mt-4 shadow-custom-shadow rounded-lg font-poppins max-sm:bg-white h-fit">
-            <img src="{{ asset('img/tree-grower.svg') }}" class="hidden sm:block sm:w-[145px] sm:h-[145px]" alt="">
-            <div class="flex w-full h-full gap-4">
-                <img src="{{ asset('img/mobile-tree-grower.svg') }}" class="sm:hidden max-sm:w-[80px] max-sm:h-[80px]" alt="">
-                <div class="card-content flex flex-col items-start justify-center sm:items-center h-full w-full sm:px-5 gap-0.5 relative">
-                    <h1 class="text-sm sm:text-lg font-semibold max-sm:pl-1">Planter Full Name</h1>
-                    <div class="flex items-center">
-                        <img src="{{ asset('img/Pin-Icon.svg') }}" class="group-hover:animate-bounce mr-2 self-start sm:pt-1 pl-[1px] sm:pl-1 max-sm:w-4 max-sm:h-4" alt="">
-                        <h1 class="location text-[10px] sm:text-sm font-normal">Naawan, Misamis Oriental, Philippines</h1>
+                <img src="{{ asset('img/tree-grower.svg') }}" class="hidden sm:block sm:w-[145px] sm:h-[145px]" alt="">
+                <div class="flex w-full h-full gap-4">
+                    <img src="{{ asset('img/mobile-tree-grower.svg') }}" class="sm:hidden max-sm:w-[80px] max-sm:h-[80px]" alt="">
+                    <div class="card-content flex flex-col items-start justify-center sm:items-center h-full w-full sm:px-5 gap-0.5 relative">
+                        <h1 class="text-sm sm:text-lg font-semibold max-sm:pl-1">{{$planter->first_name}} {{$planter->last_name}}</h1>
+                        <div class="flex items-center justify-start w-full">
+                            <img src="{{ asset('img/Pin-Icon.svg') }}" class="group-hover:animate-bounce mr-2 self-start sm:pt-1 max-sm:w-4 max-sm:h-4" alt="">
+                            <h1 class="location text-[10px] sm:text-sm font-normal">{{$planter->address}}</h1>
+                        </div>
+                        <div class="flex items-center justify-start w-full">
+                            <img src="{{ asset('img/mdi_person-outline.svg') }}" class="group-hover:animate-bounce mr-2 self-start max-sm:w-4 max-sm:h-4" alt="">
+                            <h1 class="planter-name tree-type location text-[10px] sm:text-sm font-normal">{{$planter->association ?? 'No Association'}}</h1>
+                        </div>
+                        <hr class="hidden sm:block border-t border-[#000000]/15 w-full mt-4">
+                        <button class="hidden sm:block text-center border-[1px] border-black bg-[#E1E1E1]/55 rounded-xl w-full mt-[8px] py-[4px]">
+                            <h1 class="text-black/75 font-poppins font-medium text-sm">Send Message</h1>
+                        </button>
+                        <button class="hidden sm:block text-center border-[1px] border-black bg-white rounded-xl w-full mt-[8px] py-[4px]">
+                            <h1 class="text-black/75 font-poppins font-medium text-sm">Call Now</h1>
+                        </button>
+                        <button class="sm:hidden absolute top-0 right-6">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="20" height="20" rx="10" fill="white" />
+                                <rect x="0.5" y="0.5" width="19" height="19" rx="9.5" stroke="black" stroke-opacity="0.5" />
+                                <g clip-path="url(#clip0_2419_5501)">
+                                    <path d="M13 5.5C13.5304 5.5 14.0391 5.71071 14.4142 6.08579C14.7893 6.46086 15 6.96957 15 7.5V11.5C15 12.0304 14.7893 12.5391 14.4142 12.9142C14.0391 13.2893 13.5304 13.5 13 13.5H10.638L8.257 14.9285C8.18529 14.9715 8.10394 14.9959 8.02039 14.9993C7.93683 15.0028 7.85374 14.9853 7.77873 14.9483C7.70371 14.9113 7.63917 14.8561 7.591 14.7878C7.54283 14.7194 7.51257 14.6401 7.503 14.557L7.5 14.5V13.5H7C6.48688 13.5 5.99339 13.3028 5.62159 12.9491C5.2498 12.5955 5.02816 12.1125 5.0025 11.6L5 11.5V7.5C5 6.96957 5.21071 6.46086 5.58579 6.08579C5.96086 5.71071 6.46957 5.5 7 5.5H13ZM11 10H8C7.86739 10 7.74021 10.0527 7.64645 10.1464C7.55268 10.2402 7.5 10.3674 7.5 10.5C7.5 10.6326 7.55268 10.7598 7.64645 10.8536C7.74021 10.9473 7.86739 11 8 11H11C11.1326 11 11.2598 10.9473 11.3536 10.8536C11.4473 10.7598 11.5 10.6326 11.5 10.5C11.5 10.3674 11.4473 10.2402 11.3536 10.1464C11.2598 10.0527 11.1326 10 11 10ZM12 8H8C7.86739 8 7.74021 8.05268 7.64645 8.14645C7.55268 8.24021 7.5 8.36739 7.5 8.5C7.5 8.63261 7.55268 8.75979 7.64645 8.85355C7.74021 8.94732 7.86739 9 8 9H12C12.1326 9 12.2598 8.94732 12.3536 8.85355C12.4473 8.75979 12.5 8.63261 12.5 8.5C12.5 8.36739 12.4473 8.24021 12.3536 8.14645C12.2598 8.05268 12.1326 8 12 8Z" fill="black" />
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_2419_5501">
+                                        <rect width="12" height="12" fill="white" transform="translate(4 4)" />
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                        </button>
+                        <button class="sm:hidden absolute top-0 right-0">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="20" height="20" rx="10" fill="white" />
+                                <rect x="0.5" y="0.5" width="19" height="19" rx="9.5" stroke="black" stroke-opacity="0.5" />
+                                <g clip-path="url(#clip0_2419_5507)">
+                                    <path d="M12.155 15.6701C11.7045 15.5907 11.1003 15.3161 10.246 14.6195C9.20747 13.77 8.42127 13.0162 7.47662 11.6708C6.56623 10.3715 6.15452 9.56164 5.64334 8.05927C5.0657 6.36288 5.35359 5.57782 5.57671 5.25994C5.84268 4.87988 6.17118 4.68244 6.58267 4.50154C6.81593 4.40141 7.05793 4.32298 7.30558 4.26726C7.33041 4.26141 7.35355 4.25573 7.37421 4.25057C7.49754 4.21924 7.68437 4.17198 7.88899 4.29374C8.02564 4.37447 8.13646 4.50992 8.30535 4.74794C8.65181 5.23551 9.06249 6.25774 9.19415 6.74742C9.28233 7.07735 9.34079 7.29519 9.30121 7.52096C9.25461 7.78525 9.08573 7.96561 8.8856 8.15713C8.84808 8.19312 8.81112 8.22729 8.77528 8.26048C8.55893 8.46032 8.50862 8.52023 8.51301 8.64381C8.52228 8.89224 8.78048 9.67245 9.30031 10.4131C9.82014 11.1538 10.4487 11.6354 10.68 11.729C10.7995 11.7774 10.8746 11.7493 11.1449 11.6094C11.1837 11.5893 11.2235 11.5685 11.265 11.548C11.5433 11.4083 11.7605 11.3131 12.0185 11.3586L12.0199 11.3589C12.2445 11.3985 12.4196 11.5298 12.7098 11.7466C13.0883 12.0294 13.9374 12.7625 14.2795 13.2557C14.446 13.4954 14.5359 13.6455 14.5653 13.8013C14.6096 14.036 14.501 14.1946 14.4296 14.301C14.4177 14.3186 14.4045 14.338 14.3905 14.3595C14.2527 14.5727 14.0957 14.7726 13.9212 14.957C13.6112 15.2807 13.3125 15.521 12.8634 15.641C12.6325 15.7043 12.3903 15.7142 12.155 15.6701Z" fill="black" />
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_2419_5507">
+                                        <rect width="12" height="12" fill="white" transform="translate(5.08398 3) rotate(10)" />
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                        </button>
                     </div>
-                    <div class="flex items-center">
-                        <img src="{{ asset('img/mdi_person-outline.svg') }}" class="group-hover:animate-bounce mr-2 self-start max-sm:w-4 max-sm:h-4" alt="">
-                        <h1 class="planter-name tree-type location text-[10px] sm:text-sm font-normal">Mapulong Tree Grower's Association</h1>
-                    </div>
-                    <hr class="hidden sm:block border-t border-[#000000]/15 w-full mt-4">
-                    <button class="hidden sm:block text-center border-[1px] border-black bg-[#E1E1E1]/55 rounded-xl w-full mt-[8px] py-[4px]">
-                        <h1 class="text-black/75 font-poppins font-medium text-sm">Send Message</h1>
-                    </button>
-                    <button class="hidden sm:block text-center border-[1px] border-black bg-white rounded-xl w-full mt-[8px] py-[4px]">
-                        <h1 class="text-black/75 font-poppins font-medium text-sm">Call Now</h1>
-                    </button>
-                    <button class="sm:hidden absolute top-0 right-6">
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="20" height="20" rx="10" fill="white" />
-                            <rect x="0.5" y="0.5" width="19" height="19" rx="9.5" stroke="black" stroke-opacity="0.5" />
-                            <g clip-path="url(#clip0_2419_5501)">
-                                <path d="M13 5.5C13.5304 5.5 14.0391 5.71071 14.4142 6.08579C14.7893 6.46086 15 6.96957 15 7.5V11.5C15 12.0304 14.7893 12.5391 14.4142 12.9142C14.0391 13.2893 13.5304 13.5 13 13.5H10.638L8.257 14.9285C8.18529 14.9715 8.10394 14.9959 8.02039 14.9993C7.93683 15.0028 7.85374 14.9853 7.77873 14.9483C7.70371 14.9113 7.63917 14.8561 7.591 14.7878C7.54283 14.7194 7.51257 14.6401 7.503 14.557L7.5 14.5V13.5H7C6.48688 13.5 5.99339 13.3028 5.62159 12.9491C5.2498 12.5955 5.02816 12.1125 5.0025 11.6L5 11.5V7.5C5 6.96957 5.21071 6.46086 5.58579 6.08579C5.96086 5.71071 6.46957 5.5 7 5.5H13ZM11 10H8C7.86739 10 7.74021 10.0527 7.64645 10.1464C7.55268 10.2402 7.5 10.3674 7.5 10.5C7.5 10.6326 7.55268 10.7598 7.64645 10.8536C7.74021 10.9473 7.86739 11 8 11H11C11.1326 11 11.2598 10.9473 11.3536 10.8536C11.4473 10.7598 11.5 10.6326 11.5 10.5C11.5 10.3674 11.4473 10.2402 11.3536 10.1464C11.2598 10.0527 11.1326 10 11 10ZM12 8H8C7.86739 8 7.74021 8.05268 7.64645 8.14645C7.55268 8.24021 7.5 8.36739 7.5 8.5C7.5 8.63261 7.55268 8.75979 7.64645 8.85355C7.74021 8.94732 7.86739 9 8 9H12C12.1326 9 12.2598 8.94732 12.3536 8.85355C12.4473 8.75979 12.5 8.63261 12.5 8.5C12.5 8.36739 12.4473 8.24021 12.3536 8.14645C12.2598 8.05268 12.1326 8 12 8Z" fill="black" />
-                            </g>
-                            <defs>
-                                <clipPath id="clip0_2419_5501">
-                                    <rect width="12" height="12" fill="white" transform="translate(4 4)" />
-                                </clipPath>
-                            </defs>
-                        </svg>
-                    </button>
-                    <button class="sm:hidden absolute top-0 right-0">
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="20" height="20" rx="10" fill="white" />
-                            <rect x="0.5" y="0.5" width="19" height="19" rx="9.5" stroke="black" stroke-opacity="0.5" />
-                            <g clip-path="url(#clip0_2419_5507)">
-                                <path d="M12.155 15.6701C11.7045 15.5907 11.1003 15.3161 10.246 14.6195C9.20747 13.77 8.42127 13.0162 7.47662 11.6708C6.56623 10.3715 6.15452 9.56164 5.64334 8.05927C5.0657 6.36288 5.35359 5.57782 5.57671 5.25994C5.84268 4.87988 6.17118 4.68244 6.58267 4.50154C6.81593 4.40141 7.05793 4.32298 7.30558 4.26726C7.33041 4.26141 7.35355 4.25573 7.37421 4.25057C7.49754 4.21924 7.68437 4.17198 7.88899 4.29374C8.02564 4.37447 8.13646 4.50992 8.30535 4.74794C8.65181 5.23551 9.06249 6.25774 9.19415 6.74742C9.28233 7.07735 9.34079 7.29519 9.30121 7.52096C9.25461 7.78525 9.08573 7.96561 8.8856 8.15713C8.84808 8.19312 8.81112 8.22729 8.77528 8.26048C8.55893 8.46032 8.50862 8.52023 8.51301 8.64381C8.52228 8.89224 8.78048 9.67245 9.30031 10.4131C9.82014 11.1538 10.4487 11.6354 10.68 11.729C10.7995 11.7774 10.8746 11.7493 11.1449 11.6094C11.1837 11.5893 11.2235 11.5685 11.265 11.548C11.5433 11.4083 11.7605 11.3131 12.0185 11.3586L12.0199 11.3589C12.2445 11.3985 12.4196 11.5298 12.7098 11.7466C13.0883 12.0294 13.9374 12.7625 14.2795 13.2557C14.446 13.4954 14.5359 13.6455 14.5653 13.8013C14.6096 14.036 14.501 14.1946 14.4296 14.301C14.4177 14.3186 14.4045 14.338 14.3905 14.3595C14.2527 14.5727 14.0957 14.7726 13.9212 14.957C13.6112 15.2807 13.3125 15.521 12.8634 15.641C12.6325 15.7043 12.3903 15.7142 12.155 15.6701Z" fill="black" />
-                            </g>
-                            <defs>
-                                <clipPath id="clip0_2419_5507">
-                                    <rect width="12" height="12" fill="white" transform="translate(5.08398 3) rotate(10)" />
-                                </clipPath>
-                            </defs>
-                        </svg>
-                    </button>
                 </div>
-            </div>
+        </div>
 
-    </div>
-    @endfor
+        @empty
+            <div class="flex justify-center items-center w-full h-full">
+                <h1 class="text-lg font-semibold">No tree growers found.</h1>
+            </div>
+    @endforelse
 </div>
 
 
