@@ -9,7 +9,10 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [CustomerController::class, 'dashboard'])->name('customer.dashboard');
+
     Route::get('/plant', [CustomerController::class, 'plant'])->name('customer.plant');
+    Route::get('/plant/purchase/{treeId}', [CustomerController::class, 'buyPlant'])->name('customer.buyPlant');
+
     Route::get('/profile', [CustomerController::class, 'profile'])->name('customer.profile');
 
     Route::get('/settings', [CustomerController::class, 'settings'])->name('customer.settings');
