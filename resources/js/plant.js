@@ -29,8 +29,9 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+
+
     // Modal functionality
-    
 });
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -45,6 +46,56 @@ document.addEventListener('DOMContentLoaded', function() {
     // Existing open modal functionality
     document.querySelectorAll('.btn-open-plant').forEach(button => {
         button.addEventListener('click', function() {
+            const treeId = this.getAttribute('data-tree-id');
+            const treeName = this.getAttribute('data-tree-name');
+            const treeSpecies = this.getAttribute('data-tree-species');
+            const treePrice = this.getAttribute('data-tree-price');
+            const treeImageUrl = this.getAttribute('data-tree-image-url');
+
+            const modalTreeName = modalWrapper.querySelector('#modal-tree');
+            const modalTreeSpecies = modalWrapper.querySelector('#modal-tree-species');
+            const modalTreePrice = modalWrapper.querySelector('#modal-tree-price');
+            const modalTreeImage = modalWrapper.querySelector('.plant-order img');
+            const modalTreePriceDisplay = modalWrapper.querySelector('#modal-tree-price-display');
+            
+            document.querySelector('.btn-plant-purchase').setAttribute('href', `/plant/purchase/${treeId}`);
+
+            modalTreeName.textContent = treeName;
+            modalTreeSpecies.textContent = treeSpecies;
+            modalTreePrice.textContent = treePrice;
+            modalTreePriceDisplay.textContent = "Php" + " " + treePrice;
+            modalTreeImage.setAttribute('src', treeImageUrl);
+
+            const minusButton = document.querySelector('.minus-plant');
+            const plusButton = document.querySelector('.plus-plant');
+            const quantityDisplay = document.querySelector('.plant-quantity');
+            const plantQuantityDisplay = document.querySelector('.plant-quantity-display');
+            const totalPrice = document.querySelector('#total-tree-price');
+        
+            // Set the initial value of quantity
+            let quantity = 1;
+            quantityDisplay.textContent = quantity;
+            plantQuantityDisplay.textContent = quantity;
+            totalPrice.textContent = "Php" + " " + quantity * treePrice;
+            // Add click event listener to the minus button
+            minusButton.addEventListener('click', function() {
+                if (quantity > 1) { // Make sure quantity doesn't go below 1
+                    quantity--;
+                    quantityDisplay.textContent = quantity;
+                    plantQuantityDisplay.textContent = quantity;
+                    totalPrice.textContent = "Php" + " " + quantity * treePrice;
+                }
+            });
+        
+            // Add click event listener to the plus button
+            plusButton.addEventListener('click', function() {
+                quantity++;
+                quantityDisplay.textContent = quantity;
+                plantQuantityDisplay.textContent = quantity;
+                totalPrice.textContent = "Php" + " " + quantity * treePrice;
+        
+            });
+
             modalWrapper.classList.remove('hidden');
             setTimeout(() => {
                 modalBg.classList.remove('opacity-0');
@@ -112,4 +163,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     window.addEventListener('mouseup', onDragEnd);
     window.addEventListener('touchend', onDragEnd);
+
+
+
+
+
+   
 });
