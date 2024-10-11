@@ -1,6 +1,6 @@
     ///////////// TAB SCRIPTS ///////////
     document.addEventListener('DOMContentLoaded', function () {
-        const tabs = document.querySelectorAll('[data-tab-target]');
+        const tabs = document.querySelectorAll('.dashboard-tab');
         const tabContents = document.querySelectorAll('.tab-content');
         const activeClasses = ['bg-tab', 'text-white'];
         const inactiveClass = 'text-tab';
@@ -117,7 +117,7 @@
     let currentIndex = 0;
 
     function showSlide(index) {
-        const translateX = -index * (100 / slides.length);
+        const translateX = -index * (87.5 / slides.length);
         slideWrapper.style.transform = `translateX(${translateX}%)`;
 
         dots.forEach((dot, i) => {
@@ -176,12 +176,100 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Close modal
-    document.getElementById('btn-close-subscribe').addEventListener('click', function() {
-        modalBg.classList.add('opacity-0');
-        modal.classList.add('scale-95');
-        setTimeout(() => {
-            modalWrapper.classList.add('hidden');
-        }, 300); // Match the duration of the transition
+    document.querySelectorAll('.btn-close-subscribe').forEach(button => {
+        button.addEventListener('click', function() {
+            modalBg.classList.add('opacity-0');
+            modal.classList.add('scale-95');
+            setTimeout(() => {
+                modalWrapper.classList.add('hidden');
+            }, 300); // Match the duration of the transition
+        });
     });
 });
  ///////////// SUBSCRIBE SCRIPT ///////////
+
+ document.addEventListener('DOMContentLoaded', function () {
+    const container = document.getElementById('tabs-container');
+    const scrollLeftBtn = document.getElementById('scroll-left');
+    const scrollRightBtn = document.getElementById('scroll-right');
+
+    function updateArrowsVisibility() {
+        const maxScrollLeft = container.scrollWidth - container.clientWidth;
+        if (container.scrollLeft <= 0) {
+            scrollLeftBtn.style.display = 'none';
+        } else {
+            scrollLeftBtn.style.display = 'block';
+        }
+        
+        if (container.scrollLeft >= maxScrollLeft - 1) { // Adjusted to account for any rounding issues
+            scrollRightBtn.style.display = 'none';
+        } else {
+            scrollRightBtn.style.display = 'block';
+        }
+    }
+
+    scrollLeftBtn.addEventListener('click', function () {
+        container.scrollBy({ left: -250, behavior: 'smooth' });
+    });
+
+    scrollRightBtn.addEventListener('click', function () {
+        container.scrollBy({ left: 250, behavior: 'smooth' });
+    });
+
+    container.addEventListener('scroll', updateArrowsVisibility);
+
+    container.addEventListener('scrollend', updateArrowsVisibility); // For smooth scrolling accuracy
+
+    window.addEventListener('resize', updateArrowsVisibility); // Update on window resize
+
+    // Initial check
+    updateArrowsVisibility();
+});
+
+
+document.addEventListener('DOMContentLoaded',function(){
+    const tabs = document.querySelectorAll('.order-tab');
+    const tabContents = document.querySelectorAll('.order-tab-content');
+    const activeClasses = ['text-[#4DA444]'];
+    const inactiveClass = 'text-[#000000]/80';
+
+    // Initialize the first tab as active
+    tabs[0].classList.add(...activeClasses);
+    tabs[0].querySelector('.order-tab-indicator').classList.add('border-[#4DA444]', 'opacity-100');
+    document.querySelector('#pending').classList.remove('hidden');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const targetContent = document.querySelector(tab.dataset.tabTarget);
+
+            tabContents.forEach(content => content.classList.add('hidden'));
+            targetContent.classList.remove('hidden');
+
+            tabs.forEach(tab => {
+                tab.classList.remove(...activeClasses);
+                tab.classList.add(inactiveClass);
+                tab.querySelector('.order-tab-indicator').classList.remove('border-[#4DA444]', 'opacity-100');
+            });
+
+            tab.classList.add(...activeClasses);
+            tab.classList.remove(inactiveClass);
+            tab.querySelector('.order-tab-indicator').classList.add('border-[#4DA444]', 'opacity-100');
+        });
+    });
+});
+
+
+const buttons = document.querySelectorAll('button');
+    
+    // Apply click event listener to each button
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Add the animate-click class to trigger the animation
+            button.classList.add('animate-click');
+            
+            // Remove the class after the animation duration (0.2s)
+            setTimeout(() => {
+                button.classList.remove('animate-click');
+            }, 200); // Match the animation duration in your Tailwind config
+        });
+    });
