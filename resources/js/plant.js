@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const tabs = document.querySelectorAll('.tab');
     const tabContents = document.querySelectorAll('.tab-content');
     const activeClasses = ['text-plantGreen'];
-    const inactiveClass = 'text-[#000000]/65';
+    const inactiveClass = 'text-black/65';
 
     // Initialize the first tab as active
     tabs[0].classList.add(...activeClasses);
