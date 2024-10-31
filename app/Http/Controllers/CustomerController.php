@@ -17,18 +17,17 @@ class CustomerController extends Controller
     public function phone() {
         // Example data to pass to the view
         $data = ['pageTitle' => 'Welcome Page'];
-        return view('customers.phone', $data);
+        return view('customers.login.phone', $data);
     }
     
     public function email() {
         // Example data to pass to the view
-        return view('customers.email');
+        return view('customers.login.email');
     }
-
 
     public function showSignupForm()
     {
-        return view('customers.signup'); // Adjust the view name as needed
+        return view('customers.login.signup'); 
     }
     public function signup(CustomerSignupRequest $request)
     {   
@@ -54,99 +53,14 @@ class CustomerController extends Controller
         auth()->login($customer);
 
         // Redirect the customer to the dashboard with a success message
-        return redirect()->route('customer.dashboard')->with('logged-in', 'Welcome to Etanom! '. $name);
+        return redirect()->route('customers.dashboard.index')->with('logged-in', 'Welcome to Etanom! '. $name);
     }
 
-
-    public function dashboard (){
-
-        // Get all planters and trees, show the count in dashboard
-        $planters = Planter::all();
-        $planterCount = Planter::count();
-
-        $trees = Trees::all();
-        $treesCount = Trees::count();
-
-        return view('customers.dashboard.index',  compact('planters', 'planterCount', 'trees', 'treesCount'));
-    }
-
-    public function plant (){
-        
-        $trees = Trees::all();
-
-        return view('customers.plant', compact('trees'));
-    }
-
-    public function buyPlant($treeId)
-    {
-        // Find the tree by its ID or fail if not found
-        $tree = Trees::findOrFail($treeId);
-
-        // Get the planters who have this tree
-        $planters = Planter::whereHas('trees', function($query) use ($treeId) {
-            // Filter planters who have the specific tree by its ID
-            $query->where('trees.id', $treeId);
-        })->get();
-
-        // Return the view with the planters and tree data
-        return view('customers.buyplant', compact('planters', 'tree'));
-    }
-
-    public function profile (){
-        $customer = Auth::user();
-        // dd($customer);
-        return view('customers.profile.index', compact('customer'));
-    }
-
-    public function settings (){
-        $customer = Auth::user();
-        $addressParts = explode(', ', $customer->address);
-
-        $address = [
-            'street' => $addressParts[0] ?? '',
-            'zip_code' => $addressParts[1] ?? '',
-            'city' => $addressParts[2] ?? '',
-            'country' => $addressParts[3] ?? '',
-        ];
-
-        return view('customers.settings.index', compact('customer','address'));
-    }
-
-    public function updateProfile(Request $request)
-    {   
-        //Get the current authenticated customer
-        $customer = Auth::user();
-
-        // Valiate the incoming request data
-        $request->validate([
-            'street' => 'nullable|string|max:255',
-            'zip_code' => 'nullable|string|max:255',
-            'city' => 'nullable|string|max:255',
-            'country' => 'nullable|string|max:255',
-            'first_name' => 'required|string|max:255',
-            'last_name' => 'required|string|max:255',
-        ]);
-        
-        /** @var Customer $customer */
-
-        //Updaate the customer's first and last name
-        $customer->first_name = $request->input('first_name');
-        $customer->last_name = $request->input('last_name');
-        
-        //Combine the address fields to form a single address string
-        $customer->address = trim("{$request->street}, {$request->zip_code}, {$request->city}, {$request->country}", ', ');
-
-        //Save the updated customer data
-        $customer->save();
-
-        return redirect()->route('customer.settings')->with('success', 'Successfully Updated');
-    }
+    
+    
 
 
-    public function message (){
-
-        return view('customers.message.index');
-    }
+    
 
    
 }

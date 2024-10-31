@@ -17,7 +17,7 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): View
     {
-        return view('customers.phone');
+        return view('customers.login.phone');
     }
 
     /**
