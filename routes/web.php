@@ -3,7 +3,6 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
-use App\Http\Controllers\IbotikaController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 
@@ -21,8 +20,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/message', [CustomerController::class, 'message'])->name('customer.message');
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
-
-Route::get('/ibotika', [IbotikaController::class, 'index'])->name('ibotika.index');
 
 Route::get('/signup', [CustomerController::class, 'showSignupForm'])->name('customer.showSignupForm');
 Route::post('/signup', [CustomerController::class, 'signup'])->name('customer.signup');

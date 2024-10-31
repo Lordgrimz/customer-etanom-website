@@ -67,7 +67,7 @@ class CustomerController extends Controller
         $trees = Trees::all();
         $treesCount = Trees::count();
 
-        return view('customers.dashboard.main',  compact('planters', 'planterCount', 'trees', 'treesCount'));
+        return view('customers.dashboard.index',  compact('planters', 'planterCount', 'trees', 'treesCount'));
     }
 
     public function plant (){
@@ -95,7 +95,7 @@ class CustomerController extends Controller
     public function profile (){
         $customer = Auth::user();
         // dd($customer);
-        return view('customers.profile.main', compact('customer'));
+        return view('customers.profile.index', compact('customer'));
     }
 
     public function settings (){
@@ -109,7 +109,7 @@ class CustomerController extends Controller
             'country' => $addressParts[3] ?? '',
         ];
 
-        return view('customers.settings.main', compact('customer','address'));
+        return view('customers.settings.index', compact('customer','address'));
     }
 
     public function updateProfile(Request $request)
@@ -145,7 +145,7 @@ class CustomerController extends Controller
 
     public function message (){
 
-        return view('customers.message.main');
+        return view('customers.message.index');
     }
 
    
