@@ -8,6 +8,7 @@ export default {
         './storage/framework/views/*.php',
         './resources/views/**/*.blade.php',
         './resources/js/**/*.js',
+        './resources/css/**/*.css',
     ],
 
     theme: {
@@ -26,6 +27,9 @@ export default {
                 tab: '#92D79E',
                 dot: '#7E869E',
                 plantGreen: '#047857',
+                textGreen: '#4DA444',
+                loginText: '#2F2F2F',
+                hoverGreen: '#3d8336',
             },
             keyframes: {
                 fadeOut: {

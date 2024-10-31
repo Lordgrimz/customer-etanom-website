@@ -1,5 +1,5 @@
 @section('title', 'Message')
-@extends('layouts.customersidebar')
+@extends('layouts.customer-sidebar')
 
 @section('content')
 <div class="message-wrapper flex bg-[#F7F8FA] w-full h-screen min-h-screen px-4 py-4 gap-4">
@@ -13,7 +13,7 @@
             </svg>
         </div>
         <div
-            class="message-search flex font-poppins w-full border rounded-3xl bg-[#000000]/10 items-center justify-between px-4 mt-6 mb-4">
+            class="message-search flex font-poppins w-full border rounded-3xl bg-black/10 items-center justify-between px-4 mt-6 mb-4">
             <input type="text" class="bg-transparent border-none focus:border-none focus:ring-0 placeholder:text-[14px]"
                 placeholder="Search by name">
             <button>

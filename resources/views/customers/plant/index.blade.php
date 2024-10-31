@@ -1,5 +1,5 @@
 @section('title', 'Plant')
-@extends('layouts.customersidebar')
+@extends('layouts.customer-sidebar')
 
 @section('scripts')
 @vite(['resources/js/plant.js'])
@@ -8,11 +8,11 @@
 @section('content')
 <div class="min-h-screen w-full bg-white sm:bg-[#F7F8FA] flex flex-col items-center">
     <div class="text-center mt-8 max-sm:bg-white max-sm:hidden">
-        <h1 class="font-poppins text-[#4DA444] text-6xl font-black mb-2" >PLANT A TREE</h1>        
-        <h1 class="font-poppins text-[#4DA444] text-2xl font-mediium" >What tree do you wanna plant?</h1>        
+        <h1 class="font-poppins text-textGreen text-6xl font-black mb-2" >PLANT A TREE</h1>        
+        <h1 class="font-poppins text-textGreen text-2xl font-mediium" >What tree do you wanna plant?</h1>        
     </div>
     <div class="tab-section bg-gray rounded-lg sm:p-5 w-full flex-grow overflow-y-auto ">
-    <div class="tabs flex gap-3 sm:gap-4 font-poppins font-bold text-xs sm:text-lg text-[#000000]/65 sm:mt-6 w-full items-center justify-start sm:px-3 max-sm:px-4 max-sm:pt-3">
+    <div class="tabs flex gap-3 sm:gap-4 font-poppins font-bold text-xs sm:text-lg text-black/65 sm:mt-6 w-full items-center justify-start sm:px-3 max-sm:px-4 max-sm:pt-3">
     <button class="flex flex-col items-center group tab w-[37px] sm:w-[130px]" data-tab-target="#all">
         <div>
             <h1 class="pt-2 pb-1 group-hover:text-plantGreen max-sm:text-xs font-medium">All</h1>
@@ -158,7 +158,7 @@
             </svg>
             </button>
         </div>
-        <h1 class="font-semibold text-3xl sm:text-[40px] text-[#4DA444] self-center">Your order</h1>
+        <h1 class="font-semibold text-3xl sm:text-[40px] text-textGreen self-center">Your order</h1>
         <div class="plant-order w-full h-fit sm:border-2 border-[#C8C8C8] rounded-md flex my-6 max-sm:justify-center">
             <div class="relative w-[70%] sm:w-[55%] h-full">
                 <img src="{{ asset('img/plant-modal-img.svg') }}" class="w-full h-full max-sm:rounded-2xl sm:rounded-l-md" alt="">
@@ -185,7 +185,7 @@
             <button><img src="{{asset('img/plant-plus.svg')}}" alt="" class = "plus-plant"></button>
         </div>
         <div class="flex font-poppins items-center justify-between w-full">
-            <h1 id = "modal-tree-price-display" class="font-semibold text-xl sm:text-[25px] text-[#4DA444]">Php 100</h1>
+            <h1 id = "modal-tree-price-display" class="font-semibold text-xl sm:text-[25px] text-textGreen">Php 100</h1>
             <div class = "flex">
                 <h1 class="font-medium text-[#939393] text-xl sm:text-[25px] self-start mr-1">×</h1>
                 <h1 class="plant-quantity-display font-medium text-[#939393] text-xl sm:text-[25px] ">1</h1>
@@ -197,7 +197,7 @@
             <h1 id = "total-tree-price" class="font-bold text-[#717171] text-sm sm:text-[18px]"></h1>
       
         </div>
-        <a href = "/plant/purchase/{{ $tree->id }}" class="btn-plant-purchase text-white font-poppins font-semibold text-base sm:text-xl mt-8 mb-2 bg-[#4DA444] w-[48%] py-1.5 sm:py-2 rounded-3xl sm:rounded-lg self-center text-center">Purchase</a>
+        <a href = "/plant/purchase/{{ $tree->id }}" class="btn-plant-purchase text-white font-poppins font-semibold text-base sm:text-xl mt-8 mb-2 bg-textGreen w-[48%] py-1.5 sm:py-2 rounded-3xl sm:rounded-lg self-center text-center">Purchase</a>
     </div>
     </div>
 </div>

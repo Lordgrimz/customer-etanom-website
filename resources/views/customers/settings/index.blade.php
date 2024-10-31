@@ -1,24 +1,27 @@
 @section('title', 'Settings')
-@extends('layouts.customersidebar')
+@extends('layouts.customer-sidebar')
 
+@section('scripts')
+@vite(['resources/js/settings.js'])
+@endsection
 @section('content')
 
 <div class="min-h-screen w-full bg-[#F7F8FA] max-sm:pb-12 sm:p-8 ">
     <div class="settings w-full h-fit flex shadow-custom-shadow rounded-lg">
         <div class="max-sm:hidden settings-tabs w-[25%] border shadow-custom-shadow text-left pr-4">
-            <div class="font-poppins font-medium text-lg text-[#000000] mt-8 ml-12 h-full">
+            <div class="font-poppins font-medium text-lg text-black mt-8 ml-12 h-full">
                 <button class="flex flex-col items-center group tab mb-4 " data-tab-target="#edit-profile">
                     <div>
-                        <h1 class="pt-2 pb-1 group-hover:text-[#4DA444]">Edit Profile</h1>
+                        <h1 class="pt-2 pb-1 group-hover:text-textGreen">Edit Profile</h1>
                     </div>
-                    <div class="tab-indicator opacity-0 group-hover:opacity-100 group-hover:border-[#4DA444] border-b-[3px]"
+                    <div class="tab-indicator opacity-0 group-hover:opacity-100 group-hover:border-textGreen border-b-[3px]"
                         style="width: calc(100%);"></div>
                 </button>
                 <button class="flex flex-col items-start group tab" data-tab-target="#account-management">
                     <div>
-                        <h1 class="pt-2 pb-1 group-hover:text-[#4DA444] text-left">Account Management</h1>
+                        <h1 class="pt-2 pb-1 group-hover:text-textGreen text-left">Account Management</h1>
                     </div>
-                    <div class="tab-indicator opacity-0 group-hover:opacity-100 group-hover:border-[#4DA444] border-b-[3px]"
+                    <div class="tab-indicator opacity-0 group-hover:opacity-100 group-hover:border-textGreen border-b-[3px]"
                         style="width: calc(100%);"></div>
                 </button>
             </div>
@@ -51,7 +54,7 @@
 
                 </div>
                 <h1 class="max-sm:hidden text-3xl font-semibold mb-2">Edit Profile</h1>
-                <h1 class="max-sm:hidden text-[#000000]/70 text-sm font-light">Make changes to your personal information.</h1>
+                <h1 class="max-sm:hidden text-black/70 text-sm font-light">Make changes to your personal information.</h1>
 
                 <div class="personal-information font-poppins flex flex-col items-start h-full w-full max-sm:pt-20 ">
                     <h1 class="font-semibold text-base sm:text-xl max-sm:px-7 sm:mt-10 sm:mb-6">Personal Information</h1>
@@ -127,17 +130,17 @@
                                 <div class="flex flex-wrap items-center gap-x-16">
                                     <label class="flex items-center text-[13px] sm:text-lg sm:text-[#222222]">
                                         <input type="radio" name="gender" value="male"
-                                            class="mr-2 focus:ring-0 focus:outline-none text-[#4DA444]">
+                                            class="mr-2 focus:ring-0 focus:outline-none text-textGreen">
                                         Male
                                     </label>
                                     <label class="flex items-center text-[13px] sm:text-lg sm:text-[#222222]">
                                         <input type="radio" name="gender" value="female"
-                                            class="mr-2 focus:ring-0 focus:outline-none text-[#4DA444]">
+                                            class="mr-2 focus:ring-0 focus:outline-none text-textGreen">
                                         Female
                                     </label>
                                     <label class="flex items-center text-[13px] sm:text-lg sm:text-[#222222]">
                                         <input type="radio" name="gender" value="nonbinary"
-                                            class="mr-2 focus:ring-0 focus:outline-none text-[#4DA444]">
+                                            class="mr-2 focus:ring-0 focus:outline-none text-textGreen">
                                         Nonbinary
                                     </label>
                                 </div>
@@ -242,7 +245,7 @@
                     <h1 class="sm:hidden opacity-0 text-base sm:text-3xl font-semibold sm:mb-2 self-center"></h1>
 
                 </div>
-                <h1 class="max-sm:hidden text-[#000000]/70 text-sm font-light">Manage and update your account settings</h1>
+                <h1 class="max-sm:hidden text-black/70 text-sm font-light">Manage and update your account settings</h1>
 
                 <div class="your-account font-poppins flex flex-col items-start w-full">
                     <h1 class="font-semibold text-base sm:text-xl mt-10 max-sm:px-7">Your Account</h1>
@@ -307,7 +310,7 @@
                                     </button>
                                 </div>
                             </div>
-                            <button class="self-start font-normal text-xs text-[#4DA444] mb-4">Forget Password?</button>
+                            <button class="self-start font-normal text-xs text-textGreen mb-4">Forget Password?</button>
 
                             <h1 class="font-normal text-xs sm:text-sm text-[#8D8D8D]">New Password</h1>
                             <form class="relative bg-[#E0E0E0] rounded-lg mb-4">                        
@@ -343,7 +346,7 @@
                         <div class="flex max-sm:justify-between max-sm:w-full items-center w-full sm:gap-32">
                             <div class="flex flex-col">
                                 <h1 class="text-sm sm:text-base font-medium">Deactivate Account</h1>
-                                <h1 class="text-[#000000]/70 text-xs sm:text-sm font-light">Temporary hide your profile</h1>
+                                <h1 class="text-black/70 text-xs sm:text-sm font-light">Temporary hide your profile</h1>
                             </div>
                             <button class=" bg-gray-300 rounded-3xl py-2 max-sm:px-12 sm:py-3 sm:px-6 ">
                                 <h1 class="text-black font-poppins font-semibold text-base max-sm:hidden truncate">Deactivate Account</h1>
@@ -354,7 +357,7 @@
                         <div class="flex max-sm:justify-between max-sm:w-full items-center w-full sm:gap-24">
                             <div class="flex flex-col ">
                                 <h1 class="text-sm sm:text-base font-medium">Delete Account</h1>
-                                <h1 class="text-[#000000]/70 text-xs sm:text-sm font-light max-w-[200px] ">Permanently delete your data and everything associated with your account.</h1>
+                                <h1 class="text-black/70 text-xs sm:text-sm font-light max-w-[200px] ">Permanently delete your data and everything associated with your account.</h1>
                             </div>
                             <button class=" bg-gray-300 rounded-3xl py-2 max-sm:px-16 sm:py-3 sm:px-6 max-sm:ml-6">
                                 <h1 class="text-black font-poppins font-semibold text-base max-sm:hidden truncate">Delete Account</h1>
@@ -372,65 +375,3 @@
 </div>
 @endsection
 
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-    const tabs = document.querySelectorAll('.tab');
-    const tabContents = document.querySelectorAll('.tab-content');
-    const activeClasses = ['text-[#4DA444]'];
-    const inactiveClass = 'text-[#000000]/65';
-
-    // Function to activate a tab
-    function activateTab(tab) {
-        const targetContent = document.querySelector(tab.dataset.tabTarget);
-
-        tabContents.forEach(content => content.classList.add('hidden'));
-        targetContent.classList.remove('hidden');
-
-        tabs.forEach(tab => {
-            tab.classList.remove(...activeClasses);
-            tab.classList.add(inactiveClass);
-            tab.querySelector('.tab-indicator').classList.remove('border-[#4DA444]', 'opacity-100');
-        });
-
-        tab.classList.add(...activeClasses);
-        tab.classList.remove(inactiveClass);
-        tab.querySelector('.tab-indicator').classList.add('border-[#4DA444]', 'opacity-100');
-    }
-
-    // Get the tab parameter from the URL
-    const urlParams = new URLSearchParams(window.location.search);
-    const tabParam = urlParams.get('tab');
-
-    // Initialize tabs based on the URL parameter or default to the first tab
-    if (tabParam) {
-        const targetTab = document.querySelector(`.tab[data-tab-target="#${tabParam}"]`);
-        if (targetTab) {
-            activateTab(targetTab);
-        }
-    } else {
-        activateTab(tabs[0]); // Default to the first tab if no tab parameter is provided
-    }
-
-    // Add click event listeners to all tabs
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            activateTab(tab);
-        });
-    });
-});
-
-
-    function togglePasswordVisibility(passwordId, eyeIconId) {
-        var passwordInput = document.getElementById(passwordId);
-        var eyeIcon = document.getElementById(eyeIconId);
-        if (passwordInput.type === 'password') {
-            passwordInput.type = 'text';
-            eyeIcon.src = "{{ asset('img/eye-off.svg') }}"; // Assuming you have an eye-off icon
-        } else {
-            passwordInput.type = 'password';
-            eyeIcon.src = "{{ asset('img/eye-open.svg') }}";
-        }
-    }
-
-
-</script>

@@ -14,7 +14,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
         <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/login-signup.js'])
     </head>
     <body>
         <div class="max-sm:bg-white xl:grid grid-cols-2 min-h-screen w-full bg-no-repeat bg-cover" style="background-image:url('{{ asset('img/bg.svg') }}')">
@@ -38,5 +38,3 @@
         </div>
     </body>
 </html>
-
-

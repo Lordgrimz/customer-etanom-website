@@ -1,4 +1,4 @@
-@extends('layouts.loginsignup')
+@extends('layouts.login-signup')
 
 @section('second-grid')
         <div class="second-grid flex h-fit justify-center items-center max-sm:px-12 sm:mx-16 md:mx-24 lg:mx-48 xl:mx-12 2xl:mx-24 sm:pt-12 pb-12">
@@ -107,7 +107,7 @@
                                             <path fill-rule="evenodd" d="M1.5 6a2.25 2.25 0 012.25-2.25h16.5A2.25 2.25 0 0122.5 6v12a2.25 2.25 0 01-2.25 2.25H3.75A2.25 2.25 0 011.5 18V6zM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0021 18v-1.94l-2.69-2.689a1.5 1.5 0 00-2.12 0l-.88.879.97.97a.75.75 0 11-1.06 1.06l-5.16-5.159a1.5 1.5 0 00-2.12 0L3 16.061zm10.125-7.81a1.125 1.125 0 112.25 0 1.125 1.125 0 01-2.25 0z" clip-rule="evenodd" />
                                         </svg>
                                         <div class="mt-4 flex text-sm leading-6 text-gray-600">
-                                            <label for="file-upload" class="relative cursor-pointer font-semibold text-[#4DA444] focus-within:outline-none focus-within:ring-2 focus-within:ring-[#35722f] focus-within:ring-offset-2 hover:text-[#35722f]">
+                                            <label for="file-upload" class="relative cursor-pointer font-semibold text-textGreen focus-within:outline-none focus-within:ring-2 focus-within:ring-[#35722f] focus-within:ring-offset-2 hover:text-[#35722f]">
                                                 <span>Click to Upload,</span>
                                                 <input id="file-upload" name="valid_id" type="file" class="sr-only">
                                             </label>
@@ -118,7 +118,7 @@
                                 <label for="cover-photo" class="block text-sm font-normal font-poppins leading-6 text-gray-500 ml-2">* Required</label>
                             </div>
 
-                            <button type="submit" class="max-sm:text-sm sm:mt-4 btn-continue w-[100%] p-2 rounded-lg bg-[#4DA444] text-white font-poppins font-semibold text-center hover:bg-[#3d8336] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35722f]">Sign up</button>
+                            <button type="submit" class="max-sm:text-sm sm:mt-4 btn-continue w-[100%] p-2 rounded-lg bg-textGreen text-white font-poppins font-semibold text-center hover:bg-hoverGreen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35722f]">Sign up</button>
                         </form>
 
                     </div>
@@ -130,10 +130,10 @@
                             <div class="flex-grow border-t border-gray-400/55"></div>
                         </div>
                         <div class="flex items-center justify-center">
-                            <button class="btn-google w-full p-2 flex justify-center items-center rounded-lg bg-white text-[#2F2F2F] font-poppins font-font-normal text-center sm:shadow-md max-sm:border-none max-sm:border-[#BCBCBC] hover:bg-[#cccccc]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5e5e5]/55">
+                            <button class="btn-google w-full p-2 flex justify-center items-center rounded-lg bg-white text-loginText font-poppins font-font-normal text-center sm:shadow-md max-sm:border-none max-sm:border-[#BCBCBC] hover:bg-[#cccccc]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5e5e5]/55">
                             <img src="{{asset('img/google-logo.svg')}}" alt="">
                             </button>
-                            <button class="btn-facebook flex justify-center items-center continue w-full p-2 rounded-lg bg-white text-[#2F2F2F] font-poppins font-font-normal text-center sm:shadow-md max-sm:border-none max-sm:border-[#BCBCBC] hover:bg-[#cccccc]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5e5e5]/55">
+                            <button class="btn-facebook flex justify-center items-center continue w-full p-2 rounded-lg bg-white text-loginText font-poppins font-font-normal text-center sm:shadow-md max-sm:border-none max-sm:border-[#BCBCBC] hover:bg-[#cccccc]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5e5e5]/55">
                             <img src="{{asset('img/facebook-logo.svg')}}" alt="">
                             </button>
                         </div>
@@ -141,7 +141,7 @@
 
                     <div class="flex justify-center items-center gap-1 max-sm:mt-4">
                         <h1 class="text-xs sm:text-sm font-poppins font-normal">Already have an account?</h1>
-                        <a href="/login/phone"><button class="btn-signup text-xs sm:text-sm font-poppins text-[#4DA444] font-semibold hover:text-[#35722f]">Sign in</button></a>
+                        <a href="/login/phone"><button class="btn-signup text-xs sm:text-sm font-poppins text-textGreen font-semibold hover:text-[#35722f]">Sign in</button></a>
                     </div>
 
                     
@@ -153,16 +153,3 @@
         </div>          
 @endsection
 
-<script>
-     function togglePasswordVisibility(passwordId, eyeIconId) {
-        var passwordInput = document.getElementById(passwordId);
-        var eyeIcon = document.getElementById(eyeIconId);
-        if (passwordInput.type === 'password') {
-            passwordInput.type = 'text';
-            eyeIcon.src = "{{ asset('img/eye-off.svg') }}"; // Assuming you have an eye-off icon
-        } else {
-            passwordInput.type = 'password';
-            eyeIcon.src = "{{ asset('img/eye-open.svg') }}";
-        }
-    }
-</script>

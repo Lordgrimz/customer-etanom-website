@@ -1,10 +1,10 @@
 @section('title', 'Profile')
-@extends('layouts.customersidebar')
+@extends('layouts.customer-sidebar')
 
 @section('content')
 <div class="min-h-screen max-h-fit w-full bg-[#F7F8FA] flex flex-col items-center sm:p-8 top-12">
     <div class = "profile w-full h-full flex flex-col shadow-custom-shadow ">
-    <div class="profile-section flex flex-col w-full h-[250px] sm:h-[355px] sm:border-b-[1.5px] z-0 border-[#000000]/25 rounded-t-lg relative overflow-hidden">
+    <div class="profile-section flex flex-col w-full h-[250px] sm:h-[355px] sm:border-b-[1.5px] z-0 border-black/25 rounded-t-lg relative overflow-hidden">
     <button class="sm:hidden btn-open-logout absolute top-2 right-4 z-10">
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M8.16667 13.9993C8.16667 14.6182 7.92083 15.2117 7.48325 15.6493C7.04566 16.0868 6.45217 16.3327 5.83333 16.3327C5.21449 16.3327 4.621 16.0868 4.18342 15.6493C3.74583 15.2117 3.5 14.6182 3.5 13.9993C3.5 13.3805 3.74583 12.787 4.18342 12.3494C4.621 11.9118 5.21449 11.666 5.83333 11.666C6.45217 11.666 7.04566 11.9118 7.48325 12.3494C7.92083 12.787 8.16667 13.3805 8.16667 13.9993ZM16.3333 13.9993C16.3333 14.6182 16.0875 15.2117 15.6499 15.6493C15.2123 16.0868 14.6188 16.3327 14 16.3327C13.3812 16.3327 12.7877 16.0868 12.3501 15.6493C11.9125 15.2117 11.6667 14.6182 11.6667 13.9993C11.6667 13.3805 11.9125 12.787 12.3501 12.3494C12.7877 11.9118 13.3812 11.666 14 11.666C14.6188 11.666 15.2123 11.9118 15.6499 12.3494C16.0875 12.787 16.3333 13.3805 16.3333 13.9993ZM24.5 13.9993C24.5 14.6182 24.2542 15.2117 23.8166 15.6493C23.379 16.0868 22.7855 16.3327 22.1667 16.3327C21.5478 16.3327 20.9543 16.0868 20.5168 15.6493C20.0792 15.2117 19.8333 14.6182 19.8333 13.9993C19.8333 13.3805 20.0792 12.787 20.5168 12.3494C20.9543 11.9118 21.5478 11.666 22.1667 11.666C22.7855 11.666 23.379 11.9118 23.8166 12.3494C24.2542 12.787 24.5 13.3805 24.5 13.9993Z" fill="#555555"/>
@@ -109,15 +109,15 @@
                     <div class="certificate-inputs flex w-full justify-center items-center mt-2 sm:mt-6">
                         <button class="print flex justify-center items-center border-r-2 w-full px-2">
                             <img src="{{ asset('img/print.svg') }}" alt="">
-                            <!-- <h1 class="font-poppins text-[#000000]/75 max-xl:hidden text-xs ml-1 pr-4">Print</h1> -->
+                            <!-- <h1 class="font-poppins text-black/75 max-xl:hidden text-xs ml-1 pr-4">Print</h1> -->
                         </button>
                         <button class="share border-r-2 flex justify-center items-center w-full px-2">
                             <img src="{{ asset('img/share.svg') }}" alt="">
-                            <!-- <h1 class="font-poppins text-[#000000]/75 max-xl:hidden text-xs ml-1 pr-4">Share</h1> -->
+                            <!-- <h1 class="font-poppins text-black/75 max-xl:hidden text-xs ml-1 pr-4">Share</h1> -->
                         </button>
                         <button class="download flex justify-center items-center w-full px-2">
                             <img src="{{ asset('img/download.svg') }}" alt="">
-                            <!-- <h1 class="font-poppins text-[#000000]/75 max-xl:hidden text-xs ml-1 mr-2">Download</h1> -->
+                            <!-- <h1 class="font-poppins text-black/75 max-xl:hidden text-xs ml-1 mr-2">Download</h1> -->
                         </button>
                     </div>
                 </div>
@@ -162,7 +162,7 @@
                 <a href = "/settings?tab=account-management" class = "py-2.5 rounded-2xl w-full font-poppins text-base font-medium flex justify-start pl-14 bg-white hover:bg-gray-300">Account Management</a>
             </div>
         </button>
-        <hr class="border-t border-[#000000]/15 w-full my-4">
+        <hr class="border-t border-black/15 w-full my-4">
         <form method="POST" action="{{ route('logout') }}" class="w-full">
             @csrf
             @method('POST')
