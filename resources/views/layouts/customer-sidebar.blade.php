@@ -32,7 +32,7 @@
         
         
 
-            <div class="sidebar max-sm:hidden -left-52 w-52 lg:left-0 h-full fixed top-12 bottom-0 lg-left-0 bg-[#7CCF51] rounded-tr-3xl border-black/15 border-1 flex flex-col pt-10 pl-6 overflow-hidden shadow-custom-shadow">
+            <div class="sidebar max-sm:hidden -left-52 w-52 lg:left-0 h-full fixed top-12 bottom-0 lg-left-0 bg-[#7CCF51] border-black/15 border-1 flex flex-col pt-10 pl-6 overflow-hidden shadow-custom-shadow">
 
             <button id="btn-close-sidebar" class="lg:opacity-0 text-base absolute top-2 right-2 text-black rounded-full p-1 border-2 font-mono bg-[#E5E5E5]"><svg width="12" height="12" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M28.5048 26.1832C28.813 26.4914 28.9862 26.9094 28.9862 27.3453C28.9862 27.7812 28.813 28.1992 28.5048 28.5074C28.1966 28.8156 27.7786 28.9888 27.3427 28.9888C26.9068 28.9888 26.4888 28.8156 26.1806 28.5074L17.5003 19.8244L8.8173 28.5047C8.50909 28.8129 8.09107 28.9861 7.65519 28.9861C7.21931 28.9861 6.80129 28.8129 6.49308 28.5047C6.18487 28.1965 6.01172 27.7785 6.01172 27.3426C6.01172 26.9067 6.18487 26.4887 6.49308 26.1805L15.1761 17.5002L6.49581 8.8172C6.1876 8.50899 6.01445 8.09097 6.01445 7.65509C6.01445 7.21922 6.1876 6.80119 6.49581 6.49298C6.80402 6.18477 7.22205 6.01162 7.65792 6.01162C8.0938 6.01162 8.51182 6.18477 8.82003 6.49298L17.5003 15.176L26.1833 6.49161C26.4915 6.1834 26.9095 6.01025 27.3454 6.01025C27.7813 6.01025 28.1993 6.1834 28.5075 6.49161C28.8157 6.79983 28.9889 7.21785 28.9889 7.65372C28.9889 8.0896 28.8157 8.50762 28.5075 8.81583L19.8245 17.5002L28.5048 26.1832Z" fill="#333333"/>
@@ -131,7 +131,7 @@
             </div>
 
             <div class="container lg:ml-52 w-auto max-w-full -z-1 h-fit relative border-black top-0 sm:top-[48px] flex flex-col">
-                <div class="flex flex-col flex-1 overflow-hidden">
+                <div class="flex flex-col w-full overflow-hidden">
                 <button class="sidebar-toggle lg:hidden w-fit h-fit self-start fixed bg-[#7CCF51] rounded-md p-1 z-10 -left-1 max-sm:hidden">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 17l5-5-5-5M19.8 12H9M13 22a10 10 0 1 1 0-20"/></svg>
                 </button>
