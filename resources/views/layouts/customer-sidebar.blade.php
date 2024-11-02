@@ -65,7 +65,7 @@
                     <a href="/message" data-link="message" class="sidebar-item text-white group w-full gap-3 p-2.5">
                         <img src="{{ asset('img/message.svg') }}" alt="Messages" class="passive group-hover:hidden">
                         <img src="{{ asset('img/message-active.svg') }}" alt="Messages" class="active hidden group-hover:block">
-                        <p class = "group-hover:text-[#444444]">Plant</p>
+                        <p class = "group-hover:text-[#444444]">Message</p>
                         <span class = "w-2 h-full bg-[#7CCF51] absolute hidden right-3"></span>
                     </a>
                  

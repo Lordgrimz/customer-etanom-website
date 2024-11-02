@@ -1,17 +1,4 @@
 
-function togglePasswordVisibility(passwordId, eyeIconId) {
-    var passwordInput = document.getElementById(passwordId);
-    var eyeIcon = document.getElementById(eyeIconId);
-    if (passwordInput.type === 'password') {
-        passwordInput.type = 'text';
-        eyeIcon.src = "{{ asset('img/eye-off.svg') }}"; // Assuming you have an eye-off icon
-    } else {
-        passwordInput.type = 'password';
-        eyeIcon.src = "{{ asset('img/eye-open.svg') }}";
-    }
-}
-
-
 
 /// PHONE>BLADE JAVASCRIPT FUNCTIONS
 document.addEventListener('DOMContentLoaded', function() {

@@ -22,7 +22,7 @@
                             <input type="text" placeholder="Philippines (+63)" class="max-sm:border max-sm:border-[#BCBCBC] max-sm:placeholder:text-sm placeholder:text-black w-full pointer-events-none rounded-lg font-poppins font-normal mt-8 mb-4 border-0 pl-[71px] pr-4 sm:border-none focus:border-none focus:ring-0" style="background-image: url('/img/fil-flag.svg'); background-repeat: no-repeat; background-position: 15px center;" readonly>
                         </form>
                         <form class="">
-                            <input type="text" placeholder="Phone Number" class="w-full max-sm:border max-sm:border-[#BCBCBC] max-sm:placeholder:text-sm rounded-lg font-poppins font-normal border-0 px-4">
+                            <input type="text" placeholder="Phone Number" class="w-full max-sm:border max-sm:border-[#BCBCBC] max-sm:placeholder:text-sm rounded-lg font-poppins font-normal border-0 px-4 focus:ring-tab">
                         </form> 
                         <h1 class = "text-[9px] sm:text-sm font-poppins font-normal ml-1 mt-1">We’ll text you a One-Time Password (OTP) to confirm your number.</h1>
                     </div>

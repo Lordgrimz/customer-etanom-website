@@ -18,9 +18,9 @@
                         
                     </div>
                     <div class="form flex-col w-full">
-                        <form method="POST" action="{{ route('login') }}" class="w-full">
+                        <form method="POST" action="{{ route('login') }}" class="w-full text-base">
                             @csrf
-                            <input type="email" name="email" placeholder="Email Address" class="max-sm:border max-sm:border-[#BCBCBC] max-sm:placeholder:text-sm w-full rounded-lg font-poppins font-normal mt-8 border-0 px-4 focus:outline-none focus:border-tab focus:ring-0" required>
+                            <input type="email" name="email" placeholder="Email Address" class="max-sm:border max-sm:border-[#BCBCBC] max-sm:placeholder:text-sm w-full rounded-lg font-poppins font-normal mt-8 border-0 px-4 focus:ring-1 focus:ring-tab placeholder:text-base" required>
                             @if ($errors->has('email'))
                                 <div class="alert alert-danger text-red-500">
                                     {{ $errors->first('email') }}
@@ -28,7 +28,7 @@
                             @endif
 
                             <div class="relative m-0 p-0 rounded-lg bg-white flex items-center justify-center mt-4  ">
-                                <input id="password" type="password" name="password" placeholder="Enter Password" class=" max-sm:placeholder:text-[15px] w-full max-sm:border sm:border-none max-sm:border-[#BCBCBC] rounded-lg pl-4 bg-transparent focus:outline-none focus:ring-0 focus:border-tab" required>
+                                <input id="password" type="password" name="password" placeholder="Password" class=" max-sm:placeholder:text-sm w-full max-sm:border sm:border-none max-sm:border-[#BCBCBC] rounded-lg pl-4 bg-transparent focus:ring-1 focus:ring-tab placeholder:text-base" required>
                                 <div class="pr-4 flex items-center justify-center absolute -right-1">
                                     <button type="button" onclick="togglePasswordVisibility('password', 'eyeIcon')" class="text-gray-500 focus:outline-none">
                                         <img id="eyeIcon" src="{{ asset('img/eye-open.svg') }}" alt="">
@@ -90,3 +90,17 @@
         </div>     
 
 @endsection
+
+<script>
+    function togglePasswordVisibility(passwordId, eyeIconId) {
+    var passwordInput = document.getElementById(passwordId);
+    var eyeIcon = document.getElementById(eyeIconId);
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        eyeIcon.src = "{{ asset('img/eye-off.svg') }}"; // Assuming you have an eye-off icon
+    } else {
+        passwordInput.type = 'password';
+        eyeIcon.src = "{{ asset('img/eye-open.svg') }}";
+    }
+}
+</script>
