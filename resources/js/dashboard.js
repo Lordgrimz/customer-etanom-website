@@ -42,12 +42,17 @@
 
         function updateCarousel() {
             slides.forEach((slide, index) => {
-                slide.classList.remove('opacity-100');
-                slide.classList.add('opacity-0');
+                if (index === currentIndex) {
+                    slide.classList.add('opacity-100');
+                    slide.classList.remove('opacity-0');
+                    slide.style.pointerEvents = 'auto'; // Enable pointer events on the active slide
+                } else {
+                    slide.classList.remove('opacity-100');
+                    slide.classList.add('opacity-0');
+                    slide.style.pointerEvents = 'none'; // Disable pointer events on inactive slides
+                }
             });
-            slides[currentIndex].classList.add('opacity-100');
-            slides[currentIndex].classList.remove('opacity-0');
-
+        
             dots.forEach(dot => {
                 dot.classList.remove('w-6');
                 dot.classList.add('w-[8px]');
@@ -55,6 +60,7 @@
             dots[currentIndex].classList.add('w-6');
             dots[currentIndex].classList.remove('w-[8px]');
         }
+        
 
         function showSlide(index) {
             currentIndex = index;
