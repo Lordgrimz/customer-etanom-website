@@ -28,3 +28,8 @@
 .modal-slider-wrapper::-webkit-scrollbar {
     display: none; /* Hide scrollbar in WebKit-based browsers */
 }
+
+
+.sidebar-item{
+    @apply flex hover:bg-white items-center rounded-l-lg relative font-poppins text-base font-semibold;
+}

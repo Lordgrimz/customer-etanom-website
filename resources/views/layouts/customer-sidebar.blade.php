@@ -21,8 +21,8 @@
         
         
         @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/sidebar.js'])
-        @yield('scripts')
-        @yield('css')
+        @yield('scripts-css')
+  
     </head>
    <body class = "bg-white sm:bg-[#C9EFD0]">
 
@@ -40,48 +40,47 @@
             </button>
             <div class="flex flex-col justify-between h-full mb-24">
                 <div class="">
-                    <div class="sidebar-item flex p-0 m-0 rounded-l-lg group w-full hover:bg-white" data-link="dashboard">
-                        <a href="/dashboard" class="sidebar-link w-[95%] flex items-center gap-3 text-white group-hover  font-poppins font-base font-semibold group-hover:text-[#444444] p-2.5 rounded-l-lg">
-                            <img src="{{ asset('img/home.svg') }}" alt="" class="dashboard-icon group-hover:hidden">
-                            <img src="{{ asset('img/home-active.svg') }}" alt="dashboard" class="dashboard-icon-brown hidden group-hover:block">
-                            Dashboard
-                        </a>
-                    </div>
+                    <a href="/dashboard" class="sidebar-item text-white group w-full gap-3 p-2.5" data-link="dashboard">
+                        <img src="{{ asset('img/home.svg') }}" alt="" class="passive group-hover:hidden">
+                        <img src="{{ asset('img/home-active.svg') }}" alt="dashboard" class="active hidden group-hover:block">
+                        <p class = "group-hover:text-[#444444]">Dashboard</p>
+                        <span class = "w-2 h-full bg-[#7CCF51] absolute hidden right-3"></span>
+                        
+                    </a>
 
-                    <div class="sidebar-item flex p-0 m-0 rounded-l-lg group w-full hover:bg-white" data-link="plant">
-                        <a href="/plant" class="sidebar-link w-[95%] flex items-center gap-3 text-white group-hover font-poppins font-base font-semibold group-hover:bg-white group-hover:text-[#444444] p-2.5 rounded-l-lg">
-                        <img src="{{ asset('img/mobile-plant.svg') }}" alt="" class="plant-icon group-hover:hidden w-6 h-6">
-                        <img src="{{ asset('img/plant-active.svg') }}" alt="plant" class="plant-icon-brown hidden group-hover:block">
-                        Plant
-                        </a>
-                    </div>
+                    <a href="/plant" class="sidebar-item text-white group w-full gap-3 p-2.5" data-link="plant">
+                        <img src="{{ asset('img/mobile-plant.svg') }}" alt="" class="passive group-hover:hidden w-6 h-6">
+                        <img src="{{ asset('img/plant-active.svg') }}" alt="plant" class="active hidden group-hover:block">
+                        <p class = "group-hover:text-[#444444]">Plant</p>
+                        <span class = "w-2 h-full bg-[#7CCF51] absolute hidden right-3"></span>
+                    </a>
+                   
+                    <a href="/profile" data-link="profile" class="sidebar-item text-white group w-full gap-3 p-2.5">
+                        <img src="{{ asset('img/profile.svg') }}" alt="" class="passive group-hover:hidden">
+                        <img src="{{ asset('img/profile-active.svg') }}" alt="profile" class="active hidden group-hover:block">
+                        <p class = "group-hover:text-[#444444]">Profile</p>
+                        <span class = "w-2 h-full bg-[#7CCF51] absolute hidden right-3"></span>
+                    </a>
 
-                    <div class="sidebar-item flex p-0 m-0 rounded-l-lg group w-full hover:bg-white" data-link="profile">
-                        <a href="/profile" data-link="profile" class="sidebar-link w-[95%] flex items-center gap-3 text-white font-poppins font-base font-semibold hover:bg-white group-hover:text-[#444444] p-2.5 rounded-l-lg group-hover">
-                        <img src="{{ asset('img/profile.svg') }}" alt="" class="profile-icon group-hover:hidden">
-                        <img src="{{ asset('img/profile-active.svg') }}" alt="profile" class="profile-icon-brown hidden group-hover:block">
-                        Profile</a>
-                    </div>
-                    <div class="sidebar-item flex p-0 m-0 rounded-l-lg group w-full hover:bg-white" data-link="message">
-                        <a href="/message" data-link="message" class="sidebar-link w-[95%] flex items-center gap-3 text-white font-poppins font-base font-semibold hover:bg-white group-hover:text-[#444444] p-2.5 rounded-l-lg group-hover">
-                            <img src="{{ asset('img/message.svg') }}" alt="Messages" class="message-icon group-hover:hidden">
-                            <img src="{{ asset('img/message-active.svg') }}" alt="Messages" class="message-icon-brown hidden group-hover:block">
-                            Messages
-                        </a>
-                    </div>
-
-                    <div class="sidebar-item flex p-0 m-0 rounded-l-lg group w-full hover:bg-white" data-link="settings">
-                        <a href="/settings" data-link="settings" class="w-[95%] sidebar-link flex group-hover items-center gap-3 text-white font-poppins font-base font-semibold hover:bg-white group-hover:text-[#444444] p-2.5 rounded-l-lg">
-                        <img src="{{ asset('img/settings.svg') }}" alt="" class="settings-icon group-hover:hidden">
-                        <img src="{{ asset('img/settings-active.svg') }}" alt="settings" class="settings-icon-brown hidden group-hover:block">
-
-                        Settings</a>
-                    </div>
+                    <a href="/message" data-link="message" class="sidebar-item text-white group w-full gap-3 p-2.5">
+                        <img src="{{ asset('img/message.svg') }}" alt="Messages" class="passive group-hover:hidden">
+                        <img src="{{ asset('img/message-active.svg') }}" alt="Messages" class="active hidden group-hover:block">
+                        <p class = "group-hover:text-[#444444]">Plant</p>
+                        <span class = "w-2 h-full bg-[#7CCF51] absolute hidden right-3"></span>
+                    </a>
+                 
+                    <a href="/settings" data-link="settings" class="sidebar-item text-white group w-full gap-3 p-2.5">
+                        <img src="{{ asset('img/settings.svg') }}" alt="" class="passive group-hover:hidden">
+                        <img src="{{ asset('img/settings-active.svg') }}" alt="settings" class="active hidden group-hover:block">
+                        <p class = "group-hover:text-[#444444]">Settings</p>
+                        <span class = "w-2 h-full bg-[#7CCF51] absolute hidden right-3"></span>
+                    </a>
+                 
                 </div>
 
                 <div class="w-full h-fit flex flex-col">
                     <hr class="border-t-[2px] border-white w-full mt-4 mb-2">
-                    <form method="POST" action="{{ route('logout') }}" class="sidebar-item flex p-0 m-0 rounded-l-lg group w-full hover:bg-white" data-link="welcome">
+                    <form method="POST" action="{{ route('logout') }}" class="sidebar-item flex rounded-l-lg hover:bg-white p-0 m-0 group w-full" data-link="welcome">
                         @csrf
                         @method('POST')
                         <button type="submit" class="sidebar-link w-[95%] flex items-center gap-3 text-white group-hover font-poppins font-base font-semibold group-hover:text-[#444444] p-2.5 rounded-l-lg">

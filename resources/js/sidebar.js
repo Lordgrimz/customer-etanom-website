@@ -1,23 +1,25 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const links = document.querySelectorAll('.sidebar-link');
-    const items = document.querySelectorAll('.sidebar-item');
-
-    // Define a CSS filter to simulate the #444444 color for SVG images
-    const svgFilterActive = 'filter: grayscale(100%) brightness(0) invert(1) sepia(100%) saturate(0%) hue-rotate(180deg) brightness(29%) contrast(89%);';
-    const svgFilterInactive = 'filter: none;'; // No filter for white color
+    const links = document.querySelectorAll('.sidebar-item');
 
     // Check the current URL and set the active class accordingly, adjust SVG color
     const currentUrl = window.location.pathname;
     links.forEach(link => {
         if (link.getAttribute('href') === currentUrl) {
+            console.log(currentUrl);
             link.classList.remove('text-white');
-            link.classList.add('bg-white', 'text-[#444444]', 'border-r-8', 'border-[#7CCF51]');
-            link.parentNode.classList.add('bg-white', 'text-[#444444]');
-            link.querySelector('img').style = svgFilterActive; // Change SVG color to #444444
-        } else {
-            link.classList.add('text-white'); // Ensure non-active links are white
-            link.querySelector('img').style = svgFilterInactive; // Reset SVG color to white
-    }
+            link.classList.add('bg-white', 'text-[#444444]');
+
+            const activeIcon = link.querySelector('.active');
+            const passiveIcon = link.querySelector('.passive');
+            const greenLine = link.querySelector('span');
+            const sidebarText = link.querySelector('p');
+
+            if (activeIcon && passiveIcon && greenLine) {
+                greenLine.classList.remove ('hidden')
+                activeIcon.classList.remove('hidden');
+                passiveIcon.classList.add('hidden');
+            }
+        }
     });
 });
 
@@ -60,8 +62,12 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-    const buttons = document.querySelectorAll('.sidebar-link, button, .btn-plant-purchase, .choose-planter-card');
-    
+    const buttons = document.querySelectorAll('button, .btn-plant-purchase, .choose-planter-card');
+    // const sideMenus = document.querySelectorAll('.sidebar-item')
+
+    // sideMenus.forEach(sideMenu => {
+    //     sideMenu.classList.add('hover:animate-click');
+    // });
     // Apply click event listener to each button
     buttons.forEach(button => {
         button.addEventListener('click', () => {
