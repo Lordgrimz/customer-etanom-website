@@ -10,9 +10,11 @@ class PlantController extends Controller
 {
     public function plant (){
         
-        $trees = Trees::all();
+        $trees = Trees::all(); 
+        $fruitBearingTrees = Trees::where('tree_species', 'Fruit-bearing')->get();
+        $hardwoodTrees = Trees::where('tree_species', 'Hardwood')->get();
 
-        return view('customers.plant.index', compact('trees'));
+        return view('customers.plant.index', compact('trees', 'fruitBearingTrees', 'hardwoodTrees'));
     }
 
     public function buyPlant($treeId)

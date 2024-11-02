@@ -14,11 +14,11 @@ class TreesSeeder extends Seeder
      */
     public function run(): void
     {
-        $apple = Trees::create(['tree_name' => 'Apple', 'price' => 100, 'quantity' => 10, 'tree_species' => 'Fruit']);
-        $mango = Trees::create(['tree_name' => 'Mango', 'price' => 120, 'quantity' => 15, 'tree_species' => 'Fruit']);
-        $guava = Trees::create(['tree_name' => 'Guava', 'price' => 80, 'quantity' => 25, 'tree_species' => 'Fruit']);
-        $jackfruit = Trees::create(['tree_name' => 'Jackfruit', 'price' => 90, 'quantity' => 12, 'tree_species' => 'Fruit']);
-        $durian = Trees::create(['tree_name' => 'Durian', 'price' => 200, 'quantity' => 8, 'tree_species' => 'Fruit']);
+        $apple = Trees::create(['tree_name' => 'Apple', 'price' => 100, 'quantity' => 10, 'tree_species' => 'Fruit-bearing']);
+        $mango = Trees::create(['tree_name' => 'Mango', 'price' => 120, 'quantity' => 15, 'tree_species' => 'Fruit-bearing']);
+        $guava = Trees::create(['tree_name' => 'Guava', 'price' => 80, 'quantity' => 25, 'tree_species' => 'Fruit-bearing']);
+        $jackfruit = Trees::create(['tree_name' => 'Jackfruit', 'price' => 90, 'quantity' => 12, 'tree_species' => 'Fruit-bearing']);
+        $durian = Trees::create(['tree_name' => 'Durian', 'price' => 200, 'quantity' => 8, 'tree_species' => 'Fruit-bearing']);
 
         // Hardwood trees
         $narra = Trees::create(['tree_name' => 'Narra', 'price' => 300, 'quantity' => 5, 'tree_species' => 'Hardwood']);

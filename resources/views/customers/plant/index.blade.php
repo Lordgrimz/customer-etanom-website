@@ -88,24 +88,33 @@
                             alt=""></button>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 mt-4 sm:mt-9 w-full">
-                    @for ($i = 0; $i < 3; $i++)
+                    @forelse($hardwoodTrees as $hardwoodTree)
                     <div class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-custom-shadow font-poppins bg-white">
                         <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-b-3xl rounded-t-md w-full" alt="">
                         <div class="card-content flex flex-col h-full w-full py-2 px-5">
-                            <h1 class="text-sm sm:text-lg font-bold sm:font-semibold">Banana Tree </h1>
-                            <h1 class="text-[10px] sm:text-sm font-normal text-[#434343]/75">Fruit-Bearing</h1>
+                            <h1 class="text-sm sm:text-lg font-bold sm:font-semibold">{{$hardwoodTree->tree_name}} </h1>
+                            <h1 class="text-[10px] sm:text-sm font-normal text-[#434343]/75">{{$hardwoodTree->tree_species}}</h1>
 
                             <div class="flex mt-3 items-center">
               
                                 <img src="{{ asset('img/Peso-Icon.svg') }}" class="max-sm:w-3 max-sm:h-3 group-hover:animate-bounce mr-1 sm:mr-2" alt="">
-                                <h1 class="price text-[10px] sm:text-sm font-medium text-[#EF6713]">100.00</h1>
+                                <h1 class="price text-[10px] sm:text-sm font-medium text-[#EF6713]">{{$hardwoodTree->price}}</h1>
                             </div> 
-                            <button class = "text-xs btn-open-plant bg-[#7CCF51] rounded-2xl w-[70%] mt-[2px] py-[4px]">
+                            <button class = "text-xs btn-open-plant bg-[#7CCF51] rounded-2xl w-[70%] mt-[2px] py-[4px] hover:animate-pulse"
+                            data-tree-id = "{{ $hardwoodTree->id }}"
+                            data-tree-name="{{ $hardwoodTree->tree_name }}"
+                            data-tree-species="{{ $hardwoodTree->tree_species }}"
+                            data-tree-price="{{ $hardwoodTree->price }}"
+                            data-tree-image-url="{{ asset($hardwoodTree->pic_url ?: 'img/Tree-Img.svg') }}">
                                 <h1 class="text-white font-poppins font-semibold text-[10px] sm:text-sm">PLANT NOW</h1>
                             </button>
                         </div>
                     </div>
-                    @endfor
+                    @empty
+                    <div class="flex justify-center items-center w-full h-full">
+                        <h1 class="text-lg font-semibold">No trees found.</h1>
+                    </div>
+                    @endforelse
                     
                     
                 </div>
@@ -122,24 +131,34 @@
                             alt=""></button>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 mt-4 sm:mt-9 w-full">
-                    @for ($i = 0; $i < 4; $i++)
+                @forelse($fruitBearingTrees as $fruitBearingTree)
+
                     <div class="card flex flex-col w-full h-fit pb-1 border-white rounded-b-lg shadow-custom-shadow font-poppins bg-white">
                         <img src="{{ asset('img/Tree-Img.svg') }}" class="rounded-b-3xl rounded-t-md w-full" alt="">
                         <div class="card-content flex flex-col h-full w-full py-2 px-5">
-                            <h1 class="text-sm sm:text-lg font-bold sm:font-semibold">Ticnap Notnac Isnamalac</h1>
-                            <h1 class="text-[10px] sm:text-sm font-normal text-[#434343]/75">Fruit-Bearing</h1>
+                            <h1 class="text-sm sm:text-lg font-bold sm:font-semibold">{{$fruitBearingTree->tree_name}}</h1>
+                            <h1 class="text-[10px] sm:text-sm font-normal text-[#434343]/75">{{$fruitBearingTree->tree_species}}</h1>
 
                             <div class="flex mt-3 items-center">
               
                                 <img src="{{ asset('img/Peso-Icon.svg') }}" class="max-sm:w-3 max-sm:h-3 group-hover:animate-bounce mr-1 sm:mr-2" alt="">
-                                <h1 class="price text-[10px] sm:text-sm font-medium text-[#EF6713]">100.00</h1>
+                                <h1 class="price text-[10px] sm:text-sm font-medium text-[#EF6713]">{{$fruitBearingTree->price}}</h1>
                             </div> 
-                            <button class = "text-xs btn-open-plant bg-[#7CCF51] rounded-2xl w-[70%] mt-[2px] py-[4px]">
+                            <button class = "text-xs btn-open-plant bg-[#7CCF51] rounded-2xl w-[70%] mt-[2px] py-[4px] hover:animate-pulse"
+                            data-tree-id = "{{ $fruitBearingTree->id }}"
+                            data-tree-name="{{ $fruitBearingTree->tree_name }}"
+                            data-tree-species="{{ $fruitBearingTree->tree_species }}"
+                            data-tree-price="{{ $fruitBearingTree->price }}"
+                            data-tree-image-url="{{ asset($fruitBearingTree->pic_url ?: 'img/Tree-Img.svg') }}">
                                 <h1 class="text-white font-poppins font-semibold text-[10px] sm:text-sm">PLANT NOW</h1>
                             </button>
                         </div>
                     </div>
-                    @endfor
+                    @empty
+                    <div class="flex justify-center items-center w-full h-full">
+                        <h1 class="text-lg font-semibold">No trees found.</h1>
+                    </div>
+                    @endforelse
                     
                     
                 </div>
