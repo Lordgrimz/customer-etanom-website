@@ -1,7 +1,7 @@
 @section('title', 'Settings')
 @extends('layouts.customer-sidebar')
 
-@section('scripts')
+@section('scripts-css')
 @vite(['resources/js/settings.js'])
 @endsection
 @section('content')

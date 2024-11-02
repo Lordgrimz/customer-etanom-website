@@ -11,7 +11,9 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/login-signup.js'])
@@ -29,9 +31,9 @@
             <div class="first-grid relative overflow-hidden">
                 <div class="flex-col items-center signupText px-16 gap-4 mt-4 hidden sm:flex">
                     <img src="{{ asset('img/ETANOM.png') }}" alt="" class="h-10 mt-8">
-                    <h1 class="font-montserrat custom:text-6xl md:text-5xl text-3xl text-white text-center font-black">Connect to a local, and plant a tree</h1>
+                    <h1 class="font-montserrat text-5xl text-white text-center font-black">Connect to a local, <br> and plant a tree</h1>
                     <h1 class="font-montserrat md:text-lg text-sm  font-semibold text-center text-[#716600]">Direct and hassle-free way to plant a tree with a local planter.</h1>
-                    <img src="{{ asset('img/trypic.png') }}" alt="" class="{{ Request::is('signup') ? 'hidden xl:block w-auto h-full object-contain absolute -bottom-[154px]' : 'hidden xl:block w-auto h-full object-contain absolute -bottom-64' }}">
+                    <img src="{{ asset('img/trypic.png') }}" alt="" class="{{ Request::is('signup') ? 'hidden xl:block w-auto h-full object-contain absolute -bottom-40' : 'hidden xl:block w-auto h-full object-contain absolute -bottom-64' }}">
                 </div>
             </div>
             @yield('second-grid')
