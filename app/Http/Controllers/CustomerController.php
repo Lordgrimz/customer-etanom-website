@@ -53,7 +53,7 @@ class CustomerController extends Controller
         auth()->login($customer);
 
         // Redirect the customer to the dashboard with a success message
-        return redirect()->route('customers.dashboard.index')->with('logged-in', 'Welcome to Etanom! '. $name);
+        return redirect()->route('customer.dashboard')->with('logged-in', 'Welcome to Etanom! '. $name);
     }
 
     

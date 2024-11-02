@@ -39,9 +39,9 @@
                         <form action="{{route('customer.signup')}}" method="POST" enctype="multipart/form-data" class="flex flex-col items-center w-full gap-1">
                             @csrf
                             @method('POST')
-                            <div class="w-[100%] mb-4">
+                            <div class="w-full mb-4">
                                 <label class="hidden sm:block font-poppins text-xs ml-2" for="phone-number">Phone Number</label>
-                                <div class = "flag-number flex w-full h-full max-sm:border sm:bg-white border-[#828282] rounded-lg items-center focus-within:border-blue-500">
+                                <div class = "flag-number flex w-full h-full max-sm:border sm:bg-white border-[#828282] rounded-lg items-center ">
                                     <div class="flex h-full w-fit  pl-12 pr-1" style="background-image: url('/img/fil-flag.svg'); background-repeat: no-repeat; background-position: 15px center; background-size: auto 13px;">
                                         <div class = "cursor-pointer flex font-poppins text-sm font-normal w-full h-full items-center justify-around">
                                             <h1 class="sm:text-base">(+63)</h1>
@@ -50,46 +50,48 @@
                                             </svg>
                                         </div>
                                     </div>
-                                <input id="phone-number" name="phone_number" type="text" placeholder="Phone Number" class=" w-full sm:border-l sm:rounded-l-none sm:rounded-lg max-sm:border-l max-sm:border-[#828282] max-sm:text-sm max-sm:placeholder:text-sm focus:outline-none focus:ring-0 pl-4 font-poppins font-normal border-0 rounded-r-lg" required>
+                                <input id="phone-number" name="phone_number" type="text" placeholder="Phone Number" maxlength="10" pattern="9\d{9}" title="Example: 9123456789." class=" w-full sm:border-l sm:rounded-l-none sm:rounded-lg max-sm:border-l max-sm:border-[#828282] max-sm:text-sm max-sm:placeholder:text-sm focus:ring-1 focus:ring-tab focus:border-tab pl-4 font-poppins font-normal border-0 rounded-r-lg" required>
                                 </div>
                                 @error('phone_number')
                                     <div class="alert alert-danger text-sm font-normal font-poppins text-red-500">{{ $message }}</div>
                                 @enderror
                                 
                             </div>
-
-                            <div class="w-[100%] mb-4">
+                            <div class = "w-full mb-4 flex justify-between items-center gap-4">
+                            <div class="w-full">
                                 <label class="font-poppins hidden sm:block text-xs ml-2" for="first-name">First Name</label>
-                                <input id="first-name" name="first_name" type="text" placeholder="First Name" class="w-full rounded-lg max-sm:border max-sm:border-[#828282] max-sm:text-sm max-sm:placeholder:text-sm focus:outline-none focus:ring-0 pl-4 font-poppins font-normal border-0" required>
+                                <input id="first-name" name="first_name" type="text" placeholder="First Name" class="w-full rounded-lg max-sm:border max-sm:border-[#828282] max-sm:text-sm max-sm:placeholder:text-sm focus:outline-none focus:ring-1 focus:ring-tab pl-4 font-poppins font-normal border-0" required>
                             </div>
 
-                            <div class="w-[100%] mb-4">
+                            <div class="w-full">
                                 <label class="font-poppins hidden sm:block text-xs ml-2" for="last-name">Last Name</label>
-                                <input id="last-name" name="last_name" type="text" placeholder="Last Name" class="w-full rounded-lg max-sm:border max-sm:border-[#828282] max-sm:text-sm max-sm:placeholder:text-sm focus:outline-none focus:ring-0 pl-4 font-poppins font-normal border-0" required>
+                                <input id="last-name" name="last_name" type="text" placeholder="Last Name" class="w-full rounded-lg max-sm:border max-sm:border-[#828282] max-sm:text-sm max-sm:placeholder:text-sm focus:outline-none focus:ring-1 focus:ring-tab pl-4 font-poppins font-normal border-0" required>
                             </div>
+                            </div>
+                            
 
-                            <div class="w-[100%] mb-4">
+                            <div class="w-full mb-4">
                                 <label class="font-poppins hidden sm:block text-xs ml-2" for="email">Email</label>
-                                <input id="email" name="email" type="text" placeholder="Email Address" class="w-full rounded-lg max-sm:border max-sm:border-[#828282] max-sm:text-sm max-sm:placeholder:text-sm focus:outline-none focus:ring-0 pl-4 font-poppins font-normal border-0" required>
+                                <input id="email" name="email" type="email" placeholder="Email Address" title="Please enter a valid email address." class="w-full rounded-lg max-sm:border max-sm:border-[#828282] max-sm:text-sm max-sm:placeholder:text-sm focus:outline-none focus:ring-1 focus:ring-tab pl-4 font-poppins font-normal border-0" required>
                                 @error('email')
                                     <div class="alert alert-danger text-sm font-normal font-poppins text-red-500">{{ $message }}</div>
                                 @enderror
                             </div>
 
-                            <div class="w-[100%] mb-4">
+                            <div class="w-full mb-4">
                                 <label class="font-poppins hidden sm:block text-xs ml-2" for="password">Password</label>
                                 <div class="flex items-center bg-white rounded-lg relative">
-                                    <input id="password" name="password" type="password" placeholder="Password" class="w-full border border-[#828282] sm:border-none max-sm:text-[15px] max-sm:placeholder:text-[15px] py-1.5 rounded-lg pl-4 bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-500" required>
+                                    <input id="password" name="password" type="password" placeholder="Password" class="w-full border border-[#828282] sm:border-none max-sm:text-[15px] max-sm:placeholder:text-[15px] py-1.5 rounded-lg pl-4 bg-transparent focus:outline-none focus:ring-1 focus:ring-tab focus:border-black/50 placeholder-gray-500" required>
                                     <button type="button" onclick="togglePasswordVisibility('password', 'password-eyeIcon')" class="text-gray-500 focus:outline-none absolute right-0 pr-3">
                                         <img id="password-eyeIcon" src="{{ asset('img/eye-open.svg') }}" alt="" class = "h-5">
                                     </button>
                                 </div>
                             </div>
 
-                            <div class="w-[100%] mb-4 sm:mb-8">
+                            <div class="w-full mb-4 sm:mb-8">
                                 <label class="font-poppins hidden sm:block text-xs ml-2" for="confirm-password">Confirm Password</label>
                                 <div class="flex items-center bg-white rounded-lg relative">
-                                    <input id="confirm-password" name="password_confirmation" type="password" placeholder="Confirm Password" class="w-full border-[#828282] sm:border-none max-sm:text-[15px] max-sm:placeholder:text-[15px] py-1.5 rounded-lg pl-4 bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-500" required>
+                                    <input id="confirm-password" name="password_confirmation" type="password" placeholder="Confirm Password" class="w-full border-[#828282] sm:border-none max-sm:text-[15px] max-sm:placeholder:text-[15px] py-1.5 rounded-lg pl-4 bg-transparent focus:outline-none focus:ring-1 focus:ring-tab focus:border-black/50 placeholder-gray-500" required>
                                     <button type="button" onclick="togglePasswordVisibility('confirm-password', 'confirm-eyeIcon')" class="text-gray-500 focus:outline-none pr-3 absolute right-0">
                                         <img id="confirm-eyeIcon" src="{{ asset('img/eye-open.svg') }}" alt="" class = "h-5">
                                     </button>
@@ -99,7 +101,7 @@
                                 @enderror
                             </div>
 
-                            <div class="upload-image w-full sm:w-[85%] mb-4">
+                            <!-- <div class="upload-image w-full sm:w-[85%] mb-4">
                                 <label for="file-upload" class="block text-sm font-normal font-poppins leading-6 text-gray-900 ml-2">Valid ID</label>
                                 <div class="flex justify-center rounded-lg border-2 border-gray-500 border-dashed bg-white/45 px-6 py-10">
                                     <div class="text-center">
@@ -116,7 +118,7 @@
                                     </div>
                                 </div>
                                 <label for="cover-photo" class="block text-sm font-normal font-poppins leading-6 text-gray-500 ml-2">* Required</label>
-                            </div>
+                            </div> -->
 
                             <button type="submit" class="max-sm:text-sm sm:mt-4 btn-continue w-[100%] p-2 rounded-lg bg-textGreen text-white font-poppins font-semibold text-center hover:bg-hoverGreen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#35722f]">Sign up</button>
                         </form>
@@ -153,3 +155,18 @@
         </div>          
 @endsection
 
+
+
+<script>
+    function togglePasswordVisibility(passwordId, eyeIconId) {
+    var passwordInput = document.getElementById(passwordId);
+    var eyeIcon = document.getElementById(eyeIconId);
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        eyeIcon.src = "{{ asset('img/eye-off.svg') }}"; // Assuming you have an eye-off icon
+    } else {
+        passwordInput.type = 'password';
+        eyeIcon.src = "{{ asset('img/eye-open.svg') }}";
+    }
+}
+</script>

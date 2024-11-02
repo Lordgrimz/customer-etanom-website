@@ -33,7 +33,7 @@
                     <img src="{{ asset('img/ETANOM.png') }}" alt="" class="h-10 mt-8">
                     <h1 class="font-montserrat text-5xl text-white text-center font-black">Connect to a local, <br> and plant a tree</h1>
                     <h1 class="font-montserrat md:text-lg text-sm  font-semibold text-center text-[#716600]">Direct and hassle-free way to plant a tree with a local planter.</h1>
-                    <img src="{{ asset('img/trypic.png') }}" alt="" class="{{ Request::is('signup') ? 'hidden xl:block w-auto h-full object-contain absolute -bottom-40' : 'hidden xl:block w-auto h-full object-contain absolute -bottom-64' }}">
+                    <img src="{{ asset('img/trypic.png') }}" alt="" class="{{ Request::is('signup') ? 'hidden xl:block w-auto h-full object-contain absolute -bottom-64' : 'hidden xl:block w-auto h-full object-contain absolute -bottom-64' }}">
                 </div>
             </div>
             @yield('second-grid')
