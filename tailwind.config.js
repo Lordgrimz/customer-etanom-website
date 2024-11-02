@@ -16,7 +16,7 @@ export default {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
                 montserrat: ["Montserrat", "sans-serif"],
-                poppins: ["poppins", "sans-serif"],
+                poppins: ["Poppins", "sans-serif"],
             },
             screens: {
                 'custom': '1400px',
@@ -33,8 +33,12 @@ export default {
             },
             keyframes: {
                 fadeOut: {
-                  '0%': { opacity: 1 },
-                  '100%': { opacity: 0 },
+                    '0%': { opacity: 1 },
+                    '100%': { opacity: 0 },
+                },
+                fadeIn: {
+                    '0%': { opacity: 0 },
+                    '100%': { opacity: 1 },
                 },
                 slideDown: {
                     '0%': { height: '0', opacity: '0' },
@@ -51,6 +55,7 @@ export default {
               },
             animation: {
                 fadeOut: 'fadeOut 1s forwards 4s', // 1s duration, forwards fill mode, 4s delay
+                fadeIn: 'fadeIn 0.5s ease-in-out',
                 slideDown: 'slideDown 0.4s ease-out forwards',
                 slideUp: 'slideUp 0.4s ease-out forwards',
                 click: 'click 0.2s ease-in-out',

@@ -1,7 +1,7 @@
 @extends('layouts.customer-sidebar')
 @section('title', 'Dashboard')
-@section('scripts')
-@vite(['resources/js/dashboard.js'])
+@section('scripts-css')
+@vite(['resources/js/dashboard.js', 'resources/css/dashboard.css'])
 @endsection
 
 @section('content')
@@ -18,19 +18,19 @@
 <div class="dashboard-content w-full flex-1 2xl:px-[16px] bg-white pb-12">
     <div class="tab-section bg-gray rounded-lg h-full min-h-screen w-full flex flex-col bg-white">
         <div id="tab-div" class="relative mx-3 sm:mt-8">
-            <button id="scroll-left" class="absolute left-0 top-[55%] transform -translate-y-1/2 z-10 bg-white p-1 sm:p-2 max-sm:h-6 max-sm:w-6 sm:h-12 sm:w-12 rounded-full shadow-md hidden">
+            <div id="scroll-left" class="scroll-responsive left-0 top-[58%] hidden p-1 z-10">
                 <svg class="h-full w-full" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect class="h-full w-full" rx="20" fill="#D9D9D9" fill-opacity="0.5" />
                     <path d="M22 15L17 20L22 25" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
-            </button>
+            </div>
 
 
             <div id="tabs-container" class="tabs flex flex-nowrap gap-3 sm:gap-4 overflow-x-auto scrollbar-hidden relative sm:mx-5 sm:mt-4 max-sm:pt-3">
 
 
                 <button
-                    class="dashboard-tab group shadow-custom-shadow hover:text-white min-w-[110px] sm:min-w-[228px] xl:w-full hover:bg-tab planted font-xs font-poppins font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-lg"
+                    class="dashboard-tab group text-tab min-w-28 sm:min-w-56 xl:w-full pt-2 pb-1"
                     data-tab-target="#trees-planted">
                     <img src="{{ asset('img/Seed-Img.svg') }}" class="max-sm:h-6 group-hover:animate-bounce" alt="">
                     <div class="">
@@ -39,7 +39,7 @@
                     </div>
                 </button>
                 <button
-                    class="dashboard-tab group shadow-custom-shadow hover:text-white min-w-[110px] sm:min-w-[228px] xl:w-full hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-lg"
+                    class="dashboard-tab group text-tab min-w-28 sm:min-w-56 xl:w-full pt-2 pb-1"
                     data-tab-target="#trees-planting">
                     <img src="{{ asset('img/Planting-Img.svg') }}" class="max-sm:h-6 group-hover:animate-bounce" alt="">
                     <div class="">
@@ -48,7 +48,7 @@
                     </div>
                 </button>
                 <button
-                    class="dashboard-tab group shadow-custom-shadow hover:text-white min-w-[110px] sm:min-w-[228px] xl:w-full hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-lg"
+                    class="dashboard-tab group text-tab min-w-28 sm:min-w-56 xl:w-full pt-2 pb-1"
                     data-tab-target="#trees-growing">
                     <img src="{{ asset('img/Plant-Img.svg') }}" class="max-sm:h-6 group-hover:animate-bounce" alt="">
                     <div class="">
@@ -57,7 +57,7 @@
                     </div>
                 </button>
                 <button
-                    class="dashboard-tab group shadow-custom-shadow hover:text-white min-w-[110px] sm:min-w-[228px] xl:w-full hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-lg"
+                    class="dashboard-tab group text-tab min-w-28 sm:min-w-56 xl:w-full pt-2 pb-1"
                     data-tab-target="#tree-growers">
                     <img src="{{ asset('img/Planter-Img.png') }}" class="max-sm:h-6 group-hover:animate-bounce" alt="">
                     <div class="">
@@ -66,7 +66,7 @@
                     </div>
                 </button>
                 <button
-                    class="dashboard-tab group shadow-custom-shadow hover:text-white min-w-[110px] sm:min-w-[228px] xl:w-full hover:bg-tab planted font-xs font-poppins text-tab font-bold flex items-center border border-[#76B583] pt-2 pb-1 rounded-lg"
+                    class="dashboard-tab group text-tab min-w-28 sm:min-w-56 xl:w-full pt-2 pb-1"
                     data-tab-target="#your-orders">
                     <img src="{{ asset('img/Order-Img.svg') }}" class="max-sm:h-6 group-hover:animate-bounce" alt="">
                     <div class="">
@@ -75,12 +75,12 @@
                     </div>
                 </button>
             </div>
-            <button id="scroll-right" class="absolute right-0 top-[55%] transform -translate-y-1/2 z-10 bg-white p-1 sm:p-2 max-sm:h-6 max-sm:w-6 sm:h-12 sm:w-12 rounded-full shadow-md hidden">
+            <div id="scroll-right" class="scroll-responsive right-0 top-[55%] hidden p-1 z-10">
                 <svg class="w-full h-full" width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect width="40" height="40" rx="20" transform="matrix(-1 0 0 1 40 0)" fill="#D9D9D9" fill-opacity="0.5" />
                     <path d="M18 15L23 20L18 25" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
-            </button>
+            </div>
         </div>
 
         <div class="mt-3 sm:mt-9 max-sm:bg-[#F7F8FA] max-sm:pb-12">
