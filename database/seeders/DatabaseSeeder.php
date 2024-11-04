@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
         DB::transaction(function () {
             // Call the TreesSeeder first to ensure trees are seeded before planters
             $this->call(TreesSeeder::class);
-
+            $this->call(CustomerSeeder::class);
             // Call the PlanterSeeder after TreesSeeder
             $this->call(PlanterSeeder::class);
         });
