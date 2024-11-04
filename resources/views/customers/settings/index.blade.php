@@ -95,7 +95,7 @@
                         <div class = "mobile-birthday flex text-[#282828] text-sm font-poppins items-center justify-between sm:hidden hover:bg-black/20 px-7 py-2 cursor-pointer">
                             <h1 class = "text-[13px] font-normal">Birthdate</h1>
                             <div class = "flex items-center gap-4">
-                                <h1 class = "text-[13px] font-normal text-black/70">01/29/2002</h1>
+                                <h1 class = "text-[13px] font-normal text-black/70">{{$customer->birthdate}}</h1>
                                 <div class = "btn-open-birthday">
                                     <img src="{{ asset('img/calendar.svg') }}" alt="">
                                 </div>
@@ -104,12 +104,12 @@
                         <div class="max-sm:hidden flex gap-4 w-full">
                             <div class="first-name w-[50%] b">
                                 <h1 class="font-normal text-sm text-[#8D8D8D]">First Name</h1>
-                                <input type="text" name = "first_name" placeholder="{{$customer->first_name}}" value="{{$customer->first_name}}"
+                                <input type="text" name = "first_name" placeholder="{{$customer->first_name}}" value="{{$customer->first_name}}" readonly
                                     class="w-[100%] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-500">
                             </div>
                             <div class="last-name w-[50%]">
                                 <h1 class="font-normal text-sm text-[#8D8D8D]">Last Name</h1>
-                                <input type="text" name = "last_name" placeholder="{{$customer->last_name}}" value="{{$customer->last_name}}"
+                                <input type="text" name = "last_name" placeholder="{{$customer->last_name}}" value="{{$customer->last_name}}" readonly
                                     class="w-[100%] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-500">
                             </div>
                         </div>
@@ -117,35 +117,39 @@
                         <div class="max-sm:hidden birthdate w-full">
                             <h1 class="font-normal text-sm text-[#8D8D8D]">Birthdate</h1>
                             <div class="flex border border-[#A4A4A4] rounded-lg w-[49%]">
-                                <input id="plant-search" type="text"
+                                <input id="plant-search" type="date" name="birthdate"
                                     class="w-[100%] border-none rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-none placeholder-gray-900"
-                                    placeholder="October 26, 1996">
-                                <button class="filter"><img src="{{ asset('img/filter.svg') }}" class="float-end mr-4"
-                                        alt=""></button>
+                                    placeholder=""
+                                    value="{{ old('birthdate', $customer->birthdate ?? '') }}">
                             </div>
                         </div>
+
                         <div class="flex gap-4 max-sm:py-2">
                             <div class="gender max-sm:px-7">
                                 <h1 class="font-normal text-[13px] sm:text-sm sm:text-[#8D8D8D] mb-2">Gender</h1>
                                 <div class="flex flex-wrap items-center gap-x-16">
                                     <label class="flex items-center text-[13px] sm:text-lg sm:text-[#222222]">
-                                        <input type="radio" name="gender" value="male"
-                                            class="mr-2 focus:ring-0 focus:outline-none text-textGreen">
+                                        <input type="radio" name="gender" value="Male"
+                                            class="mr-2 focus:ring-0 focus:outline-none text-textGreen"
+                                            {{ old('gender', $customer->gender ?? '') === 'Male' ? 'checked' : '' }}>
                                         Male
                                     </label>
                                     <label class="flex items-center text-[13px] sm:text-lg sm:text-[#222222]">
-                                        <input type="radio" name="gender" value="female"
-                                            class="mr-2 focus:ring-0 focus:outline-none text-textGreen">
+                                        <input type="radio" name="gender" value="Female"
+                                            class="mr-2 focus:ring-0 focus:outline-none text-textGreen"
+                                            {{ old('gender', $customer->gender ?? '') === 'Female' ? 'checked' : '' }}>
                                         Female
                                     </label>
                                     <label class="flex items-center text-[13px] sm:text-lg sm:text-[#222222]">
-                                        <input type="radio" name="gender" value="nonbinary"
-                                            class="mr-2 focus:ring-0 focus:outline-none text-textGreen">
+                                        <input type="radio" name="gender" value="Nonbinary"
+                                            class="mr-2 focus:ring-0 focus:outline-none text-textGreen"
+                                            {{ old('gender', $customer->gender ?? '') === 'Nonbinary' ? 'checked' : '' }}>
                                         Nonbinary
                                     </label>
                                 </div>
                             </div>
                         </div>
+
                     </div>
                 
                 <div class="address font-poppins mt-10 sm:mt-12 w-full text-[#282828]">

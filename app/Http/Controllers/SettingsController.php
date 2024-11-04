@@ -35,17 +35,19 @@ class SettingsController extends Controller
             'country' => 'nullable|string|max:255',
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
+            'birthdate' => 'nullable|date|before:today', // Ensure birthdate is a valid date and before today
+            'gender' => 'nullable|in:Male,Female,Nonbinary', // Ensure gender is one of the specified values
         ]);
-        
+        // dd($request->all());
         /** @var Customer $customer */
 
         //Updaate the customer's first and last name
         $customer->first_name = $request->input('first_name');
         $customer->last_name = $request->input('last_name');
-        
+        $customer->gender = $request->input('gender'); // Update gender
+        $customer->birthdate = $request->input('birthdate'); // Update gender
         //Combine the address fields to form a single address string
         $customer->address = trim("{$request->street}, {$request->zip_code}, {$request->city}, {$request->country}", ', ');
-
         //Save the updated customer data
         $customer->save();
 

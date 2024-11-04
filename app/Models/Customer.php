@@ -18,6 +18,9 @@ class Customer extends Authenticatable
         'phone_number',
         'password',
         'valid_id_path',
+        'gender',
+        'birthdate',
+        
     ];
 
     protected $hidden = [

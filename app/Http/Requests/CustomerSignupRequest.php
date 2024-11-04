@@ -21,6 +21,8 @@ class CustomerSignupRequest extends FormRequest
             'phone_number' => ['required', 'regex:/^9\d{9}$/'],
             'password' => 'required|string|min:8|confirmed',
             'valid_id' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'birthdate' => 'nullable|date|before:today', // Ensure birthdate is a valid date and before today
+            'gender' => 'nullable|in:Male,Female,Nonbinary', // Ensure gender is one of the specified values
         ];
     }
 }

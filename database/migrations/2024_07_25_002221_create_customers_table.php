@@ -20,6 +20,8 @@ return new class extends Migration
             $table->string('phone_number'); // Use snake_case for consistency
             $table->string('password'); // Add a field for storing hashed passwords
             $table->string('valid_id_path')->nullable(); // Add a field for storing path to uploaded valid ID, if needed
+            $table->enum('gender', ['Male', 'Female', 'Nonbinary'])->nullable();
+            $table->date('birthdate')->nullable();
             $table->timestamps(); // Include created_at and updated_at timestamps
         });
         
