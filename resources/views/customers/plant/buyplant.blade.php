@@ -102,7 +102,7 @@
 
             </div>
 
-            <a href = "/dashboard" class = "rounded-xl text-white bg-textGreen hover:bg-textGreen/90 text-lg font-semibold py-2 px-8 my-16 w-fit self-center">Proceed to Planting</a>
+            <a href = "/plant/purchase/{{ $tree->id }}/hooray" class = "rounded-xl text-white bg-textGreen hover:bg-textGreen/90 text-lg font-semibold py-2 px-8 my-16 w-fit self-center">Proceed to Planting</a>
         </div>
     </div>
 

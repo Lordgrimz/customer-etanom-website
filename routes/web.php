@@ -9,11 +9,12 @@ use App\Http\Controllers\MessageController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth','verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('customer.dashboard');
 
     Route::get('/plant', [PlantController::class, 'plant'])->name('customer.plant');
     Route::get('/plant/purchase/{treeId}', [PlantController::class, 'buyPlant'])->name('customer.buyPlant');
+    Route::get('/plant/purchase/{treeId}/hooray', [PlantController::class, 'proceedPlanting'])->name('customer.proceed-planting');
 
     Route::get('/profile', [ProfileController::class, 'profile'])->name('customer.profile');
 
