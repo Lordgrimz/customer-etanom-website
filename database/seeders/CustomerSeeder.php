@@ -19,8 +19,8 @@ class CustomerSeeder extends Seeder
             'first_name' => 'Test',
             'last_name' => 'User',
             'email' => 'admin@example.com', // Specify desired email
-            'phone_number' => '09123456789', // Specify desired email
-            'password' => Hash::make('password123'), // Replace with a secure password
+            'phone_number' => '9061639102', 
+            'password' => Hash::make('password'), // Replace with a secure password
             'email_verified_at' => Carbon::now(),
         ]);
     }
