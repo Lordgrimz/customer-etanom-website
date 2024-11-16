@@ -28,9 +28,19 @@
   
     </head>
    <body class = "bg-white sm:bg-[#C9EFD0]">
-
-        <div class="header z-10 bg-white w-full h-12 fixed flex items-center top-0 drop-shadow-xl max-sm:hidden">
-            <img src="{{ asset('img/ETANOM.png') }}" alt="" class = "w-auto h-8 ml-8">
+        <div id="loading-background" class="h-screen w-screen bg-white absolute z-50 flex items-center justify-center mt-12 animate-fadeOut">
+            <img id="loading-image" src="{{asset('img/etanom.png')}}" alt="Loading..." class = "animate-bounce">
+        </div>
+        <div class="header z-10 bg-white w-full h-12 fixed flex items-center justify-between top-0 drop-shadow-xl max-sm:hidden px-8">
+            <img src="{{ asset('img/ETANOM.png') }}" alt="" class = "w-auto h-8">
+            <a href = "/profile" class = "flex items-center justify-center gap-2">
+                <div class="h-8 w-8 overflow-hidden rounded-full border border-tab">
+                    <img src="{{ $customer->profile_picture_path ? asset('storage/' . $customer->profile_picture_path) : asset('img/personal-profile.svg') }}" 
+                        alt="Profile Picture"
+                        class="h-full w-full object-cover">
+                </div>
+                <!-- <p class = "font-poppins text-sm font-bold text-textGreen">{{$customer->first_name}} {{$customer->last_name}}</p> -->
+            </a>
         </div>
         
         
@@ -163,7 +173,33 @@
                     </div>
                 @endif
             </div>
+
+            @if ($errors->has('profile_picture'))
+           
+                <div class="fixed bottom-8 right-8 z-10 font-poppins w-fit h-fit p-4 bg-white shadow-custom-shadow flex items-center justify-center animate-fadeOut rounded-sm">
+                    <div class="text-black text-sm">
+                        {{ $errors->first('profile_picture') }}
+                    </div>
+                </div>
+            @endif
+
    </body>
 </html>
 
 
+<script>
+    document.body.style.overflow = 'hidden';
+    // Hide the loading background after the page has fully loaded
+    window.addEventListener("load", function() {
+        hideLoadingBackground();
+    });
+
+    function hideLoadingBackground() {
+        const loadingBackground = document.getElementById("loading-background");
+        if (loadingBackground) {
+            loadingBackground.style.display = "none";
+            document.body.style.overflow = '';
+
+        }
+    }
+</script>
