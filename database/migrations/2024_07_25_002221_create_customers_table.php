@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('valid_id_path')->nullable(); // Add a field for storing path to uploaded valid ID, if needed
             $table->enum('gender', ['Male', 'Female', 'Nonbinary'])->nullable();
             $table->date('birthdate')->nullable();
+            $table->string('profile_picture_path')->nullable(); // Add a field for storing path to profile picture
             $table->timestamp('email_verified_at')->nullable();
             $table->rememberToken();
             $table->timestamps(); // Include created_at and updated_at timestamps
