@@ -16,14 +16,15 @@ class ProfileController extends Controller
         // Remove any non-numeric characters
         $number = preg_replace('/\D/', '', $number);
     
-        // Check if the number starts with '0' and replace it with '63'
-        if (substr($number, 0, 1) === '0') {
-            $number = '63' . substr($number, 1);
+        // Add the country code '63' if it starts with '9' (Philippines format assumption)
+        if (substr($number, 0, 1) === '9') {
+            $number = '63' . $number;
         }
     
-        // Format the number as +(63)-906-1639-102
-        return preg_replace('/(\d{2})(\d{3})(\d{4})(\d{3})/', '+($1)-$2-$3-$4', $number);
+        // Format the number as +(63) 906 163 9102
+        return preg_replace('/(\d{2})(\d{3})(\d{3})(\d{4})/', '+($1) $2 $3 $4', $number);
     }
+    
     public function profile (){
         $customer = Auth::user();
         $customer->phone_number = $this->formatPhoneNumber($customer->phone_number);
