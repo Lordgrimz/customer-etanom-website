@@ -2,11 +2,15 @@
 @extends('layouts.customer-sidebar')
 
 @section('scripts-css')
+<script>
+    window.phData = @json($phData);
+</script>
 @vite(['resources/js/settings.js'])
 @endsection
 @section('content')
 
 <div class="min-h-screen w-full bg-[#F7F8FA] max-sm:pb-12 sm:p-8 ">
+    
     <div class="settings w-full h-fit flex shadow-custom-shadow rounded-lg">
         <div class="max-sm:hidden settings-tabs w-[25%] border shadow-custom-shadow text-left pr-4">
             <div class="font-poppins font-medium text-lg text-black mt-8 ml-12 h-full">
@@ -27,6 +31,7 @@
             </div>
         </div>
         <div class="settings-content flex flex-col items-start w-full sm:w-[75%] border sm:py-9 sm:px-20">
+        
             <div id="edit-profile" class="tab-content text-2xl hidden h-fit font-poppins w-full relative max-sm:bg-white">
                 <div class="sm:hidden w-full h-[125px] bg-gradient-to-b from-[#CEE1D1] to-[#8ADD81] z-1 relative">
                     <div class = "absolute top-4 w-full">
@@ -60,12 +65,24 @@
                     <h1 class="font-semibold text-base sm:text-xl max-sm:px-7 sm:mt-10 sm:mb-6">Personal Information</h1>
                     <h1 class="max-sm:hidden font-normal text-sm text-[#8D8D8D] mb-2">Photo</h1>
                     <div class="max-sm:hidden profile-section relative">
-                        <div class="h-[120px] w-[120px] overflow-hidden rounded-full">
-                            <img src="{{ asset('img/personal-profile.svg') }}" alt="Profile Picture"
+                    <!-- <img src="{{ asset('storage/' . $customer->profile_picture_path) }}" alt="Profile Picture"> -->
+
+                        <div class="h-[120px] w-[120px] overflow-hidden rounded-full border-4">
+                            <img src="{{ $customer->profile_picture_path ? asset('storage/' . $customer->profile_picture_path) : asset('img/personal-profile.svg') }}" 
+                                alt="Profile Picture"
                                 class="h-full w-full object-cover">
                         </div>
-                        <button class="absolute top-[90px] right-[0px]"><img src="{{ asset('img/camera.svg') }}" alt=""
-                                class=""></button>
+
+                        
+                        <form action="{{ route('customer.updateProfilePicture') }}" method="POST" enctype="multipart/form-data" class="absolute top-[90px] right-[0px]">
+                            @csrf
+                            <label for="profile_picture_input">
+                                <img src="{{ asset('img/camera.svg') }}" alt="Upload Profile Picture" class="cursor-pointer">
+                            </label>
+                            <input type="file" id="profile_picture_input" name="profile_picture" accept="image/*" class="hidden" onchange="this.form.submit()">
+                        </form>
+
+
                     </div>
             <form method="POST" action="{{ route('customer.updateProfile') }}" class = "w-full">
                 @csrf
@@ -105,12 +122,12 @@
                             <div class="first-name w-[50%] b">
                                 <h1 class="font-normal text-sm text-[#8D8D8D]">First Name</h1>
                                 <input type="text" name = "first_name" placeholder="{{$customer->first_name}}" value="{{$customer->first_name}}" readonly
-                                    class="w-[100%] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-500">
+                                    class="w-[100%] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-textGreen focus:border-0 placeholder-gray-500">
                             </div>
                             <div class="last-name w-[50%]">
                                 <h1 class="font-normal text-sm text-[#8D8D8D]">Last Name</h1>
                                 <input type="text" name = "last_name" placeholder="{{$customer->last_name}}" value="{{$customer->last_name}}" readonly
-                                    class="w-[100%] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-500">
+                                    class="w-[100%] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-textGreen focus:border-0 placeholder-gray-500">
                             </div>
                         </div>
 
@@ -118,7 +135,7 @@
                             <h1 class="font-normal text-sm text-[#8D8D8D]">Birthdate</h1>
                             <div class="flex border border-[#A4A4A4] rounded-lg w-[49%]">
                                 <input id="plant-search" type="date" name="birthdate"
-                                    class="w-[100%] border-none rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-none placeholder-gray-900"
+                                    class="w-[100%] border-none rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-textGreen focus:border-0 placeholder-gray-900"
                                     placeholder=""
                                     value="{{ old('birthdate', $customer->birthdate ?? '') }}">
                             </div>
@@ -156,9 +173,9 @@
                     <h1 class="sm:text-[#222222] font-semibold text-base sm:text-xl mb-4 sm:mb-5 max-sm:px-7">Address</h1>
                      <div class="input-section flex flex-col sm:gap-4">
                         <div class = "mobile-firstname flex text-[#282828] text-sm font-poppins items-center justify-between sm:hidden hover:bg-black/20 px-7 py-2 cursor-pointer">
-                            <h1 class = "text-[13px] font-normal">Street</h1>
+                            <h1 class = "text-[13px] font-normal">Province</h1>
                             <div class = "flex items-center gap-4">
-                                <h1 class = "text-[13px] font-normal text-black/70">{{ old('street', $address['street']) }}</h1>
+                                <h1 class = "text-[13px] font-normal text-black/70">{{ old('province', $address['province']) }}</h1>
                                 <div class = "btn-open-firstname">
                                     <svg class = "open-settings-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M9 18L15 12L9 6" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -169,7 +186,7 @@
                         <div class = "mobile-firstname flex text-[#282828] text-sm font-poppins items-center justify-between sm:hidden hover:bg-black/20 px-7 py-2 cursor-pointer">
                             <h1 class = "text-[13px] font-normal">City/Municipality</h1>
                             <div class = "flex items-center gap-4">
-                                <h1 class = "text-[13px] font-normal text-black/70">{{ old('street', $address['city']) }}</h1>
+                                <h1 class = "text-[13px] font-normal text-black/70">{{ old('municipality', $address['municipality']) }}</h1>
                                 <div class = "btn-open-firstname">
                                     <svg class = "open-settings-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M9 18L15 12L9 6" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -178,9 +195,9 @@
                             </div>
                         </div>
                         <div class = "mobile-firstname flex text-[#282828] text-sm font-poppins items-center justify-between sm:hidden hover:bg-black/20 px-7 py-2 cursor-pointer">
-                            <h1 class = "text-[13px] font-normal">ZIP Code</h1>
+                            <h1 class = "text-[13px] font-normal">Barangay</h1>
                             <div class = "flex items-center gap-4">
-                                <h1 class = "text-[13px] font-normal text-black/70">{{ old('street', $address['zip_code']) }}</h1>
+                                <h1 class = "text-[13px] font-normal text-black/70">{{ old('barangay', $address['barangay']) }}</h1>
                                 <div class = "btn-open-firstname">
                                     <svg class = "open-settings-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M9 18L15 12L9 6" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -189,9 +206,9 @@
                             </div>
                         </div>
                         <div class = "mobile-firstname flex text-[#282828] text-sm font-poppins items-center justify-between sm:hidden hover:bg-black/20 px-7 py-2 cursor-pointer">
-                            <h1 class = "text-[13px] font-normal">Country</h1>
+                            <h1 class = "text-[13px] font-normal">Street</h1>
                             <div class = "flex items-center gap-4">
-                                <h1 class = "text-[13px] font-normal text-black/70">{{ old('street', $address['country']) }}</h1>
+                                <h1 class = "text-[13px] font-normal text-black/70">{{ old('street', $address['street']) }}</h1>
                                 <div class = "btn-open-firstname">
                                     <svg class = "open-settings-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M9 18L15 12L9 6" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -200,27 +217,47 @@
                             </div>
                         </div>
                         <div class="max-sm:hidden flex gap-4 w-full">
-                            <div class="first-name w-[50%]">
-                                <h1 class="font-normal text-sm text-[#8D8D8D]">Street</h1>
-                                <input type="text" name="street" placeholder="Street" value="{{ old('street', $address['street']) }}"
-                                    class="w-[100%] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-500">
+                            <div class="province w-[50%]">
+                                <h1 class="font-normal text-sm text-[#8D8D8D]">Province</h1>
+                                <select id = "province" name="province" class="w-[100%] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-textGreen focus:border-0 placeholder-gray-500">
+                                @if (old('province', $address['province']))
+                                    <option value="{{ old('province', $address['province']) }}">{{ old('province', $address['province']) }}</option>
+                                @else
+                                    <option value="">Select a Province</option>
+                                @endif
+                                    @foreach ($phData as $regionData)
+                                        @foreach ($regionData['province_list'] as $provinceName => $provinceData)
+                                            <option value="{{$provinceName}}">{{$provinceName}}</option>
+                                        @endforeach
+                                    @endforeach
+                                </select>
                             </div>
-                            <div class="last-name w-[50%]">
-                                <h1 class="font-normal text-sm text-[#8D8D8D]">ZIP Code</h1>
-                                <input type="text" name="zip_code" placeholder="ZIP Code" value="{{ old('zip_code', $address['zip_code']) }}"
-                                    class="w-[100%] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-500">
+                            <div class="municipality w-[50%]">
+                                <h1 class="font-normal text-sm text-[#8D8D8D]">Municipality</h1>
+                                <select id = "municipality" name="municipality" class="w-[100%] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-textGreen focus:border-0 placeholder-gray-500">
+                                @if (old('municipality', $address['municipality']))
+                                    <option value="{{ old('municipality', $address['municipality']) }}">{{ old('municipality', $address['municipality']) }}</option>
+                                @else
+                                    <option value="">Select a municipality</option>
+                                @endif
+                                </select>
                             </div>
                         </div>
                         <div class="max-sm:hidden flex gap-4 w-full">
-                            <div class="first-name w-[50%]">
-                                <h1 class="font-normal text-sm text-[#8D8D8D]">City/Municipality</h1>
-                                <input type="text" name="city" placeholder="City/Municipality" value="{{ old('city', $address['city']) }}"
-                                    class="w-[100%] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-500">
+                            <div class="barangay w-[50%]">
+                                <h1 class="font-normal text-sm text-[#8D8D8D]">Barangay</h1>
+                                <select id = "barangay" name="barangay" class="w-[100%] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-textGreen focus:border-0 placeholder-gray-500">
+                                @if (old('barangay', $address['barangay']))
+                                    <option value="{{ old('barangay', $address['barangay']) }}">{{ old('barangay', $address['barangay']) }}</option>
+                                @else
+                                    <option value="">Select a barangay</option>
+                                @endif
+                                </select>
                             </div>
                             <div class="last-name w-[50%]">
-                                <h1 class="font-normal text-sm text-[#8D8D8D]">Country</h1>
-                                <input type="text" name="country" placeholder="Country" value="{{ old('country', $address['country']) }}"
-                                    class="w-[100%] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-500">
+                                <h1 class="font-normal text-sm text-[#8D8D8D]">Street and House Number</h1>
+                                <input type="text" name="street" placeholder="Ex. 1111 Sampaguita street" value="{{ old('street', $address['street']) }}"
+                                    class="w-[100%] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-textGreen focus:border-0 placeholder-gray-500" pattern="^[^,]*$" title="e.g. 1111 SAMPAGUITA ST." required>
                             </div>
                         </div>
                         <div class="flex gap-4 mt-12">
@@ -281,12 +318,12 @@
                             <div class="first-name">
                                 <h1 class="font-normal text-sm text-[#8D8D8D]">Email Address</h1>
                                 <input type="text" placeholder="Email Address"
-                                    class="w-[370px] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-900">
+                                    class="w-[370px] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-textGreen focus:border-0 placeholder-gray-900">
                             </div>
                             <div class="last-name">
                                 <h1 class="font-normal text-sm text-[#8D8D8D]">Phone Number</h1>
                                 <input type="text" placeholder="Phone Number"
-                                    class="w-[370px] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-900">
+                                    class="w-[370px] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-textGreen focus:border-0 placeholder-gray-900">
                             </div>
                         </div>
                     </div>
@@ -307,7 +344,7 @@
                         <div class="flex flex-col">
                             <h1 class="font-normal text-xs sm:text-sm text-[#8D8D8D]">Current Password</h1>
                             <div class="relative bg-[#E0E0E0] rounded-lg">                        
-                                <input id="current-password" type="password" placeholder="" class="w-full sm:w-[370px] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-900">
+                                <input id="current-password" type="password" placeholder="" class="w-full sm:w-[370px] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-textGreen focus:border-0 placeholder-gray-900">
                                 <div class="absolute inset-y-0 right-0 flex items-center pr-3">
                                     <button type="button" onclick="togglePasswordVisibility('current-password', 'current-eyeIcon')" class="text-gray-500 focus:outline-none">
                                         <img id="current-eyeIcon" src="{{ asset('img/eye-open.svg') }}" alt="">
@@ -318,7 +355,7 @@
 
                             <h1 class="font-normal text-xs sm:text-sm text-[#8D8D8D]">New Password</h1>
                             <form class="relative bg-[#E0E0E0] rounded-lg mb-4">                        
-                                <input id="new-password" type="password" placeholder="" class="w-full sm:w-[370px] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-900">
+                                <input id="new-password" type="password" placeholder="" class="w-full sm:w-[370px] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-textGreen focus:border-0 placeholder-gray-900">
                                 <div class="absolute inset-y-0 right-0 flex items-center pr-3">
                                     <button type="button" onclick="togglePasswordVisibility('new-password', 'new-eyeIcon')" class="text-gray-500 focus:outline-none">
                                         <img id="new-eyeIcon" src="{{ asset('img/eye-open.svg') }}" alt="">
@@ -329,7 +366,7 @@
 
                             <h1 class="font-normal text-xs sm:text-sm text-[#8D8D8D]">Confirm Password</h1>
                             <form class="relative bg-[#E0E0E0] rounded-lg">                        
-                                <input id="confirm-password" type="password" placeholder="" class="w-full sm:w-[370px] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-0 focus:border-black/50 placeholder-gray-900">
+                                <input id="confirm-password" type="password" placeholder="" class="w-full sm:w-[370px] border border-[#A4A4A4] rounded-lg bg-transparent focus:outline-none focus:ring-2 focus:ring-textGreen focus:border-0 placeholder-gray-900">
                                 <div class="absolute inset-y-0 right-0 flex items-center pr-3">
                                     <button type="button" onclick="togglePasswordVisibility('confirm-password', 'confirm-eyeIcon')" class="text-gray-500 focus:outline-none">
                                         <img id="confirm-eyeIcon" src="{{ asset('img/eye-open.svg') }}" alt="">
@@ -379,3 +416,5 @@
 </div>
 @endsection
 
+
+    
