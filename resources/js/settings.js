@@ -45,15 +45,82 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
-    function togglePasswordVisibility(passwordId, eyeIconId) {
-        var passwordInput = document.getElementById(passwordId);
-        var eyeIcon = document.getElementById(eyeIconId);
-        if (passwordInput.type === 'password') {
-            passwordInput.type = 'text';
-            eyeIcon.src = "{{ asset('img/eye-off.svg') }}"; // Assuming you have an eye-off icon
-        } else {
-            passwordInput.type = 'password';
-            eyeIcon.src = "{{ asset('img/eye-open.svg') }}";
-        }
+function togglePasswordVisibility(passwordId, eyeIconId) {
+    var passwordInput = document.getElementById(passwordId);
+    var eyeIcon = document.getElementById(eyeIconId);
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        eyeIcon.src = "{{ asset('img/eye-off.svg') }}"; // Assuming you have an eye-off icon
+    } else {
+        passwordInput.type = 'password';
+        eyeIcon.src = "{{ asset('img/eye-open.svg') }}";
+    }
+}
+
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    // const phData = window.phData;
+    console.log(phData);
+    const selectProvince = document.getElementById('province');
+    const selectMunicipality = document.getElementById('municipality');
+    const selectBarangay = document.getElementById('barangay');
+    
+
+    function resetDropdown(dropdown) {
+        dropdown.innerHTML = '<option value="">Select an option</option>';
     }
 
+    selectProvince.addEventListener('change', function(){
+        const selectedProvince = selectProvince.value;
+        console.log(selectedProvince)
+        
+        resetDropdown(selectMunicipality);
+        resetDropdown(selectBarangay);
+
+        let foundProvince = null;
+            for (const regionData of Object.values(phData)) {
+                if (regionData.province_list[selectedProvince]) {
+                    foundProvince = regionData.province_list[selectedProvince];
+                    break;
+                }
+            }
+        
+        if (foundProvince){
+            const municipalities = foundProvince.municipality_list;
+            for (const municipalityName in municipalities) {
+                const option = document.createElement('option');
+                option.value = municipalityName;
+                option.textContent = municipalityName;
+                selectMunicipality.appendChild(option);
+            }
+        }
+    });
+
+    selectMunicipality.addEventListener('change', function (){
+        const selectedMunicipality = selectMunicipality.value;
+        const selectedProvince = selectProvince.value;
+
+        console.log(selectedMunicipality);
+        // console.log(foundProvince);
+
+        let foundProvince = null;
+            for (const regionData of Object.values(phData)) {
+                if (regionData.province_list[selectedProvince]) {
+                    foundProvince = regionData.province_list[selectedProvince];
+                    break;
+                }
+            }
+        // console.log(foundProvince.municipality_list[selectedMunicipality])
+        if (foundProvince && foundProvince.municipality_list[selectedMunicipality]){
+            const barangays = foundProvince.municipality_list[selectedMunicipality].barangay_list;
+            barangays.forEach(function(barangay){
+                const option = document.createElement ('option');
+                option.value = barangay;
+                option.textContent = barangay;
+                selectBarangay.appendChild(option);
+            });
+        }
+        
+    });
+});
