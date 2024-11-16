@@ -50,7 +50,7 @@
                                             </svg>
                                         </div>
                                     </div>
-                                <input id="phone-number" name="phone_number" type="text" placeholder="Phone Number" maxlength="10" pattern="9\d{9}" title="Example: 9123456789." class=" w-full sm:border-l sm:rounded-l-none sm:rounded-lg max-sm:border-l max-sm:border-[#828282] max-sm:text-sm max-sm:placeholder:text-sm focus:ring-1 focus:ring-tab focus:border-tab pl-4 font-poppins font-normal border-0 rounded-r-lg" required>
+                                <input id="phone-number" name="phone_number" type="text" placeholder="e.g. 9123456789" maxlength="12" pattern="9\d{2} \d{3} \d{4}" title="Example: 906 163 9102." class=" w-full sm:border-l sm:rounded-l-none sm:rounded-lg max-sm:border-l max-sm:border-[#828282] max-sm:text-sm max-sm:placeholder:text-sm focus:ring-2 focus:ring-textGreen focus:border-tab pl-4 font-poppins font-normal border-0 rounded-r-lg" required>
                                 </div>
                                 @error('phone_number')
                                     <div class="alert alert-danger text-sm font-normal font-poppins text-red-500">{{ $message }}</div>
@@ -60,19 +60,19 @@
                             <div class = "w-full mb-4 flex justify-between items-center gap-4">
                             <div class="w-full">
                                 <label class="font-poppins hidden sm:block text-xs ml-2" for="first-name">First Name</label>
-                                <input id="first-name" name="first_name" type="text" placeholder="First Name" class="w-full rounded-lg max-sm:border max-sm:border-[#828282] max-sm:text-sm max-sm:placeholder:text-sm focus:outline-none focus:ring-1 focus:ring-tab pl-4 font-poppins font-normal border-0" required>
+                                <input id="first-name" name="first_name" type="text" placeholder="e.g. John Mark" class="w-full rounded-lg max-sm:border max-sm:border-[#828282] max-sm:text-sm max-sm:placeholder:text-sm focus:outline-none focus:ring-2 focus:ring-textGreen pl-4 font-poppins font-normal border-0" required>
                             </div>
 
                             <div class="w-full">
                                 <label class="font-poppins hidden sm:block text-xs ml-2" for="last-name">Last Name</label>
-                                <input id="last-name" name="last_name" type="text" placeholder="Last Name" class="w-full rounded-lg max-sm:border max-sm:border-[#828282] max-sm:text-sm max-sm:placeholder:text-sm focus:outline-none focus:ring-1 focus:ring-tab pl-4 font-poppins font-normal border-0" required>
+                                <input id="last-name" name="last_name" type="text" placeholder="e.g. Dela Cruz" class="w-full rounded-lg max-sm:border max-sm:border-[#828282] max-sm:text-sm max-sm:placeholder:text-sm focus:outline-none focus:ring-2 focus:ring-textGreen pl-4 font-poppins font-normal border-0" required>
                             </div>
                             </div>
                             
 
                             <div class="w-full mb-4">
                                 <label class="font-poppins hidden sm:block text-xs ml-2" for="email">Email</label>
-                                <input id="email" name="email" type="email" placeholder="Email Address" title="Please enter a valid email address." class="w-full rounded-lg max-sm:border max-sm:border-[#828282] max-sm:text-sm max-sm:placeholder:text-sm focus:outline-none focus:ring-1 focus:ring-tab pl-4 font-poppins font-normal border-0" required>
+                                <input id="email" name="email" type="email" placeholder="e.g. example@email.com" title="Please enter a valid email address." class="w-full rounded-lg max-sm:border max-sm:border-[#828282] max-sm:text-sm max-sm:placeholder:text-sm focus:outline-none focus:ring-2 focus:ring-textGreen pl-4 font-poppins font-normal border-0" required>
                                 @error('email')
                                     <div class="alert alert-danger text-sm font-normal font-poppins text-red-500">{{ $message }}</div>
                                 @enderror
@@ -81,7 +81,7 @@
                             <div class="w-full mb-4">
                                 <label class="font-poppins hidden sm:block text-xs ml-2" for="password">Password</label>
                                 <div class="flex items-center bg-white rounded-lg relative">
-                                    <input id="password" name="password" type="password" placeholder="Password" class="w-full border border-[#828282] sm:border-none max-sm:text-[15px] max-sm:placeholder:text-[15px] py-1.5 rounded-lg pl-4 bg-transparent focus:outline-none focus:ring-1 focus:ring-tab focus:border-black/50 placeholder-gray-500" required>
+                                    <input id="password" name="password" type="password" placeholder="Enter password" class="w-full border border-[#828282] sm:border-none max-sm:text-[15px] max-sm:placeholder:text-[15px] py-1.5 rounded-lg pl-4 bg-transparent focus:outline-none focus:ring-2 focus:ring-textGreen focus:border-black/50 placeholder-gray-500" required>
                                     <button type="button" onclick="togglePasswordVisibility('password', 'password-eyeIcon')" class="text-gray-500 focus:outline-none absolute right-0 pr-3">
                                         <img id="password-eyeIcon" src="{{ asset('img/eye-open.svg') }}" alt="" class = "h-5">
                                     </button>
@@ -91,7 +91,7 @@
                             <div class="w-full mb-4 sm:mb-8">
                                 <label class="font-poppins hidden sm:block text-xs ml-2" for="confirm-password">Confirm Password</label>
                                 <div class="flex items-center bg-white rounded-lg relative">
-                                    <input id="confirm-password" name="password_confirmation" type="password" placeholder="Confirm Password" class="w-full border-[#828282] sm:border-none max-sm:text-[15px] max-sm:placeholder:text-[15px] py-1.5 rounded-lg pl-4 bg-transparent focus:outline-none focus:ring-1 focus:ring-tab focus:border-black/50 placeholder-gray-500" required>
+                                    <input id="confirm-password" name="password_confirmation" type="password" placeholder="Confirm password" class="w-full border-[#828282] sm:border-none max-sm:text-[15px] max-sm:placeholder:text-[15px] py-1.5 rounded-lg pl-4 bg-transparent focus:outline-none focus:ring-2 focus:ring-textGreen focus:border-black/50 placeholder-gray-500" required>
                                     <button type="button" onclick="togglePasswordVisibility('confirm-password', 'confirm-eyeIcon')" class="text-gray-500 focus:outline-none pr-3 absolute right-0">
                                         <img id="confirm-eyeIcon" src="{{ asset('img/eye-open.svg') }}" alt="" class = "h-5">
                                     </button>
@@ -169,4 +169,25 @@
         eyeIcon.src = "{{ asset('img/eye-open.svg') }}";
     }
 }
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    const phoneNumberInput = document.getElementById('phone-number');
+
+    phoneNumberInput.addEventListener('input', function (e) {
+        let value = e.target.value.replace(/\D/g, ''); // Remove all non-digit characters
+
+        if (value.startsWith('9')) {
+            if (value.length > 3 && value.length <= 6) {
+                value = value.replace(/(\d{3})(\d{1,3})/, '$1 $2');
+            } else if (value.length > 6) {
+                value = value.replace(/(\d{3})(\d{3})(\d{1,4})/, '$1 $2 $3');
+            }
+        }
+        
+        e.target.value = value;
+    });
+});
+
+
 </script>

@@ -6,7 +6,9 @@
 @endsection
 
 @section('content')
+
 <div class="min-h-screen w-full bg-white sm:bg-[#F7F8FA] flex flex-col items-center">
+
     <div class="text-center mt-8 max-sm:bg-white max-sm:hidden">
         <h1 class="font-poppins text-textGreen text-6xl font-black mb-2" >PLANT A TREE</h1>        
         <h1 class="font-poppins text-textGreen text-2xl font-mediium" >What tree do you wanna plant?</h1>        

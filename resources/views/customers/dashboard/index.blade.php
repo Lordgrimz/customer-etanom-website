@@ -32,7 +32,7 @@
                 <button
                     class="dashboard-tab group text-tab min-w-28 sm:min-w-56 xl:w-full pt-2 pb-1"
                     data-tab-target="#trees-planted">
-                    <img src="{{ asset('img/Seed-Img.svg') }}" class="max-sm:h-6 group-hover:animate-bounce" alt="">
+                    <img src="{{ asset('img/Seed-Img.svg') }}" class="max-sm:h-6 group-hover:animate-none" alt="">
                     <div class="">
                         <h1 class="flex flex-start text-left max-sm:text-[9px]">Trees Planted</h1>
                         <h1 class="text-3xl font-bold flex flex-start max-sm:text-xs">7</h1>
@@ -41,7 +41,7 @@
                 <button
                     class="dashboard-tab group text-tab min-w-28 sm:min-w-56 xl:w-full pt-2 pb-1"
                     data-tab-target="#trees-planting">
-                    <img src="{{ asset('img/Planting-Img.svg') }}" class="max-sm:h-6 group-hover:animate-bounce" alt="">
+                    <img src="{{ asset('img/Planting-Img.svg') }}" class="max-sm:h-6 group-hover:animate-none" alt="">
                     <div class="">
                         <h1 class="flex flex-start text-left max-sm:text-[9px]">Trees Planting</h1>
                         <h1 class="text-3xl font-bold flex flex-start max-sm:text-xs">6</h1>
@@ -50,7 +50,7 @@
                 <button
                     class="dashboard-tab group text-tab min-w-28 sm:min-w-56 xl:w-full pt-2 pb-1"
                     data-tab-target="#trees-growing">
-                    <img src="{{ asset('img/Plant-Img.svg') }}" class="max-sm:h-6 group-hover:animate-bounce" alt="">
+                    <img src="{{ asset('img/Plant-Img.svg') }}" class="max-sm:h-6 group-hover:animate-none" alt="">
                     <div class="">
                         <h1 class="flex flex-start text-left max-sm:text-[9px]">Trees Growing</h1>
                         <h1 class="text-3xl font-bold flex flex-start max-sm:text-xs">5</h1>
@@ -59,7 +59,7 @@
                 <button
                     class="dashboard-tab group text-tab min-w-28 sm:min-w-56 xl:w-full pt-2 pb-1"
                     data-tab-target="#tree-growers">
-                    <img src="{{ asset('img/Planter-Img.png') }}" class="max-sm:h-6 group-hover:animate-bounce" alt="">
+                    <img src="{{ asset('img/Planter-Img.png') }}" class="max-sm:h-6 group-hover:animate-none" alt="">
                     <div class="">
                         <h1 class="flex flex-start text-left max-sm:text-[9px]">Tree-Growers</h1>
                         <h1 class="text-3xl font-bold flex flex-start max-sm:text-xs">{{ $planterCount }}</h1>
@@ -68,7 +68,7 @@
                 <button
                     class="dashboard-tab group text-tab min-w-28 sm:min-w-56 xl:w-full pt-2 pb-1"
                     data-tab-target="#your-orders">
-                    <img src="{{ asset('img/Order-Img.svg') }}" class="max-sm:h-6 group-hover:animate-bounce" alt="">
+                    <img src="{{ asset('img/Order-Img.svg') }}" class="max-sm:h-6 group-hover:animate-none" alt="">
                     <div class="">
                         <h1 class="flex flex-start text-left max-sm:text-[9px]">Your Orders</h1>
                         <h1 class="text-3xl font-bold flex flex-start max-sm:text-xs">3</h1>
