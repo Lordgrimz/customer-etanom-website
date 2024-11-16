@@ -20,6 +20,8 @@ Route::middleware(['auth','verified'])->group(function () {
 
     Route::get('/settings', [SettingsController::class, 'settings'])->name('customer.settings');
     Route::post('/settings/update-profile', [SettingsController::class, 'updateProfile'])->name('customer.updateProfile');
+    Route::post('/customer/update-profile-picture', [SettingsController::class, 'updateProfilePicture'])->name('customer.updateProfilePicture');
+
 
     Route::get('/message', [MessageController::class, 'message'])->name('customer.message');
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
