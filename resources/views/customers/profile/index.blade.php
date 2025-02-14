@@ -17,9 +17,9 @@
         <!-- <div class=" hidden absolute -top-2.5 sm:-top-1 left-0 w-full h-1/3 bg-gradient-to-b from-[#CEE1D1] to-[#8ADD81] z-0"></div> -->
         <div class="absolute flex w-full max-sm:mt-12 sm:my-12 items-center px-5 sm:px-10">
             <div class="w-[135px] h-[100px] sm:w-[150px] sm:h-[130px] overflow-hidden rounded-full border-4">
-                <img src="{{ $customer->profile_picture_path ? asset('storage/' . $customer->profile_picture_path) : asset('img/personal-profile.svg') }}" 
-                    alt="Profile Picture"
-                    class="h-full w-full object-cover">
+           <img src="{{ $customer->getProfilePicture() }}" alt="Profile Picture" class="h-full w-full object-cover">>
+
+
             </div>
 
             <div class="flex flex-col w-full ml-3 sm:ml-8 mt-3 gap-2 sm:gap-5">

@@ -35,9 +35,8 @@
             <img src="{{ asset('img/ETANOM.png') }}" alt="" class = "w-auto h-8">
             <a href = "/profile" class = "flex items-center justify-center gap-2">
                 <div class="h-8 w-8 overflow-hidden rounded-full border border-tab">
-                    <img src="{{ $customer->profile_picture_path ? asset('storage/' . $customer->profile_picture_path) : asset('img/personal-profile.svg') }}" 
-                        alt="Profile Picture"
-                        class="h-full w-full object-cover">
+                    <img src="{{ $customer->getProfilePicture() }}" alt="Profile Picture" class="h-full w-full object-cover">>
+
                 </div>
                 <!-- <p class = "font-poppins text-sm font-bold text-textGreen">{{$customer->first_name}} {{$customer->last_name}}</p> -->
             </a>

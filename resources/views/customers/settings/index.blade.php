@@ -68,9 +68,8 @@
                     <!-- <img src="{{ asset('storage/' . $customer->profile_picture_path) }}" alt="Profile Picture"> -->
 
                         <div class="h-[120px] w-[120px] overflow-hidden rounded-full border-4">
-                            <img src="{{ $customer->profile_picture_path ? asset('storage/' . $customer->profile_picture_path) : asset('img/personal-profile.svg') }}" 
-                                alt="Profile Picture"
-                                class="h-full w-full object-cover">
+                            <img src="{{ $customer->getProfilePicture() }}" alt="Profile Picture" class="h-full w-full object-cover">>
+
                         </div>
 
                         

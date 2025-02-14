@@ -33,7 +33,7 @@
                         <span class="max-sm:text-sm mx-4 text-black font-poppins font-normal">OR</span>
                         <div class="flex-grow border-t border-gray-400/55"></div>
                     </div>
-                    <button class="btn-google max-sm:border max-sm:border-[#BCBCBC] gap-4 w-full p-2 flex justify-center items-center rounded-lg bg-white text-loginText font-poppins font-font-normal text-center sm:shadow-md hover:bg-[#cccccc]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5e5e5]/55">
+                    <a href = "{{route('auth.google')}}" class="btn-google max-sm:border max-sm:border-[#BCBCBC] gap-4 w-full p-2 flex justify-center items-center rounded-lg bg-white text-loginText font-poppins font-font-normal text-center sm:shadow-md hover:bg-[#cccccc]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5e5e5]/55">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g clip-path="url(#clip0_1350_342)">
                     <path d="M5.31891 14.5027L4.4835 17.6213L1.43011 17.6859C0.517594 15.9934 0 14.057 0 11.9992C0 10.0093 0.483938 8.13277 1.34175 6.48047H1.34241L4.06078 6.97884L5.25159 9.68091C5.00236 10.4075 4.86652 11.1875 4.86652 11.9992C4.86661 12.88 5.02617 13.724 5.31891 14.5027Z" fill="#FBBB00"/>
@@ -47,12 +47,12 @@
                     </clipPath>
                     </defs>
                     </svg>
-                    Login with Google</button>
-                    <button class="btn-facebook gap-4 flex justify-center items-center mt-4 continue w-full p-2 rounded-lg bg-white text-loginText font-poppins font-font-normal text-center max-sm:border max-sm:border-[#BCBCBC] sm:shadow-md hover:bg-[#cccccc]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5e5e5]/55">
+                    Login with Google</a>
+                    <a href = "{{route('auth.facebook')}}" class="btn-facebook gap-4 flex justify-center items-center mt-4 continue w-full p-2 rounded-lg bg-white text-loginText font-poppins font-font-normal text-center max-sm:border max-sm:border-[#BCBCBC] sm:shadow-md hover:bg-[#cccccc]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5e5e5]/55">
                         <svg width="14" height="20" viewBox="0 0 14 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M11.4332 3.19311H13.9868V0.135417C13.5462 0.09375 12.0311 0 10.2666 0C2.18758 0 4.38566 6.29006 4.06399 7.21154H0V10.6298H4.06282V19.2308H9.04403V10.6306H12.9425L13.5614 7.21234H9.04287C9.26198 4.94952 8.15595 3.19311 11.4332 3.19311Z" fill="#3B5999"/>
                         </svg>
-                    Login with Facebook</button>
+                    Login with Facebook</a>
                     <a href="/login/email" class="btn-facebook gap-4 flex justify-center items-center mt-4 continue w-full p-2 rounded-lg bg-white text-loginText font-poppins font-normal text-center max-sm:border max-sm:border-[#BCBCBC] sm:shadow-md hover:bg-[#cccccc]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5e5e5]/55">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M22 6C22 4.9 21.1 4 20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6ZM20 6L12 11L4 6H20ZM20 18H4V8L12 13L20 8V18Z" fill="#555555"/>
