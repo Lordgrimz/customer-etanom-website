@@ -14,6 +14,10 @@ class ProfileController extends Controller
 
     function formatPhoneNumber($number) {
         // Remove any non-numeric characters
+        if ($number === 'Not Provided' || empty($number)) {
+            return 'Not Provided';
+        }
+        
         $number = preg_replace('/\D/', '', $number);
     
         // Add the country code '63' if it starts with '9' (Philippines format assumption)
