@@ -11,17 +11,19 @@ class Customer extends Authenticatable implements MustVerifyEmail
 {
     use HasFactory, Notifiable;
 
-    protected $fillable = [
+     protected $fillable = [
         'first_name',
         'last_name',
         'email',
-        'address',
         'phone_number',
         'password',
         'valid_id_path',
         'gender',
         'birthdate',
-        
+        'profile_picture_path',
+        'email_verified_at',
+        'google_id',
+        'facebook_id',
     ];
 
     protected $hidden = [
@@ -36,4 +38,21 @@ class Customer extends Authenticatable implements MustVerifyEmail
             'password' => 'hashed',
         ];
     }
+    public function getProfilePicture()
+    {
+        // If the user uploaded a profile picture, use it
+        if ($this->profile_picture_path && !str_starts_with($this->profile_picture_path, 'http')) {
+            return asset('storage/' . $this->profile_picture_path);
+        }
+
+        // If no uploaded picture, check if the user has a social media avatar
+        if (str_starts_with($this->profile_picture_path, 'http')) {
+            return $this->profile_picture_path;
+        }
+
+        // Default fallback to a generic profile picture
+        return asset('img/personal-profile.svg');
+    }
+
+
 }
